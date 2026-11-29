@@ -1,4 +1,4 @@
-﻿using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Logging;
 using ThabeSoft.EdgeGateway.Readings;
 using ThabeSoft.Lifecycles;
 using ThabeSoft.Lifecycles.StateMachines;
@@ -72,22 +72,26 @@ internal sealed class Subscription<T>(SubscriptionDependencies<T> dependencies) 
 
         try
         {
+            // ReadingSource 内部已把读取异常降级为 Reading.Bad，这里只可能收到取消
             var reading = await dependencies.ReadingSource.ReadAsync(cancellationToken);
             dependencies.ReadingObservable.OnNext(reading);
         }
         catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
         {
-            _triggerTick?.TryDispose(dependencies.Logger);
-            _triggerTick = null;
+            // 调度器停止时的正常取消：保留触发器注册，等 OnStop/Dispose 统一释放。
+            // 不能在这里 Dispose _triggerTick —— 回调运行在触发器的 tick 里，
+            // 释放自身注册会与正在执行的 tick 竞争。
         }
         catch (Exception ex)
         {
-            dependencies.ReadingObservable.OnError(ex);
-
-            _triggerTick?.TryDispose(dependencies.Logger);
-            _triggerTick = null;
+            // 单次采集失败不应终止订阅：推送一条 Bad 读数（携带最后一次好值），
+            // 下一轮 tick 继续重试，由重连/退避机制负责恢复链路。
+            dependencies.Logger.LogError(ex, "订阅 {SubscriptionId} 采集异常，已降级为 Bad 读数", Id);
+            dependencies.ReadingObservable.OnNext(Reading.Bad(GetLatestValue()));
         }
     }
+
+    private T GetLatestValue() => Latest is null ? default! : Latest.Value.Value;
 }
 
 internal sealed class SubscriptionDependencies<T> where T : notnull

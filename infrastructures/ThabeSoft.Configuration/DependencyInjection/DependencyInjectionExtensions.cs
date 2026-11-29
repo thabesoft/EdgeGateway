@@ -17,6 +17,18 @@ public static class DependencyInjectionExtensions
         /// <summary>
         /// 提供Json动态解析能力
         /// </summary>
+        public IServiceCollection AddJsonConfig()
+        {
+            descriptors.AddConfigPaths();
+            descriptors.AddConfigSerializer();
+            descriptors.AddJsonConfigNodeParse();
+
+            return descriptors;
+        }
+
+        /// <summary>
+        /// 提供Json动态解析能力
+        /// </summary>
         public IServiceCollection AddJsonConfig<T>(string configFilePath, TimeSpan debouncePeriod)
         {
             descriptors.AddConfigPaths();

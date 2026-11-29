@@ -114,10 +114,7 @@ public class JsonConfigSerializerTests
         var app = Host.CreateDefaultBuilder()
             .ConfigureServices(x => x
                 .AddLogging()
-                .AddConfigPaths()
-                .AddJsonConfigNodeParse()
-                .AddConfigSerializer()
-                .AddEdgeGatewayConfig()
+                .AddJsonConfig()
                 .AddEthernetTransportConfig()
                 .AddSerialTransportConfig()
                 .AddCodecsConfig()

@@ -1,5 +1,4 @@
 ﻿using ThabeSoft.Configuration.Nodes;
-using ThabeSoft.EdgeGateway.Primitives;
 using ThabeSoft.Primitives.Guard;
 using ThabeSoft.EdgeGateway.Protocols;
 using ThabeSoft.Configuration.Mapping;

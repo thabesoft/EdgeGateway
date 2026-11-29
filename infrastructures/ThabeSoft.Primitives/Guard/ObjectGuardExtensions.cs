@@ -6,7 +6,7 @@ namespace ThabeSoft.Primitives.Guard;
 
 public static class ObjectGuardExtensions
 {
-    // T
+    // 任意类型
     extension(object param)
     {
         /// <summary>
@@ -31,7 +31,7 @@ public static class ObjectGuardExtensions
     }
 
 
-    // T? : notnull
+    // 可空类型
     extension<T>(T? param) where T : notnull
     {
         /// <summary>
@@ -50,28 +50,7 @@ public static class ObjectGuardExtensions
         }
     }
 
-
-    // T : struct, IEquatable<T>
-    extension<T>(T param) where T : struct, IEquatable<T>
-    {
-        /// <summary>
-        /// 不可为默认值
-        /// </summary>
-        /// <exception cref="ArgumentNullException"></exception>
-        [DebuggerStepThrough]
-        public T NotDefault(
-            string? errorMessage = null,
-            [CallerArgumentExpression(nameof(param))] string? paramName = null)
-        {
-            if (param.Equals(default))
-                throw new ArgumentNullException(paramName, errorMessage ?? "不可为默认值");
-
-            return param;
-        }
-    }
-
-
-    // T : notnull
+    // 非空类型
     extension<T>(T param) where T : notnull, IEquatable<T>
     {
         /// <summary>
@@ -86,6 +65,26 @@ public static class ObjectGuardExtensions
         {
             if (!values.Contains(param))
                 throw new ArgumentOutOfRangeException(paramName, param, errorMessage ?? $"不在范围内");
+
+            return param;
+        }
+    }
+
+
+    // 值类型
+    extension<T>(T param) where T : struct, IEquatable<T>
+    {
+        /// <summary>
+        /// 不可为默认值
+        /// </summary>
+        /// <exception cref="ArgumentNullException"></exception>
+        [DebuggerStepThrough]
+        public T NotDefault(
+            string? errorMessage = null,
+            [CallerArgumentExpression(nameof(param))] string? paramName = null)
+        {
+            if (param.Equals(default))
+                throw new ArgumentNullException(paramName, errorMessage ?? "不可为默认值");
 
             return param;
         }

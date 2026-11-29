@@ -11,7 +11,7 @@ public static class NumberGuardExtensions
     extension<T>(T param) where T : INumber<T>
     {
         /// <summary>
-        /// 必须 > 0
+        /// 必须是 > 0 的自然数
         /// </summary>
         /// <exception cref="ArgumentOutOfRangeException"></exception>
         [DebuggerStepThrough]
@@ -27,7 +27,7 @@ public static class NumberGuardExtensions
         }
 
         /// <summary>
-        /// 不是负数
+        /// 在指定范围内
         /// </summary>
         /// <exception cref="ArgumentOutOfRangeException"></exception>
         [DebuggerStepThrough]

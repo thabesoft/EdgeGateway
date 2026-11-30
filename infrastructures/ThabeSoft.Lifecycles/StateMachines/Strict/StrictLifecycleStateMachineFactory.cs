@@ -2,7 +2,7 @@
 using ThabeSoft.Lifecycles.Utilities;
 using ThabeSoft.Primitives;
 
-namespace ThabeSoft.Lifecycles.StateMachines.Stric;
+namespace ThabeSoft.Lifecycles.StateMachines.Strict;
 
 
 internal sealed class StrictLifecycleStateMachineFactory(ILoggerFactory loggerFactory) : ILifecycleStateMachineResolver

@@ -34,8 +34,8 @@ public class SdkTests
         await gateway.AddPortAsync(Serial.Port("Com1", 9600, SerialParity.None, 8), TestContext.CancellationToken);
         await gateway.AddPortAsync(Serial.Port("Com1", 9600, SerialParity.None, 8, SerialStopBits.One), TestContext.CancellationToken);
         await gateway.AddPortAsync(Serial.Port("Com1", 9600, SerialParity.None, 8, SerialStopBits.One, new(TimeSpan.FromSeconds(3), TimeSpan.FromSeconds(30)) { BackoffMultiplier = 1.5 }), TestContext.CancellationToken);
-        await gateway.AddPortAsync(Serial.Port("Com1", retry: RetryBuilder.From(3000, 30000, 1.5)), TestContext.CancellationToken);
-        await gateway.AddPortAsync(Serial.Port("Com1", retry: RetryBuilder.From(TimeSpan.FromSeconds(3), TimeSpan.FromSeconds(30), 1.5)), TestContext.CancellationToken);
+        await gateway.AddPortAsync(Serial.Port("Com1", retry: Retry.From(3000, 30000, 1.5)), TestContext.CancellationToken);
+        await gateway.AddPortAsync(Serial.Port("Com1", retry: Retry.From(TimeSpan.FromSeconds(3), TimeSpan.FromSeconds(30), 1.5)), TestContext.CancellationToken);
     }
 
     [TestMethod]

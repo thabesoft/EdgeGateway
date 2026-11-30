@@ -18,7 +18,7 @@ public static class Serial
             DataBits = dataBits,
             Parity = parity,
             StopBits = stopBits,
-            Retry = retry ?? RetryBuilder.Default
+            Retry = retry ?? Retry.Default
         };
     }
 }

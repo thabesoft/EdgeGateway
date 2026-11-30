@@ -2,7 +2,7 @@
 using ThabeSoft.Lifecycles.StateMachines.Retryable;
 using ThabeSoft.Lifecycles.Utilities;
 
-namespace ThabeSoft.Lifecycles.StateMachines.Stric;
+namespace ThabeSoft.Lifecycles.StateMachines.Strict;
 
 
 internal sealed class StrictLifecycleStateMachine(

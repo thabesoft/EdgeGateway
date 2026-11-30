@@ -4,7 +4,7 @@ using ThabeSoft.Lifecycles.BackgroundTask;
 using ThabeSoft.Lifecycles.Collections;
 using ThabeSoft.Lifecycles.StateMachines;
 using ThabeSoft.Lifecycles.StateMachines.Retryable;
-using ThabeSoft.Lifecycles.StateMachines.Stric;
+using ThabeSoft.Lifecycles.StateMachines.Strict;
 
 namespace ThabeSoft.Lifecycles.DependencyInjection;
 

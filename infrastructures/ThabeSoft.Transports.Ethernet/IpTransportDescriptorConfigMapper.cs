@@ -2,7 +2,6 @@
 using ThabeSoft.Configuration.Mapping;
 using ThabeSoft.Configuration.Nodes;
 using ThabeSoft.Primitives.Guard;
-using ThabeSoft.Transports;
 
 namespace ThabeSoft.Transports.Ethernet;
 
@@ -44,7 +43,7 @@ internal sealed class IpTransportDescriptorConfigMapper(
     private RetryDescriptor MapRetryOrDefault(IConfigNode root)
     {
         var retryNode = root.GetByPath("Retry");
-        if (retryNode is null) return RetryBuilder.Default;
+        if (retryNode is null) return Retry.Default;
 
         return retryDescriptorMapper.Map(retryNode);
     }

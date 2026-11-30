@@ -6,6 +6,12 @@ namespace ThabeSoft.Primitives;
 
 public static class Safe
 {
+    /// <summary>
+    /// 尝试运行方法
+    /// </summary>
+    /// <param name="handler"></param>
+    /// <param name="logger"></param>
+    /// <param name="errorMessage">发生异常时的消息提示</param>
     public static async ValueTask<bool> TryEexecuteAsync(Func<ValueTask> handler, ILogger? logger = null, string errorMessage = null)
     {
         try

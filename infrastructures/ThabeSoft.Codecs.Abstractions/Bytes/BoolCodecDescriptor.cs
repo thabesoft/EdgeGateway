@@ -1,5 +1,4 @@
-﻿using ThabeSoft.EdgeGateway.Primitives;
-using ThabeSoft.Primitives.Guard;
+﻿using ThabeSoft.Primitives.Guard;
 
 namespace ThabeSoft.Codecs.Bytes;
 

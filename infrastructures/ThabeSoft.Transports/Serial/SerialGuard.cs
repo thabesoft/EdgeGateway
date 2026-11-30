@@ -1,5 +1,4 @@
 ﻿using System.Runtime.CompilerServices;
-using ThabeSoft.EdgeGateway.Primitives;
 using ThabeSoft.Primitives.Guard;
 
 namespace ThabeSoft.Transports.Serial;

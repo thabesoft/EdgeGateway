@@ -1,7 +1,7 @@
 ﻿using System.Collections;
 using System.Diagnostics.CodeAnalysis;
 
-namespace ThabeSoft.EdgeGateway.Utilities;
+namespace ThabeSoft.Primitives;
 
 
 public sealed class ReadOnlyDictionaryView<TKey, TValue, TView>(IReadOnlyDictionary<TKey, TValue> items) : IReadOnlyDictionary<TKey, TView>

@@ -33,7 +33,7 @@ public sealed record class DataAccessDescriptor<T> : IDataAccessDescriptor
         ArgumentNullException.ThrowIfNull(codec);
 
 
-        if (address is IRequiredBits addr && codec is IRequiredBits codecRb && codecRb.RequiredBits != addr.RequiredBits)
+        if (address is IBitSized addr && codec is IBitSized codecRb && codecRb.RequiredBits != addr.RequiredBits)
         {
             throw new InvalidOperationException(
                 $"数据位数不匹配, 地址要求读取 {addr.RequiredBits} Bit，但 Codec 要求 {codecRb.RequiredBits} Bit");

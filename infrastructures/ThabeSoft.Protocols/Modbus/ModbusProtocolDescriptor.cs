@@ -5,9 +5,9 @@ namespace ThabeSoft.Protocols.Modbus;
 
 public sealed record class ModbusProtocolDescriptor : ProtocolDescriptor
 {
-    public override ProtocolType Type { get; } = ProtocolType.Modbus;
-    public ModbusFrameFormat FrameFormat { get; }
-    public TransportType TransportType { get; }
+    public static ModbusProtocolDescriptor Rtu { get; } = new(ModbusFrameFormat.Rtu, TransportType.Serial);
+    public static ModbusProtocolDescriptor Ascii { get; } = new(ModbusFrameFormat.Ascii, TransportType.Serial);
+    public static ModbusProtocolDescriptor Ip { get; } = new(ModbusFrameFormat.Ip, TransportType.Ethernet);
 
 
     private ModbusProtocolDescriptor(ModbusFrameFormat frameFormat, TransportType connectionType)
@@ -27,9 +27,10 @@ public sealed record class ModbusProtocolDescriptor : ProtocolDescriptor
         TransportType = connectionType;
     }
 
-    public static ModbusProtocolDescriptor Rtu { get; } = new(ModbusFrameFormat.Rtu, TransportType.Serial);
-    public static ModbusProtocolDescriptor Ascii { get; } = new(ModbusFrameFormat.Ascii, TransportType.Serial);
-    public static ModbusProtocolDescriptor Ip { get; } = new(ModbusFrameFormat.Ip, TransportType.Ethernet);
+    public override ProtocolType Type { get; } = ProtocolType.Modbus;
+    public ModbusFrameFormat FrameFormat { get; }
+    public TransportType TransportType { get; }
+
 
     public static ModbusProtocolDescriptor Create(ModbusFrameFormat format)
     {

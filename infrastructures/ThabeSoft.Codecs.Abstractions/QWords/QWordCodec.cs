@@ -3,7 +3,7 @@ using System.Collections.Immutable;
 namespace ThabeSoft.Codecs.QWords;
 
 
-public abstract record class QWordCodecDescriptor<TQWord> : CodecDescriptor<TQWord>, IRequiredBits
+public abstract record class QWordCodecDescriptor<TQWord> : CodecDescriptor<TQWord>, IBitSized
 {
     static QWordCodecDescriptor()
     {

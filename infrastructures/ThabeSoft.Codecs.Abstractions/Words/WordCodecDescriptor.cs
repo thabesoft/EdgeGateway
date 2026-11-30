@@ -3,7 +3,7 @@
 namespace ThabeSoft.Codecs.Words;
 
 
-public abstract record class WordCodecDescriptor<TWord> : CodecDescriptor<TWord>, IRequiredBits
+public abstract record class WordCodecDescriptor<TWord> : CodecDescriptor<TWord>, IBitSized
 {
     static WordCodecDescriptor()
     {

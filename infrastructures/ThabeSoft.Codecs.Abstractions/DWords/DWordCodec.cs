@@ -3,7 +3,7 @@ using ThabeSoft.Primitives.Guard;
 namespace ThabeSoft.Codecs.DWords;
 
 
-public abstract record class DWordCodecDescriptor<TDWord> : CodecDescriptor<TDWord>, IRequiredBits
+public abstract record class DWordCodecDescriptor<TDWord> : CodecDescriptor<TDWord>, IBitSized
 {
     static DWordCodecDescriptor()
     {

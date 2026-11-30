@@ -47,7 +47,7 @@ internal abstract class SimulationDeviceBase(in SimulationDeviceBaseArgs args) :
         if (tagDescriptor.Address is not ModbusProtocolAddress dataAddrss)
             throw new InvalidOperationException("不支持的标签");
 
-        if (tagDescriptor.Codec is not IRequiredBits requiredBits)
+        if (tagDescriptor.Codec is not IBitSized requiredBits)
             throw new InvalidOperationException("不支持的标签");
 
         var scheduler = await _triggerManager.GetSchedulerAsync(triggerDescriptor, cancellationToken);

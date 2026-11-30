@@ -1,6 +1,5 @@
 ﻿using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
-using ThabeSoft.EdgeGateway.Configuration;
 using ThabeSoft.EdgeGateway.Configuration.Diff;
 
 namespace ThabeSoft.EdgeGateway.Hosting;
@@ -14,9 +13,6 @@ internal sealed class LaunchHostedService(
 {
     public async Task StartAsync(CancellationToken cancellationToken)
     {
-        System.Diagnostics.Debug.WriteLine(typeof(GatewayConfig).AssemblyQualifiedName);
-
-
         logger.LogTrace("网关启动中");
 
         await gateway.StartAsync(cancellationToken);

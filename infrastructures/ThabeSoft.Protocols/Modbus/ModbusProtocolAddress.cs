@@ -1,9 +1,10 @@
-﻿using ThabeSoft.Primitives.Guard;
+﻿using ThabeSoft.Codecs;
+using ThabeSoft.Primitives.Guard;
 
 namespace ThabeSoft.Protocols.Modbus;
 
 
-public sealed record class ModbusProtocolAddress : ProtocolAddress
+public sealed record class ModbusProtocolAddress : ProtocolAddress, IRequiredBits
 {
     public override ProtocolType ProtocolType => ProtocolType.Modbus;
     public required byte SlaveId { get; init; }

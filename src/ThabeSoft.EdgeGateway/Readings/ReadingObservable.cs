@@ -22,7 +22,7 @@ internal sealed class ReadingObservable<T>(
         var id = Guid.NewGuid();
         _observers[id] = observer;
 
-        return Disposer.From(() => _observers.TryRemove(id, out _));
+        return Disposer.Create(() => _observers.TryRemove(id, out _));
     }
     public IDisposable Subscribe(IObserver<Reading> observer)
     {

@@ -1,17 +1,8 @@
 ﻿namespace ThabeSoft.Primitives;
 
 
-public sealed class Disposer : IDisposable
+public static class Disposer
 {
-    private readonly Action _action;
-
-    public Disposer(Action action)
-    {
-        ArgumentNullException.ThrowIfNull(action);
-        _action = action;
-    }
-    public static Disposer From(Action action) => new(action);
-
-
-    public void Dispose() => _action.Invoke();
+    public static DelegateDisposable Create(Action action) => new(action);
+    public static DelegateDisposable<TState> Create<TState>(Action<TState> action, TState state) => new(action, state);
 }

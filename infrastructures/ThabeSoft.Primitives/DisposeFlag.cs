@@ -1,20 +1,13 @@
 ﻿using System.Diagnostics;
+using System.Runtime.CompilerServices;
 
 namespace ThabeSoft.Primitives;
-
-
-public interface IDisposeMarker
-{
-    bool IsDisposed { get; }
-    bool TryMarkDisposed();
-    void ThrowIfDisposed(object obj);
-}
 
 
 /// <summary>
 /// 释放标记
 /// </summary>
-public struct DisposeFlag : IDisposeMarker
+public struct DisposeFlag
 {
     private int _disposed;
 
@@ -35,5 +28,7 @@ public struct DisposeFlag : IDisposeMarker
 #if !NETSTANDARD2_0
     [StackTraceHidden]
 #endif
+    [DebuggerHidden]
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ThrowIfDisposed(object obj) => ObjectDisposedException.ThrowIf(IsDisposed, obj);
 }

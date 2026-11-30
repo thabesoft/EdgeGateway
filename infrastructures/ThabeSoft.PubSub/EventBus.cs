@@ -19,7 +19,7 @@ internal sealed class EventBus(ILogger<EventBus> logger) :
         var id = Guid.NewGuid();
         _handlers[id] = Warpper;
 
-        return Disposer.From(() => _handlers.TryRemove(id, out var handler));
+        return Disposer.Create(() => _handlers.TryRemove(id, out var handler));
 
 
         // 事件包装

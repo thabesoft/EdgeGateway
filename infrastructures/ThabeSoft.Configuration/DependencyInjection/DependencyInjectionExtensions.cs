@@ -4,7 +4,6 @@ using ThabeSoft.Configuration.Monitor;
 using ThabeSoft.Configuration.Json;
 using ThabeSoft.Configuration.Nodes;
 using ThabeSoft.Configuration.Paths;
-using ThabeSoft.PubSub;
 using Microsoft.Extensions.Logging;
 
 namespace ThabeSoft.Configuration.DependencyInjection;
@@ -48,14 +47,14 @@ public static class DependencyInjectionExtensions
         {
             var monitorDescriptor = ServiceDescriptor.Singleton<IConfigMonitor<T>>(sp =>
             {
-                var eventPublisher = sp.GetRequiredService<IEventPublisher>();
-                var eventSubscriber = sp.GetRequiredService<IEventSubscriber>();
                 var configSerializer = sp.GetRequiredService<IConfigSerializer>();
 
                 var configFileWatcherLogger = sp.GetRequiredService<ILogger<ConfigFileWatcher>>();
                 var configFileWatcher = new ConfigFileWatcher(configFilePath, configFileWatcherLogger) { Debounce = debouncePeriod };
 
-                return new ConfigMonitor<T>(eventPublisher, eventSubscriber, configSerializer, configFileWatcher);
+                var configMonitorLogger = sp.GetRequiredService<ILogger<ConfigMonitor<T>>>();
+
+                return new ConfigMonitor<T>(configSerializer, configFileWatcher, configMonitorLogger);
             });
 
             descriptors.Add(monitorDescriptor);

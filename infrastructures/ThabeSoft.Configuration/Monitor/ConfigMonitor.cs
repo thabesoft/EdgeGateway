@@ -1,37 +1,41 @@
-﻿using ThabeSoft.PubSub;
+﻿using Microsoft.Extensions.Logging;
+using System.Collections.Concurrent;
+using ThabeSoft.Primitives;
 
 namespace ThabeSoft.Configuration.Monitor;
 
 
 internal sealed class ConfigMonitor<T> : IConfigMonitor<T>, IDisposable
 {
-    private readonly IEventPublisher _eventPublisher;
+    private readonly ConcurrentDictionary<Guid, Func<T, CancellationToken, ValueTask>> _handlers = [];
     private readonly IConfigSerializer _configSerializer;
-    private readonly IEventSubscriber _eventSubscriber;
     private readonly ConfigFileWatcher _fileWatcher;
+    private readonly ILogger<ConfigMonitor<T>> _logger;
 
 
     public ConfigMonitor(
-            IEventPublisher eventPublisher,
-            IEventSubscriber eventSubscriber,
             IConfigSerializer configSerializer,
-            ConfigFileWatcher fileWatcher
+            ConfigFileWatcher fileWatcher,
+            ILogger<ConfigMonitor<T>> logger
         )
     {
         _fileWatcher = fileWatcher;
+        _logger = logger;
         fileWatcher.Changed += OnFileChanged;
 
-        _eventPublisher = eventPublisher;
         _configSerializer = configSerializer;
-        _eventSubscriber = eventSubscriber;
         _fileWatcher = fileWatcher;
     }
 
     public T? CurrentValue { get; private set; }
 
-    public IDisposable OnChange(Func<T, CancellationToken, ValueTask> action)
+
+    public IDisposable OnChange(Func<T, CancellationToken, ValueTask> handler)
     {
-        return _eventSubscriber.Subscribe<ConfigChangeMessage>((msg, ct) => action(msg.Config, ct));
+        var id = Guid.NewGuid();
+        _handlers[id] = handler;
+
+        return Disposer.Create(static state => state.Handlers.TryRemove(state.Id, out _), (Handlers: _handlers, Id: id));
     }
     public void Dispose()
     {
@@ -41,9 +45,26 @@ internal sealed class ConfigMonitor<T> : IConfigMonitor<T>, IDisposable
 
     private async Task OnFileChanged(CancellationToken cancellationToken)
     {
-        CurrentValue = await _configSerializer.DeserializeFileAsync<T>(_fileWatcher.FilePath, cancellationToken);
-        _ = _eventPublisher.PublishAsync(new ConfigChangeMessage(CurrentValue), cancellationToken);
-    }
+        var newConfig = await _configSerializer.DeserializeFileAsync<T>(_fileWatcher.FilePath, cancellationToken);
 
-    private record class ConfigChangeMessage(T Config) : IMessage;
+        CurrentValue = newConfig;
+
+        var tasks = _handlers.Values.Select(async x =>
+        {
+            try
+            {
+                await x.Invoke(newConfig, cancellationToken);
+            }
+            catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+            {
+
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "配置更新处理失败");
+            }
+        }).ToArray();
+
+        await Task.WhenAll(tasks);
+    }
 }

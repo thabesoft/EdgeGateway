@@ -1,7 +1,6 @@
 ﻿using NModbus;
 using NModbus.IO;
 using ThabeSoft.Codecs;
-using ThabeSoft.EdgeGateway.Protocols;
 using ThabeSoft.Protocols.Accessor;
 using ThabeSoft.Transports.Byte;
 

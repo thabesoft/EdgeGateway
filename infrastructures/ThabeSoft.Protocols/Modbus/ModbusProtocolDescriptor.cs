@@ -1,5 +1,4 @@
-﻿using ThabeSoft.EdgeGateway.Protocols;
-using ThabeSoft.Transports;
+﻿using ThabeSoft.Transports;
 
 namespace ThabeSoft.Protocols.Modbus;
 

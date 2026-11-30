@@ -1,7 +1,7 @@
 ﻿using ThabeSoft.EdgeGateway.Devices;
 using ThabeSoft.Lifecycles;
-using ThabeSoft.EdgeGateway.Protocols;
 using ThabeSoft.Transports;
+using ThabeSoft.Protocols;
 
 namespace ThabeSoft.EdgeGateway.Ports;
 

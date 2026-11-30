@@ -1,5 +1,4 @@
-﻿using ThabeSoft.EdgeGateway.Protocols;
-using ThabeSoft.Transports.Byte;
+﻿using ThabeSoft.Transports.Byte;
 
 namespace ThabeSoft.Protocols.Accessor;
 

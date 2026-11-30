@@ -1,6 +1,4 @@
-﻿using ThabeSoft.EdgeGateway.Protocols;
-
-namespace ThabeSoft.Protocols;
+﻿namespace ThabeSoft.Protocols;
 
 
 public abstract record class ProtocolAddress

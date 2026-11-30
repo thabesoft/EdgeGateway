@@ -7,8 +7,8 @@ using ThabeSoft.Lifecycles.StateMachines;
 using ThabeSoft.Protocols.Modbus;
 using ThabeSoft.EdgeGateway.Ports.Modbus.Ip;
 using ThabeSoft.EdgeGateway.Ports.Modbus.Serial;
-using ThabeSoft.EdgeGateway.Protocols;
 using ThabeSoft.Transports.Serial;
+using ThabeSoft.Protocols;
 
 namespace ThabeSoft.EdgeGateway.Ports.Modbus;
 

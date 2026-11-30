@@ -1,4 +1,4 @@
-﻿using ThabeSoft.EdgeGateway.Protocols;
+﻿using ThabeSoft.Protocols;
 using ThabeSoft.Transports;
 
 namespace ThabeSoft.EdgeGateway.Ports;

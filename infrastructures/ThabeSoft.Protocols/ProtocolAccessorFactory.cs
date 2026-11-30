@@ -1,7 +1,7 @@
 ﻿using ThabeSoft.Protocols.Accessor;
 using ThabeSoft.Transports.Byte;
 
-namespace ThabeSoft.EdgeGateway.Protocols;
+namespace ThabeSoft.Protocols;
 
 
 internal sealed class ProtocolAccessorFactory(IEnumerable<IProtocolAccessorResolver> resolvers) : IProtocolAccessorFactory

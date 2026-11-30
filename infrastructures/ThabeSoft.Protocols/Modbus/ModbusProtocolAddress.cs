@@ -1,6 +1,4 @@
 ﻿using ThabeSoft.Primitives.Guard;
-using ThabeSoft.EdgeGateway.Protocols;
-using ThabeSoft.Protocols;
 
 namespace ThabeSoft.Protocols.Modbus;
 

@@ -1,6 +1,5 @@
 ﻿using ThabeSoft.Configuration.Nodes;
 using ThabeSoft.Primitives.Guard;
-using ThabeSoft.EdgeGateway.Protocols;
 using ThabeSoft.Configuration.Mapping;
 
 namespace ThabeSoft.Protocols.Modbus;

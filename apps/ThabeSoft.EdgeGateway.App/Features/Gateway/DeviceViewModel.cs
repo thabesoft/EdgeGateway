@@ -6,9 +6,9 @@ using ThabeSoft.EdgeGateway.App.Services;
 using ThabeSoft.EdgeGateway.Devices;
 using ThabeSoft.PubSub;
 using ThabeSoft.Lifecycles;
-using ThabeSoft.EdgeGateway.Protocols;
 using ThabeSoft.EdgeGateway.Subscription;
 using ThabeSoft.EdgeGateway.Messages;
+using ThabeSoft.Protocols;
 
 namespace ThabeSoft.EdgeGateway.App.Features.Gateway;
 

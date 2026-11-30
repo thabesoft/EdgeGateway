@@ -5,7 +5,6 @@ using ThabeSoft.Configuration.Mapping;
 using ThabeSoft.Configuration.Nodes;
 using ThabeSoft.EdgeGateway.Devices;
 using ThabeSoft.EdgeGateway.Ports;
-using ThabeSoft.EdgeGateway.Protocols;
 using ThabeSoft.EdgeGateway.Subscription;
 using ThabeSoft.Primitives;
 using ThabeSoft.Primitives.Guard;

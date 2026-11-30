@@ -1,8 +1,8 @@
-﻿using ThabeSoft.EdgeGateway.Protocols;
-using ThabeSoft.Lifecycles;
+﻿using ThabeSoft.Lifecycles;
 using ThabeSoft.Lifecycles.Collections;
 using ThabeSoft.Lifecycles.StateMachines;
 using ThabeSoft.Primitives.Guard;
+using ThabeSoft.Protocols;
 
 namespace ThabeSoft.EdgeGateway.Devices;
 

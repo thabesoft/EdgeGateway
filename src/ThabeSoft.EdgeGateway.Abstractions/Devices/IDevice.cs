@@ -1,8 +1,8 @@
 ﻿using ThabeSoft.Lifecycles;
-using ThabeSoft.EdgeGateway.Protocols;
 using ThabeSoft.EdgeGateway.Subscription;
 using ThabeSoft.Triggers;
 using ThabeSoft.Protocols.Accessor;
+using ThabeSoft.Protocols;
 
 namespace ThabeSoft.EdgeGateway.Devices;
 

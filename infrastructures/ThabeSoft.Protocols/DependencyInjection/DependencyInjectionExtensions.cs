@@ -2,7 +2,6 @@
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using System.Diagnostics.CodeAnalysis;
 using ThabeSoft.Configuration.Mapping;
-using ThabeSoft.EdgeGateway.Protocols;
 using ThabeSoft.Protocols.Accessor;
 
 namespace ThabeSoft.Protocols.DependencyInjection;

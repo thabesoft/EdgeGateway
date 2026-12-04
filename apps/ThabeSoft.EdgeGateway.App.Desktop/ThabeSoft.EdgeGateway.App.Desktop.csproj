@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk">
+ï»¿<Project Sdk="Microsoft.NET.Sdk">
 	<PropertyGroup>
 		<OutputType>WinExe</OutputType>
 		<TargetFrameworks>net10.0</TargetFrameworks>
@@ -30,28 +30,31 @@
 		<None Update="appsettings.json">
 			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
 		</None>
+		<None Update="Gateway.json">
+		  <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</None>
 	</ItemGroup>
 
 	<!-- Aot-->
 	<PropertyGroup>
 
-		<!-- ¿ªÆô AOT ·¢²¼ -->
+		<!-- ï¿½ï¿½ï¿½ï¿½ AOT ï¿½ï¿½ï¿½ï¿½ -->
 		<PublishAot>true</PublishAot>
-		<!-- ÉùÃ÷Óë AOT ¼æÈÝ -->
+		<!-- ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ AOT ï¿½ï¿½ï¿½ï¿½ -->
 		<IsAotCompatible>true</IsAotCompatible>
-		<!-- ¼ì²éÒýÓÃµÄ¿âÊÇ·ñÓë AOT ¼æÈÝ -->
+		<!-- ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ÃµÄ¿ï¿½ï¿½Ç·ï¿½ï¿½ï¿½ AOT ï¿½ï¿½ï¿½ï¿½ -->
 		<VerifyReferenceAotCompatibility>true</VerifyReferenceAotCompatibility>
 
-		<!-- AOT ÓÅ»¯Ñ¡Ïî -->
-		<!-- partial: ¾¡¿ÉÄÜ¼ô²Ã£¬µ«±£Áô¿ÉÄÜÍ¨¹ý·´ÉäÊ¹ÓÃµÄ´úÂë -->
+		<!-- AOT ï¿½Å»ï¿½Ñ¡ï¿½ï¿½ -->
+		<!-- partial: ï¿½ï¿½ï¿½ï¿½ï¿½Ü¼ï¿½Ã£ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Í¨ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ê¹ï¿½ÃµÄ´ï¿½ï¿½ï¿½ -->
 		<TrimMode>partial</TrimMode>
-		<!-- È«Çò»¯²»±äÄ£Ê½£¬¿É¼õÐ¡Ìå»ý£¬µ«È·±£ÄãµÄÓ¦ÓÃ²»ÐèÒªÌØ¶¨ÎÄ»¯ÐÅÏ¢ -->
+		<!-- È«ï¿½ò»¯²ï¿½ï¿½ï¿½Ä£Ê½ï¿½ï¿½ï¿½É¼ï¿½Ð¡ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½È·ï¿½ï¿½ï¿½ï¿½ï¿½Ó¦ï¿½Ã²ï¿½ï¿½ï¿½Òªï¿½Ø¶ï¿½ï¿½Ä»ï¿½ï¿½ï¿½Ï¢ -->
 		<InvariantGlobalization>true</InvariantGlobalization>
-		<!-- AOT ±àÒëÆ÷ÓÅ»¯Æ«ºÃ£ºSize »ò Speed -->
+		<!-- AOT ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Å»ï¿½Æ«ï¿½Ã£ï¿½Size ï¿½ï¿½ Speed -->
 		<IlcOptimizationPreference>Size</IlcOptimizationPreference>
-		<!-- ºÏ²¢ÏàÍ¬µÄ·½·¨ÌåÒÔ¼õÐ¡Ìå»ý -->
+		<!-- ï¿½Ï²ï¿½ï¿½ï¿½Í¬ï¿½Ä·ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ô¼ï¿½Ð¡ï¿½ï¿½ï¿½ -->
 		<IlcFoldIdenticalMethodBodies>true</IlcFoldIdenticalMethodBodies>
-		<!-- JIT ±àÒëÆ÷ÓÅ»¯Æ«ºÃ£º´Ë´¦Îª Speed -->
+		<!-- JIT ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Å»ï¿½Æ«ï¿½Ã£ï¿½ï¿½Ë´ï¿½Îª Speed -->
 		<OptimizationPreference>Speed</OptimizationPreference>
 
 	</PropertyGroup>

@@ -32,6 +32,9 @@ internal static class EdgeGatewayHost
         return hostBuilder
             .ConfigureServices((context, descriptors) =>
             {
+                // Json配置解析
+                descriptors.AddJsonConfig();
+
                 // 生命周期
                 descriptors.AddLifecycles();
 
@@ -53,7 +56,6 @@ internal static class EdgeGatewayHost
                 // 网关
                 descriptors.AddEdgeGateway();
                 descriptors.AddEdgeGatewayHost();
-                // 配置
                 var configFilePath = context.Configuration.GetValue<string>("Gateway:Config:FilePath").Required("缺少配置文件路径");
                 descriptors.AddJsonConfigMonitor<GatewayConfig>(configFilePath);
 

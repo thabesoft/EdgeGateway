@@ -26,7 +26,11 @@ internal sealed class ConfigMonitor<T> : IConfigMonitor<T>, IAsyncDisposable
         _configSerializer = configSerializer;
         _singleSlotTaskExecutor = new SingleSlotTaskExecutor();
 
-        _watcher = new FileSystemWatcher(Path.GetDirectoryName(filePath), Path.GetFileName(filePath))
+        // 文件监视
+        var fullPath = Path.GetFullPath(filePath);
+        var dir = Path.GetDirectoryName(fullPath);
+        var fileName = Path.GetFileName(fullPath);
+        _watcher = new FileSystemWatcher(dir, fileName)
         {
             NotifyFilter = NotifyFilters.LastWrite | NotifyFilters.Size | NotifyFilters.FileName,
             EnableRaisingEvents = true

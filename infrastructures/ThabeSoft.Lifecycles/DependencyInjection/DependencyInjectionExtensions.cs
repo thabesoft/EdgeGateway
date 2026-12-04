@@ -14,7 +14,7 @@ public static class DependencyInjectionExtensions
     extension(IServiceCollection descriptors)
     {
         /// <summary>
-        /// 提供生命周期创建能力
+        /// 添加生命周期模块
         /// </summary>
         public IServiceCollection AddLifecycles()
         {

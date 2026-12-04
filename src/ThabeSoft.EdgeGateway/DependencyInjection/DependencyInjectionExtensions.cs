@@ -24,14 +24,41 @@ public static class DependencyInjectionExtensions
         /// </summary>
         public IServiceCollection AddEdgeGateway(GatewayDescriptor? gatewayDescriptor = null)
         {
-            descriptors.AddEdgeGatewayEvents();
-            descriptors.AddEdgeGatewayReadings();
-            descriptors.AddEdgeGatewaySubscriptions();
-            descriptors.AddEdgeGatewayDevices();
-            descriptors.AddEdgeGatewayPorts();
-            descriptors.AddEdgeGatewayCore(gatewayDescriptor ?? new());
+            // 配置解析
+            descriptors.TryAddSingleton<GatewayConfigApplier>();
+            descriptors.TryAddEnumerable(ServiceDescriptor.Singleton<IConfigMapper<GatewayConfig>, GatewayConfigMapper>());
+            descriptors.TryAddEnumerable(ServiceDescriptor.Singleton<IConfigMapper<RetryDescriptor>, RetryDescriptorConfigMapper>());
+            // 事件总线
+            descriptors.TryAddSingleton<EventBus>();
+            descriptors.TryAddSingleton<IEventPublisher>(sp => sp.GetRequiredService<EventBus>());
+            descriptors.TryAddSingleton<IEventSubscriber>(sp => sp.GetRequiredService<EventBus>());
 
-            descriptors.AddEdgeGatewayConfig();
+
+
+            // 数据点读取
+            descriptors.TryAddSingleton<ReadingSinkBus>();
+            descriptors.TryAddSingleton<IReadingSink, TestReadingSink>();
+
+            // 订阅管理
+            descriptors.TryAddSingleton<SubscriptionFactory>();
+            descriptors.TryAddSingleton<SubscriptionManagerFactory>();
+
+            // 设备管理
+            descriptors.TryAddSingleton<DeviceFactory>();
+            descriptors.TryAddSingleton<DeviceManagerFactory>();
+
+            // 端口管理
+            descriptors.TryAddSingleton<PortFactory>();
+            descriptors.TryAddSingleton<PortManagerFactory>();
+
+            // 网关管理
+            descriptors.TryAddSingleton<GatewayFactory>();
+            descriptors.TryAddSingleton<IGateway>(sp =>
+            {
+                var gatewayFactory = sp.GetRequiredService<GatewayFactory>();
+                return gatewayFactory.Create(gatewayDescriptor ?? new());
+            });
+
             return descriptors;
         }
 
@@ -41,74 +68,6 @@ public static class DependencyInjectionExtensions
         public IServiceCollection AddEdgeGatewayHost()
         {
             return descriptors.AddHostedService<LaunchHostedService>();
-        }
-
-
-        /// <summary>
-        /// 提供网关配置解析映射能力
-        /// </summary>
-        internal void AddEdgeGatewayConfig()
-        {
-            descriptors.TryAddSingleton<GatewayConfigApplier>();
-            // Gateway
-            descriptors.TryAddEnumerable(ServiceDescriptor.Singleton<IConfigMapper<GatewayConfig>, GatewayConfigMapper>());
-            // Retry
-            descriptors.TryAddEnumerable(ServiceDescriptor.Singleton<IConfigMapper<RetryDescriptor>, RetryDescriptorConfigMapper>());
-        }
-
-        /// <summary>
-        /// 提供网关和网关工厂
-        /// </summary>
-        internal void AddEdgeGatewayCore(GatewayDescriptor descriptor)
-        {
-            descriptors.TryAddSingleton<GatewayFactory>();
-            descriptors.TryAddSingleton<IGateway>(sp =>
-            {
-                var gatewayFactory = sp.GetRequiredService<GatewayFactory>();
-                return gatewayFactory.Create(descriptor);
-            });
-        }
-        /// <summary>
-        /// 提供网关端口管理能力
-        /// </summary>
-        internal void AddEdgeGatewayPorts()
-        {
-            descriptors.TryAddSingleton<PortFactory>();
-            descriptors.TryAddSingleton<PortManagerFactory>();
-        }
-        /// <summary>
-        /// 提供网关设备管理能力
-        /// </summary>
-        internal void AddEdgeGatewayDevices()
-        {
-            descriptors.TryAddSingleton<DeviceFactory>();
-            descriptors.TryAddSingleton<DeviceManagerFactory>();
-        }
-        /// <summary>
-        /// 提供网关订阅管理能力
-        /// </summary>
-        internal void AddEdgeGatewaySubscriptions()
-        {
-            descriptors.TryAddSingleton<SubscriptionFactory>();
-            descriptors.TryAddSingleton<SubscriptionManagerFactory>();
-        }
-        /// <summary>
-        /// 提供网关数据点读取能力
-        /// </summary>
-        internal void AddEdgeGatewayReadings()
-        {
-            descriptors.TryAddSingleton<ReadingSinkBus>();
-            descriptors.TryAddSingleton<IReadingSink, TestReadingSink>();
-        }
-
-        /// <summary>
-        /// 提供网关事件订阅发布能力
-        /// </summary>
-        internal void AddEdgeGatewayEvents()
-        {
-            descriptors.TryAddSingleton<EventBus>();
-            descriptors.TryAddSingleton<IEventPublisher>(sp => sp.GetRequiredService<EventBus>());
-            descriptors.TryAddSingleton<IEventSubscriber>(sp => sp.GetRequiredService<EventBus>());
         }
     }
 }

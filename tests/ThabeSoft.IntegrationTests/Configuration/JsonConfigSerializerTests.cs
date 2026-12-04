@@ -115,12 +115,12 @@ public class JsonConfigSerializerTests
             .ConfigureServices(x => x
                 .AddLogging()
                 .AddJsonConfig()
-                .AddEthernetTransportConfig()
-                .AddSerialTransportConfig()
-                .AddCodecsConfig()
-                .AddTriggersConfig()
+                .AddEthernetTransportDescriptorConfigMapper()
+                .AddSerialTransportDescriptorConfigMapper()
+                .AddCodecsConfigMapper()
+                .AddTriggersConfigMapper()
                 .AddProtocols()
-                .AddModbusProtocolConfig())
+                .AddModbusProtocolConfigMapper())
             .Build();
 
         var serializer = app.Services.GetRequiredService<IConfigSerializer>();

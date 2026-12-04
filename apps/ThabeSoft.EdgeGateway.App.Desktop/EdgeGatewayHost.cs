@@ -32,47 +32,34 @@ internal static class EdgeGatewayHost
         return hostBuilder
             .ConfigureServices((context, descriptors) =>
             {
-                /*---- 生命周期 ----*/
+                // 生命周期
                 descriptors.AddLifecycles();
 
-
-                /*---- 触发器----*/
+                // 触发器
                 descriptors.AddTriggers();
-                descriptors.AddTriggersConfig();
 
-
-                /*---- 编码器----*/
+                // 编码器
                 descriptors.AddCodecs();
-                descriptors.AddCodecsConfig();
 
+                // 传输
+                descriptors.AddTransportConnectionFactory();
+                descriptors.AddSerialTransport();    // 串行
+                descriptors.AddEthernetTransport();  // 以太
 
-                /*---- 传输 ----*/
-                descriptors.AddTransports();
-                // 串行
-                descriptors.AddSerialTransport();
-                descriptors.AddSerialTransportConfig();
-                // 以太
-                descriptors.AddEthernetTransport();
-                descriptors.AddEthernetTransportConfig();
+                // 协议
+                descriptors.AddProtocolAccessorFactory();
+                descriptors.AddModbusProtocol();  // Modbus
 
-
-                /*---- 协议 ----*/
-                descriptors.AddProtocols();
-                // Modbus
-                descriptors.AddModbusProtocol();
-                descriptors.AddModbusProtocolConfig();
-
-
-                /*---- 网关 ----*/
+                // 网关
                 descriptors.AddEdgeGateway();
                 descriptors.AddEdgeGatewayHost();
                 // 配置
                 var configFilePath = context.Configuration.GetValue<string>("Gateway:Config:FilePath").Required("缺少配置文件路径");
                 var configRealoadDebounce = context.Configuration.GetValue<TimeSpan>("Gateway:Config:Debounce");
-                descriptors.AddJsonConfig<GatewayConfig>(configFilePath, configRealoadDebounce);
+                descriptors.AddJsonConfigMonitor<GatewayConfig>(configFilePath, configRealoadDebounce);
 
 
-                /*---- 客户端----*/
+                // 客户端
                 descriptors.AddEdgeGatewayApp();
                 descriptors.AddEdgeGatewayAppDesktop();
             });

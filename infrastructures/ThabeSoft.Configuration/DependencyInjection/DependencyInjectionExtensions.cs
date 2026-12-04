@@ -18,73 +18,40 @@ public static class DependencyInjectionExtensions
         /// </summary>
         public IServiceCollection AddJsonConfig()
         {
-            descriptors.AddConfigPaths();
-            descriptors.AddConfigSerializer();
-            descriptors.AddJsonConfigNodeParse();
+            // 配置路径解析
+            descriptors.TryAddEnumerable(ServiceDescriptor.Singleton<IConfigPathParser, ConfigPathParser>());
+            descriptors.TryAddEnumerable(ServiceDescriptor.Singleton<IConfigPathEvaluator, ConfigPathEvaluator>());
+
+            // 配置序列化
+            descriptors.TryAddEnumerable(ServiceDescriptor.Singleton<IConfigSerializer, ConfigSerializer>());
+
+            // 配置节点解析
+            descriptors.TryAddEnumerable(ServiceDescriptor.Singleton<IConfigNodeParser, JsonConfigNodeParser>());
 
             return descriptors;
         }
 
         /// <summary>
-        /// 提供Json动态解析能力
+        /// 提供Json配置文件监视能力, 通过 <see cref="IConfigMonitor{T}"/> 拿到最新数据或者订阅更新
         /// </summary>
-        public IServiceCollection AddJsonConfig<T>(string configFilePath, TimeSpan debouncePeriod)
-        {
-            descriptors.AddConfigPaths();
-            descriptors.AddConfigSerializer();
-            descriptors.AddJsonConfigNodeParse();
-            descriptors.AddConfigFileMonitor<T>(configFilePath, debouncePeriod);
-
-            return descriptors;
-        }
-
-
-
-        /// <summary>
-        /// 提供配置文件监视能力, 通过 <see cref="IConfigMonitor{T}"/> 拿到最新数据或者订阅更新
-        /// </summary>
-        internal IServiceCollection AddConfigFileMonitor<T>(string configFilePath, TimeSpan debouncePeriod)
+        public IServiceCollection AddJsonConfigMonitor<T>(string configFilePath, TimeSpan debouncePeriod)
         {
             var monitorDescriptor = ServiceDescriptor.Singleton<IConfigMonitor<T>>(sp =>
             {
+                // 序列化
                 var configSerializer = sp.GetRequiredService<IConfigSerializer>();
-
+                // 文件监视
                 var configFileWatcherLogger = sp.GetRequiredService<ILogger<ConfigFileWatcher>>();
                 var configFileWatcher = new ConfigFileWatcher(configFilePath, configFileWatcherLogger) { Debounce = debouncePeriod };
-
+                // 日志
                 var configMonitorLogger = sp.GetRequiredService<ILogger<ConfigMonitor<T>>>();
+
 
                 return new ConfigMonitor<T>(configSerializer, configFileWatcher, configMonitorLogger);
             });
 
             descriptors.Add(monitorDescriptor);
-            return descriptors;
-        }
 
-        /// <summary>
-        /// 提供配置路径解析能力
-        /// </summary>
-        internal IServiceCollection AddConfigPaths()
-        {
-            descriptors.TryAddEnumerable(ServiceDescriptor.Singleton<IConfigPathParser, ConfigPathParser>());
-            descriptors.TryAddEnumerable(ServiceDescriptor.Singleton<IConfigPathEvaluator, ConfigPathEvaluator>());
-
-            return descriptors;
-        }
-        /// <summary>
-        /// 提供配置序列化能力
-        /// </summary>
-        internal IServiceCollection AddConfigSerializer()
-        {
-            descriptors.TryAddEnumerable(ServiceDescriptor.Singleton<IConfigSerializer, ConfigSerializer>());
-            return descriptors;
-        }
-        /// <summary>
-        /// 提供配置解析能力
-        /// </summary>
-        internal IServiceCollection AddJsonConfigNodeParse()
-        {
-            descriptors.TryAddEnumerable(ServiceDescriptor.Singleton<IConfigNodeParser, JsonConfigNodeParser>());
             return descriptors;
         }
     }

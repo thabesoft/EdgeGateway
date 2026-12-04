@@ -12,9 +12,9 @@ public static class DependencyInjectionExtensions
     extension(IServiceCollection descriptors)
     {
         /// <summary>
-        /// 提供网关协议管理能力
+        /// 添加协议工厂
         /// </summary>
-        public IServiceCollection AddProtocols()
+        public IServiceCollection AddProtocolAccessorFactory()
         {
             descriptors.TryAddSingleton<IProtocolAccessorFactory, ProtocolAccessorFactory>();
             return descriptors;

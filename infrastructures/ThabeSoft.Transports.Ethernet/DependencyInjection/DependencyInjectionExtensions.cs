@@ -12,22 +12,17 @@ public static class DependencyInjectionExtensions
     extension(IServiceCollection descriptors)
     {
         /// <summary>
-        /// 提供以太传输能力
+        /// 添加以太传输和配置解析能力
         /// </summary>
         public IServiceCollection AddEthernetTransport()
         {
+            // 传输连接解析器
             descriptors.TryAddEnumerable(ServiceDescriptor.Singleton<ITransportConnectionResolver, TcpTransportConnectionResolver>());
             descriptors.TryAddEnumerable(ServiceDescriptor.Singleton<ITransportConnectionResolver, UdpTransportConnectionResolver>());
 
-            return descriptors;
-        }
-
-        /// <summary>
-        /// 提供以太配置映射能力
-        /// </summary>
-        public IServiceCollection AddEthernetTransportConfig()
-        {
+            // 传输配置映射器
             descriptors.AddTransportConfigMapper<IpTransportDescriptorConfigMapper>();
+
             return descriptors;
         }
     }

@@ -11,14 +11,13 @@ public static class DependencyInjectionExtensions
     extension(IServiceCollection descriptors)
     {
         /// <summary>
-        /// 提供网关传输管理能力
+        /// 添加传输连接工厂
         /// </summary>
-        public IServiceCollection AddTransports()
+        public IServiceCollection AddTransportConnectionFactory()
         {
             descriptors.TryAddSingleton<ITransportConnectionFactory, TransportConnectionFactory>();
             return descriptors;
         }
-
 
         /// <summary>
         /// 添加传输配置映射器

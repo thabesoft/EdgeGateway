@@ -11,27 +11,46 @@ public static class DependencyInjectionExtensions
     extension(IServiceCollection descriptors)
     {
         /// <summary>
-        /// 添加触发器
+        /// 添加触发器模块
         /// </summary>
         public IServiceCollection AddTriggers()
         {
-            descriptors.TryAddSingleton<ITriggerScheduler, TriggerScheduler>();
-            descriptors.TryAddSingleton<ITriggerFactory, TriggerFactory>();
-
-
-            descriptors.TryAddSingleton(TimeProvider.System);
-            descriptors.TryAddEnumerable(ServiceDescriptor.Singleton<ITriggerResolver, IntervalTriggerResolver>());
-            descriptors.TryAddEnumerable(ServiceDescriptor.Singleton<ITriggerResolver, SignalTriggerResolver>());
+            descriptors.AddTriggerScheduling();
+            descriptors.AddIntervalTrigger();
+            descriptors.AddSignalTrigger();
 
             return descriptors;
         }
 
         /// <summary>
-        /// 添加触发器配置映射
+        /// 添加触发器调度能力
         /// </summary>
-        public IServiceCollection AddTriggersConfig()
+        public IServiceCollection AddTriggerScheduling()
         {
+            descriptors.TryAddSingleton<ITriggerScheduler, TriggerScheduler>();
+            descriptors.TryAddSingleton<ITriggerFactory, TriggerFactory>();
+            return descriptors;
+        }
+
+        /// <summary>
+        /// 添加间隔触发器能力
+        /// </summary>
+        public IServiceCollection AddIntervalTrigger()
+        {
+            descriptors.TryAddSingleton(TimeProvider.System);
+            descriptors.TryAddEnumerable(ServiceDescriptor.Singleton<ITriggerResolver, IntervalTriggerResolver>());
+
+            // Config
             descriptors.AddTriggerConfigMapper<IntervalTriggerDescriptorConfigMapper>();
+            return descriptors;
+        }
+
+        /// <summary>
+        /// 添加信号触发器能力
+        /// </summary>
+        public IServiceCollection AddSignalTrigger()
+        {
+            descriptors.TryAddEnumerable(ServiceDescriptor.Singleton<ITriggerResolver, SignalTriggerResolver>());
             return descriptors;
         }
     }

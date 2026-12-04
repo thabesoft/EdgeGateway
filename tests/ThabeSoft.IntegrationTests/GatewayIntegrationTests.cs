@@ -67,8 +67,8 @@ public class GatewayIntegrationTests
 
                 // 缃戝叧
                 .AddModbusProtocol()
-                .AddProtocols()
-                .AddTransports()
+                .AddProtocolAccessorFactory()
+                .AddTransportConnectionFactory()
                 .AddEthernetTransport())
             .Build();
 
@@ -101,9 +101,9 @@ public class GatewayIntegrationTests
 
 
     /// <summary>
-    /// 闇�瑕佸閮?Modbus 浠庣珯锛?27.0.0.1:2334锛夐厤鍚堬紝榛樿涓嶅弬涓庤嚜鍔ㄥ寲娴嬭瘯銆?    /// </summary>
+    /// 闇瑕佸閮?Modbus 浠庣珯锛?27.0.0.1:2334锛夐厤鍚堬紝榛樿涓嶅弬涓庤嚜鍔ㄥ寲娴嬭瘯銆?    /// </summary>
     [TestMethod]
-    [Ignore("闇�瑕佸閮?Modbus 浠庣珯鐩戝惉 127.0.0.1:2334")]
+    [Ignore("闇瑕佸閮?Modbus 浠庣珯鐩戝惉 127.0.0.1:2334")]
     public async Task StartGateway()
     {
         ConcurrentQueue<double> values = [];

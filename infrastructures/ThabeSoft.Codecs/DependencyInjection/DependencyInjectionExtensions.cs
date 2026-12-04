@@ -15,7 +15,20 @@ public static class DependencyInjectionExtensions
 {
     extension(IServiceCollection descriptors)
     {
+        /// <summary>
+        /// 添加编码器模块
+        /// </summary>
         public IServiceCollection AddCodecs()
+        {
+            descriptors.AddCodecResolver();
+            descriptors.AddCodecsConfigMapper();
+            return descriptors;
+        }
+
+        /// <summary>
+        /// 添加编码能力
+        /// </summary>
+        internal void AddCodecResolver()
         {
             descriptors.TryAddEnumerable(ServiceDescriptor.Singleton<ICodecFactory, CodecFactory>());
 
@@ -40,12 +53,12 @@ public static class DependencyInjectionExtensions
 
             // Bits
             descriptors.TryAddEnumerable(ServiceDescriptor.Singleton<ICodecResolver<BitArray>, BitsCodecResolver>());
-
-
-            return descriptors;
         }
 
-        public IServiceCollection AddCodecsConfig()
+        /// <summary>
+        /// 添加编码配置解析能力
+        /// </summary>
+        internal void AddCodecsConfigMapper()
         {
             descriptors.TryAddSingleton<CodecDescriptorConfigMapper>();
 
@@ -70,9 +83,6 @@ public static class DependencyInjectionExtensions
 
             // bits
             descriptors.TryAddSingleton<IConfigMapper<CodecDescriptor<BitArray>>>(sp => sp.GetRequiredService<CodecDescriptorConfigMapper>());
-
-
-            return descriptors;
         }
     }
 }

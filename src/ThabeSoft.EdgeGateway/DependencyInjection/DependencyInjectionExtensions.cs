@@ -5,6 +5,7 @@ using ThabeSoft.EdgeGateway.Configuration;
 using ThabeSoft.EdgeGateway.Configuration.Diff;
 using ThabeSoft.EdgeGateway.Configuration.Mappers;
 using ThabeSoft.EdgeGateway.Devices;
+using ThabeSoft.EdgeGateway.Events;
 using ThabeSoft.EdgeGateway.Hosting;
 using ThabeSoft.EdgeGateway.Ports;
 using ThabeSoft.EdgeGateway.Readings;
@@ -19,10 +20,11 @@ public static class DependencyInjectionExtensions
     extension(IServiceCollection descriptors)
     {
         /// <summary>
-        /// 添加网关业务: Readings, Subscriptions, Devices, Ports, Gateway, Config
+        /// 添加网关业务: Event, Readings, Subscriptions, Devices, Ports, Gateway, Config
         /// </summary>
         public IServiceCollection AddEdgeGateway(GatewayDescriptor? gatewayDescriptor = null)
         {
+            descriptors.AddEdgeGatewayEvents();
             descriptors.AddEdgeGatewayReadings();
             descriptors.AddEdgeGatewaySubscriptions();
             descriptors.AddEdgeGatewayDevices();
@@ -41,25 +43,23 @@ public static class DependencyInjectionExtensions
             return descriptors.AddHostedService<LaunchHostedService>();
         }
 
+
         /// <summary>
         /// 提供网关配置解析映射能力
         /// </summary>
-        public IServiceCollection AddEdgeGatewayConfig()
+        internal void AddEdgeGatewayConfig()
         {
             descriptors.TryAddSingleton<GatewayConfigApplier>();
             // Gateway
             descriptors.TryAddEnumerable(ServiceDescriptor.Singleton<IConfigMapper<GatewayConfig>, GatewayConfigMapper>());
             // Retry
             descriptors.TryAddEnumerable(ServiceDescriptor.Singleton<IConfigMapper<RetryDescriptor>, RetryDescriptorConfigMapper>());
-
-            return descriptors;
         }
-
 
         /// <summary>
         /// 提供网关和网关工厂
         /// </summary>
-        internal IServiceCollection AddEdgeGatewayCore(GatewayDescriptor descriptor)
+        internal void AddEdgeGatewayCore(GatewayDescriptor descriptor)
         {
             descriptors.TryAddSingleton<GatewayFactory>();
             descriptors.TryAddSingleton<IGateway>(sp =>
@@ -67,47 +67,48 @@ public static class DependencyInjectionExtensions
                 var gatewayFactory = sp.GetRequiredService<GatewayFactory>();
                 return gatewayFactory.Create(descriptor);
             });
-            return descriptors;
         }
         /// <summary>
         /// 提供网关端口管理能力
         /// </summary>
-        internal IServiceCollection AddEdgeGatewayPorts()
+        internal void AddEdgeGatewayPorts()
         {
             descriptors.TryAddSingleton<PortFactory>();
             descriptors.TryAddSingleton<PortManagerFactory>();
-
-            return descriptors;
         }
         /// <summary>
         /// 提供网关设备管理能力
         /// </summary>
-        internal IServiceCollection AddEdgeGatewayDevices()
+        internal void AddEdgeGatewayDevices()
         {
             descriptors.TryAddSingleton<DeviceFactory>();
             descriptors.TryAddSingleton<DeviceManagerFactory>();
-
-            return descriptors;
         }
         /// <summary>
         /// 提供网关订阅管理能力
         /// </summary>
-        internal IServiceCollection AddEdgeGatewaySubscriptions()
+        internal void AddEdgeGatewaySubscriptions()
         {
             descriptors.TryAddSingleton<SubscriptionFactory>();
             descriptors.TryAddSingleton<SubscriptionManagerFactory>();
-
-            return descriptors;
         }
         /// <summary>
         /// 提供网关数据点读取能力
         /// </summary>
-        internal IServiceCollection AddEdgeGatewayReadings()
+        internal void AddEdgeGatewayReadings()
         {
             descriptors.TryAddSingleton<ReadingSinkBus>();
             descriptors.TryAddSingleton<IReadingSink, TestReadingSink>();
+        }
 
-            return descriptors;
+        /// <summary>
+        /// 提供网关事件订阅发布能力
+        /// </summary>
+        internal void AddEdgeGatewayEvents()
+        {
+            descriptors.TryAddSingleton<EventBus>();
+            descriptors.TryAddSingleton<IEventPublisher>(sp => sp.GetRequiredService<EventBus>());
+            descriptors.TryAddSingleton<IEventSubscriber>(sp => sp.GetRequiredService<EventBus>());
         }
     }
 }

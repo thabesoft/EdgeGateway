@@ -1,10 +1,10 @@
-ï»¿using Avalonia.Collections;
+using Avalonia.Collections;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using SukiUI.Toasts;
 using ThabeSoft.EdgeGateway.App.Services;
 using ThabeSoft.EdgeGateway.Devices;
-using ThabeSoft.PubSub;
+using ThabeSoft.EdgeGateway.Events;
 using ThabeSoft.Lifecycles;
 using ThabeSoft.EdgeGateway.Subscription;
 using ThabeSoft.EdgeGateway.Messages;
@@ -70,18 +70,18 @@ internal sealed partial class DeviceViewModel : ObservableObject, IDisposable
     [RelayCommand]
     private async Task StartAsync()
     {
-        await _sukiToastManager.ExecuteWithToastAsync(_device.StartAsync, "å¯åŠ¨è®¾å¤‡");
+        await _sukiToastManager.ExecuteWithToastAsync(_device.StartAsync, "Æô¶¯Éè±¸");
     }
     [RelayCommand]
     private async Task StopAsync()
     {
-        await _sukiToastManager.ExecuteWithToastAsync(_device.StopAsync, "åœæ­¢è®¾å¤‡");
+        await _sukiToastManager.ExecuteWithToastAsync(_device.StopAsync, "Í£Ö¹Éè±¸");
     }
     [RelayCommand]
     private async Task RemoveSubscriptionAsync(SubscriptionId id)
     {
         await _sukiToastManager.ExecuteWithToastAsync(async ct =>
-            await _device.RemoveSubscriptionAsync(id, ct), "åˆ é™¤è®¢é˜…");
+            await _device.RemoveSubscriptionAsync(id, ct), "É¾³ý¶©ÔÄ");
     }
 
 

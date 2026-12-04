@@ -1,4 +1,4 @@
-﻿<Project Sdk="MSTest.Sdk/4.5.2">
+<Project Sdk="MSTest.Sdk/4.5.2">
 
 	<PropertyGroup>
 		<TargetFrameworks>net11.0</TargetFrameworks>
@@ -17,7 +17,6 @@
 		<ProjectReference Include="..\..\infrastructures\ThabeSoft.Lifecycles\ThabeSoft.Lifecycles.csproj" />
 		<ProjectReference Include="..\..\infrastructures\ThabeSoft.Primitives\ThabeSoft.Primitives.csproj" />
 		<ProjectReference Include="..\..\infrastructures\ThabeSoft.Protocols.Modbus\ThabeSoft.Protocols.Modbus.csproj" />
-		<ProjectReference Include="..\..\infrastructures\ThabeSoft.PubSub\ThabeSoft.PubSub.csproj" />
 		<ProjectReference Include="..\..\infrastructures\ThabeSoft.Transports.Ethernet\ThabeSoft.Transports.Ethernet.csproj" />
 		<ProjectReference Include="..\..\infrastructures\ThabeSoft.Transports.Serial\ThabeSoft.Transports.Serial.csproj" />
 		<ProjectReference Include="..\..\infrastructures\ThabeSoft.Transports\ThabeSoft.Transports.csproj" />

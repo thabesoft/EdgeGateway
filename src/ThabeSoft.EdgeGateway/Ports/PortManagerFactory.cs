@@ -1,9 +1,9 @@
-Ôªøusing Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Logging;
 using ThabeSoft.Lifecycles;
 using ThabeSoft.Lifecycles.Collections;
 using ThabeSoft.Primitives;
 using ThabeSoft.Primitives.Guard;
-using ThabeSoft.PubSub;
+using ThabeSoft.EdgeGateway.Events;
 
 namespace ThabeSoft.EdgeGateway.Ports;
 
@@ -22,7 +22,7 @@ internal sealed class PortManagerFactory(
         var collection = lifecycleKeyedCollectionFactory.Create<PortId, IPort>(args.GatwayLifecycleState);
         var batchExecutor = lifecycleBatchExecutorFactory.Create(args.PortBatchExecutorDescriptor);
 
-        // Á´ØÂè£ÁÆ°ÁêÜ‰æùËµñ
+        // ∂Àø⁄π‹¿Ì“¿¿µ
         var portManagerDependencies = new PortManagerDependencies
         {
             Collection = collection,

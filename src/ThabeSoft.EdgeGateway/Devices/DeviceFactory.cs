@@ -1,4 +1,4 @@
-ï»¿using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Logging;
 using ThabeSoft.EdgeGateway.Messages;
 using ThabeSoft.EdgeGateway.Ports;
 using ThabeSoft.EdgeGateway.Subscription;
@@ -7,7 +7,7 @@ using ThabeSoft.Lifecycles.StateMachines;
 using ThabeSoft.Primitives;
 using ThabeSoft.Primitives.Guard;
 using ThabeSoft.Protocols.Accessor;
-using ThabeSoft.PubSub;
+using ThabeSoft.EdgeGateway.Events;
 
 namespace ThabeSoft.EdgeGateway.Devices;
 
@@ -23,13 +23,13 @@ internal sealed class DeviceFactory(
     {
         var logger = loggerFactory.CreateLogger<Device>();
 
-        // çŠ¶æ€æœº
+        // ×´Ì¬»ú
         var deviceStateMachine = lifecycleStateMachineFactory.Create(args.Device.StateMachine);
-        // çŠ¶æ€æ”¹å˜äº‹ä»¶
+        // ×´Ì¬¸Ä±äÊÂ¼ş
         var deviceStateEventDisposable = deviceStateMachine.StateChanged.Subscribe(x =>
             _ = eventPublisher.PublishAsync(new DeviceStateChangedMessage(args.Port.Id, args.Device.Id, x.Old, x.New)));
 
-        // è®¢é˜…ç®¡ç†å™¨
+        // ¶©ÔÄ¹ÜÀíÆ÷
         var subscriptionManager = subscriptionManagerFactory.Create(new()
         {
             Port = args.Port,
@@ -41,7 +41,7 @@ internal sealed class DeviceFactory(
             SubscriptionFactory = subscriptionFactory
         });
 
-        // è®¾å¤‡ä¾èµ–
+        // Éè±¸ÒÀÀµ
         var deviceDependencies = new DeviceDependencies()
         {
             Port = args.Port,
@@ -61,7 +61,7 @@ internal sealed class DeviceFactory(
             }
         };
 
-        // æ„å»º
+        // ¹¹½¨
         return new(deviceDependencies);
     }
 }

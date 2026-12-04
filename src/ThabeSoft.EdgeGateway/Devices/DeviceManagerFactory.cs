@@ -1,4 +1,4 @@
-Ôªøusing Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Logging;
 using ThabeSoft.EdgeGateway.Ports;
 using ThabeSoft.Lifecycles;
 using ThabeSoft.Lifecycles.Collections;
@@ -6,7 +6,7 @@ using ThabeSoft.Primitives;
 using ThabeSoft.Primitives.Guard;
 using ThabeSoft.Protocols;
 using ThabeSoft.Protocols.Accessor;
-using ThabeSoft.PubSub;
+using ThabeSoft.EdgeGateway.Events;
 
 namespace ThabeSoft.EdgeGateway.Devices;
 
@@ -25,7 +25,7 @@ internal sealed class DeviceManagerFactory(
         var collection = lifecycleKeyedCollectionFactory.Create<DeviceId, IDevice>(args.PortState);
         var batchExecutor = lifecycleBatchExecutorFactory.Create(args.Port.DeviceBatchExecutor);
 
-        // Á´ØÂè£ÁÆ°ÁêÜ‰æùËµñ
+        // ∂Àø⁄π‹¿Ì“¿¿µ
         var portManagerDependencies = new DeviceManagerDependencies
         {
             Port = args.Port,

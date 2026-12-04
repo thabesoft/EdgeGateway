@@ -1,4 +1,4 @@
-ï»¿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 	<PropertyGroup>
 		<OutputType>WinExe</OutputType>
 		<TargetFrameworks>net10.0</TargetFrameworks>
@@ -17,7 +17,6 @@
 		<ProjectReference Include="..\..\infrastructures\ThabeSoft.Lifecycles\ThabeSoft.Lifecycles.csproj" />
 		<ProjectReference Include="..\..\infrastructures\ThabeSoft.Protocols.Modbus\ThabeSoft.Protocols.Modbus.csproj" />
 		<ProjectReference Include="..\..\infrastructures\ThabeSoft.Protocols\ThabeSoft.Protocols.csproj" />
-		<ProjectReference Include="..\..\infrastructures\ThabeSoft.PubSub\ThabeSoft.PubSub.csproj" />
 		<ProjectReference Include="..\..\infrastructures\ThabeSoft.Transports.Ethernet\ThabeSoft.Transports.Ethernet.csproj" />
 		<ProjectReference Include="..\..\infrastructures\ThabeSoft.Transports.Serial\ThabeSoft.Transports.Serial.csproj" />
 		<ProjectReference Include="..\..\infrastructures\ThabeSoft.Transports\ThabeSoft.Transports.csproj" />
@@ -36,23 +35,23 @@
 	<!-- Aot-->
 	<PropertyGroup>
 
-		<!-- å¼€å¯ AOT å‘å¸ƒ -->
+		<!-- ¿ªÆô AOT ·¢²¼ -->
 		<PublishAot>true</PublishAot>
-		<!-- å£°æ˜Žä¸Ž AOT å…¼å®¹ -->
+		<!-- ÉùÃ÷Óë AOT ¼æÈÝ -->
 		<IsAotCompatible>true</IsAotCompatible>
-		<!-- æ£€æŸ¥å¼•ç”¨çš„åº“æ˜¯å¦ä¸Ž AOT å…¼å®¹ -->
+		<!-- ¼ì²éÒýÓÃµÄ¿âÊÇ·ñÓë AOT ¼æÈÝ -->
 		<VerifyReferenceAotCompatibility>true</VerifyReferenceAotCompatibility>
 
-		<!-- AOT ä¼˜åŒ–é€‰é¡¹ -->
-		<!-- partial: å°½å¯èƒ½å‰ªè£ï¼Œä½†ä¿ç•™å¯èƒ½é€šè¿‡åå°„ä½¿ç”¨çš„ä»£ç  -->
+		<!-- AOT ÓÅ»¯Ñ¡Ïî -->
+		<!-- partial: ¾¡¿ÉÄÜ¼ô²Ã£¬µ«±£Áô¿ÉÄÜÍ¨¹ý·´ÉäÊ¹ÓÃµÄ´úÂë -->
 		<TrimMode>partial</TrimMode>
-		<!-- å…¨çƒåŒ–ä¸å˜æ¨¡å¼ï¼Œå¯å‡å°ä½“ç§¯ï¼Œä½†ç¡®ä¿ä½ çš„åº”ç”¨ä¸éœ€è¦ç‰¹å®šæ–‡åŒ–ä¿¡æ¯ -->
+		<!-- È«Çò»¯²»±äÄ£Ê½£¬¿É¼õÐ¡Ìå»ý£¬µ«È·±£ÄãµÄÓ¦ÓÃ²»ÐèÒªÌØ¶¨ÎÄ»¯ÐÅÏ¢ -->
 		<InvariantGlobalization>true</InvariantGlobalization>
-		<!-- AOT ç¼–è¯‘å™¨ä¼˜åŒ–åå¥½ï¼šSize æˆ– Speed -->
+		<!-- AOT ±àÒëÆ÷ÓÅ»¯Æ«ºÃ£ºSize »ò Speed -->
 		<IlcOptimizationPreference>Size</IlcOptimizationPreference>
-		<!-- åˆå¹¶ç›¸åŒçš„æ–¹æ³•ä½“ä»¥å‡å°ä½“ç§¯ -->
+		<!-- ºÏ²¢ÏàÍ¬µÄ·½·¨ÌåÒÔ¼õÐ¡Ìå»ý -->
 		<IlcFoldIdenticalMethodBodies>true</IlcFoldIdenticalMethodBodies>
-		<!-- JIT ç¼–è¯‘å™¨ä¼˜åŒ–åå¥½ï¼šæ­¤å¤„ä¸º Speed -->
+		<!-- JIT ±àÒëÆ÷ÓÅ»¯Æ«ºÃ£º´Ë´¦Îª Speed -->
 		<OptimizationPreference>Speed</OptimizationPreference>
 
 	</PropertyGroup>

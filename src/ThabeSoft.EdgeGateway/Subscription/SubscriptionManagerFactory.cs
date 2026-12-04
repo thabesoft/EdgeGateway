@@ -1,4 +1,4 @@
-﻿using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Logging;
 using ThabeSoft.EdgeGateway.Devices;
 using ThabeSoft.EdgeGateway.Ports;
 using ThabeSoft.Lifecycles;
@@ -6,7 +6,7 @@ using ThabeSoft.Lifecycles.Collections;
 using ThabeSoft.Primitives;
 using ThabeSoft.Primitives.Guard;
 using ThabeSoft.Protocols.Accessor;
-using ThabeSoft.PubSub;
+using ThabeSoft.EdgeGateway.Events;
 
 namespace ThabeSoft.EdgeGateway.Subscription;
 

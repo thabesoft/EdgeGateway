@@ -1,10 +1,10 @@
-﻿using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Logging;
 using ThabeSoft.EdgeGateway.Messages;
 using ThabeSoft.EdgeGateway.Ports;
 using ThabeSoft.Lifecycles.Collections;
 using ThabeSoft.Primitives;
 using ThabeSoft.Primitives.Guard;
-using ThabeSoft.PubSub;
+using ThabeSoft.EdgeGateway.Events;
 
 namespace ThabeSoft.EdgeGateway.Devices;
 
@@ -46,7 +46,7 @@ internal sealed class DeviceManager(DeviceManagerDependencies dependencies) : IA
 
 internal sealed class DeviceManagerDependencies
 {
-    // 端口
+    // �˿�
     public required PortDescriptor Port { get; init => field = value.Required(); }
 
     // Device

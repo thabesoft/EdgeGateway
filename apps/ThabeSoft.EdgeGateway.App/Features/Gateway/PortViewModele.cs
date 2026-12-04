@@ -1,10 +1,10 @@
-ï»¿using Avalonia.Collections;
+using Avalonia.Collections;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using SukiUI.Toasts;
 using ThabeSoft.EdgeGateway.App.Services;
 using ThabeSoft.EdgeGateway.Devices;
-using ThabeSoft.PubSub;
+using ThabeSoft.EdgeGateway.Events;
 using ThabeSoft.Lifecycles;
 using ThabeSoft.EdgeGateway.Ports;
 using ThabeSoft.Transports;
@@ -73,18 +73,18 @@ internal sealed partial class PortViewModel : ObservableObject, IDisposable
     [RelayCommand]
     private async Task StartAsync()
     {
-        await _sukiToastManager.ExecuteWithToastAsync(_port.StartAsync, "å¯åŠ¨ç«¯å£");
+        await _sukiToastManager.ExecuteWithToastAsync(_port.StartAsync, "Æô¶¯¶Ë¿Ú");
     }
     [RelayCommand]
     private async Task StopAsync()
     {
-        await _sukiToastManager.ExecuteWithToastAsync(_port.StopAsync, "åœæ­¢ç«¯å£");
+        await _sukiToastManager.ExecuteWithToastAsync(_port.StopAsync, "Í£Ö¹¶Ë¿Ú");
     }
     [RelayCommand]
     private async Task RemoveDeviceAsync(DeviceId deviceId)
     {
         await _sukiToastManager.ExecuteWithToastAsync(async ct =>
-            await _port.RemoveDeviceAsync(deviceId, ct), "åˆ é™¤è®¾å¤‡");
+            await _port.RemoveDeviceAsync(deviceId, ct), "É¾³ýÉè±¸");
     }
 
 

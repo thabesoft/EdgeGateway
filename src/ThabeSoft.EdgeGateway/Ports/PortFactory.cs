@@ -1,4 +1,4 @@
-ï»¿using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Logging;
 using System.Collections.Concurrent;
 using ThabeSoft.EdgeGateway.Devices;
 using ThabeSoft.EdgeGateway.Messages;
@@ -9,7 +9,7 @@ using ThabeSoft.Primitives;
 using ThabeSoft.Primitives.Guard;
 using ThabeSoft.Protocols;
 using ThabeSoft.Protocols.Accessor;
-using ThabeSoft.PubSub;
+using ThabeSoft.EdgeGateway.Events;
 using ThabeSoft.Transports;
 
 namespace ThabeSoft.EdgeGateway.Ports;
@@ -29,18 +29,18 @@ internal sealed class PortFactory(
     {
         var logger = loggerFactory.CreateLogger<Port>();
 
-        // çŠ¶æ€æœº
+        // ×´Ì¬»ú
         var portStateMachine = lifecycleStateMachineFactory.Create(args.Port.StateMachine);
-        // çŠ¶æ€å˜æ›´äº‹ä»¶
+        // ×´Ì¬±ä¸üÊÂ¼ş
         var deviceStateEventDisposable = portStateMachine.StateChanged.Subscribe(x =>
             _ = eventPublisher.PublishAsync(new PortStateChangedMessage(args.Port.Id, x.Old, x.New)));
 
-        // ä¼ è¾“å™¨
+        // ´«ÊäÆ÷
         var transport = transportConnectionFactory.Create(args.Port.Transport);
-        // åè®®è®¿é—®å™¨
+        // Ğ­Òé·ÃÎÊÆ÷
         var protocolAccessors = new ConcurrentDictionary<ProtocolDescriptor, IProtocolAccessor>();
 
-        // è®¾å¤‡ç®¡ç†å™¨
+        // Éè±¸¹ÜÀíÆ÷
         var deviceManager = deviceManagerFactory.Create(new()
         {
             Port = args.Port,
@@ -56,7 +56,7 @@ internal sealed class PortFactory(
             })
         });
 
-        // ç«¯å£ä¾èµ–
+        // ¶Ë¿ÚÒÀÀµ
         var portDependencies = new PortDependencies()
         {
             GatewayState = args.GatewayLifecycleState,

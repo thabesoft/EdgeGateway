@@ -1,10 +1,10 @@
-锘縰sing Avalonia.Collections;
+using Avalonia.Collections;
 using Avalonia.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using SukiUI.Toasts;
 using ThabeSoft.EdgeGateway.App.Services;
-using ThabeSoft.PubSub;
+using ThabeSoft.EdgeGateway.Events;
 using ThabeSoft.Lifecycles;
 using ThabeSoft.EdgeGateway.Ports;
 using ThabeSoft.EdgeGateway.Messages;
@@ -54,7 +54,7 @@ internal sealed partial class GatewayViewModel : ObservableObject, IDisposable
             })
         ];
 
-        // 鍒涘缓瑙嗗浘妯″瀷
+        // 创建视图模型
         PortViewModel CreateViewModel(IPort port) => new(port, eventSubscriber, sukiToastManager);
     }
 
@@ -69,18 +69,18 @@ internal sealed partial class GatewayViewModel : ObservableObject, IDisposable
     [RelayCommand]
     private async Task StartAsync()
     {
-        await _sukiToastManager.ExecuteWithToastAsync(_gateway.StartAsync, "鍚姩缃戝叧");
+        await _sukiToastManager.ExecuteWithToastAsync(_gateway.StartAsync, "启动网关");
     }
     [RelayCommand]
     private async Task StopAsync()
     {
-        await _sukiToastManager.ExecuteWithToastAsync(_gateway.StopAsync, "鍚姩缃戝叧");
+        await _sukiToastManager.ExecuteWithToastAsync(_gateway.StopAsync, "启动网关");
     }
     [RelayCommand]
     private async Task RemovePortAsync(PortId id)
     {
         await _sukiToastManager.ExecuteWithToastAsync(async ct =>
-            await _gateway.RemovePortAsync(id, ct), "鍒犻櫎绔彛");
+            await _gateway.RemovePortAsync(id, ct), "删除端口");
     }
 
 

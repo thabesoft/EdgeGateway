@@ -1,6 +1,6 @@
-ï»¿using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Logging;
 using ThabeSoft.EdgeGateway.Devices;
-using ThabeSoft.PubSub;
+using ThabeSoft.EdgeGateway.Events;
 using ThabeSoft.Lifecycles;
 using ThabeSoft.Lifecycles.StateMachines;
 using ThabeSoft.EdgeGateway.Ports;
@@ -23,21 +23,21 @@ internal sealed class SubscriptionFactory(
 {
     public Subscription<T> Create<T>(SubscriptionCreationArgs<T> args) where T : notnull
     {
-        // æ—¥å¿—
+        // ÈÕÖ¾
         var subscriptionLogger = loggerFactory.CreateLogger<Subscription<T>>();
         var readingSourceLogger = loggerFactory.CreateLogger<ReadingSource<T>>();
         var readingObservableLogger = loggerFactory.CreateLogger<ReadingObservable<T>>();
 
-        // çŠ¶æ€æœº
+        // ×´Ì¬»ú
         var stateMachine = lifecycleStateMachineFactory.Create(args.Subscription.StateMachine);
         var subscriptionStateEventDisposable = stateMachine.StateChanged.Subscribe(x =>
                 _ = eventPublisher.PublishAsync(new SubscriptionStateChangedMessage(args.Port.Id, args.Device.Id, args.Subscription.Id, x.Old, x.New)));
 
-        // æ•°æ®æ›´æ–°
+        // Êı¾İ¸üĞÂ
         var readingSource = new ReadingSource<T>(args.Subscription.Tag, args.ProtocolAccessor, readingSourceLogger);
         var readingObservable = new ReadingObservable<T>(readingObservableLogger);
 
-        // æ„é€ ä¾èµ–
+        // ¹¹ÔìÒÀÀµ
         var subscriptionDependencies = new SubscriptionDependencies<T>()
         {
             DeviceState = args.DeviceState,
@@ -56,7 +56,7 @@ internal sealed class SubscriptionFactory(
             }
         };
 
-        // åˆ›å»º
+        // ´´½¨
         return new(subscriptionDependencies);
     }
 }

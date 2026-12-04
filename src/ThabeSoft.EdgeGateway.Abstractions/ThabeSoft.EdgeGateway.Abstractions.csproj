@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
 	<PropertyGroup>
 		<RootNamespace>ThabeSoft.EdgeGateway</RootNamespace>
@@ -16,7 +16,6 @@
 		<ProjectReference Include="..\..\infrastructures\ThabeSoft.Lifecycles.Abstractions\ThabeSoft.Lifecycles.Abstractions.csproj" />
 		<ProjectReference Include="..\..\infrastructures\ThabeSoft.Primitives\ThabeSoft.Primitives.csproj" />
 		<ProjectReference Include="..\..\infrastructures\ThabeSoft.Protocols\ThabeSoft.Protocols.csproj" />
-		<ProjectReference Include="..\..\infrastructures\ThabeSoft.PubSub\ThabeSoft.PubSub.csproj" />
 		<ProjectReference Include="..\..\infrastructures\ThabeSoft.Transports\ThabeSoft.Transports.csproj" />
 		<ProjectReference Include="..\..\infrastructures\ThabeSoft.Triggers.Abstractions\ThabeSoft.Triggers.Abstractions.csproj" />
 	</ItemGroup>

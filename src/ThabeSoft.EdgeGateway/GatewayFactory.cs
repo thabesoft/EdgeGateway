@@ -1,9 +1,9 @@
-﻿using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Logging;
 using ThabeSoft.EdgeGateway.Messages;
 using ThabeSoft.EdgeGateway.Ports;
 using ThabeSoft.Lifecycles.StateMachines;
 using ThabeSoft.Primitives;
-using ThabeSoft.PubSub;
+using ThabeSoft.EdgeGateway.Events;
 
 namespace ThabeSoft.EdgeGateway;
 
@@ -20,7 +20,7 @@ internal sealed class GatewayFactory(
     {
         var logger = loggerFactory.CreateLogger<Gateway>();
 
-        // 状态机
+        // ״̬��
         var gatewayStateMachine = lifecycleStateMachineFactory.Create(descriptor.StateMachine);
         var gatewayStateEventDisposable = gatewayStateMachine.StateChanged.Subscribe(x =>
             _ = eventPublisher.PublishAsync(new GatewayStateChangedMessage(x.Old, x.New)));

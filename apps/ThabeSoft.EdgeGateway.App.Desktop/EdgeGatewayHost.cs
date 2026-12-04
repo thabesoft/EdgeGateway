@@ -10,7 +10,6 @@ using ThabeSoft.Lifecycles.DependencyInjection;
 using ThabeSoft.Primitives.Guard;
 using ThabeSoft.Protocols.DependencyInjection;
 using ThabeSoft.Protocols.Modbus.DependencyInjection;
-using ThabeSoft.PubSub.DependencyInjection;
 using ThabeSoft.Transports.DependencyInjection;
 using ThabeSoft.Transports.Ethernet.DependencyInjection;
 using ThabeSoft.Transports.Serial.DependencyInjection;
@@ -33,20 +32,16 @@ internal static class EdgeGatewayHost
         return hostBuilder
             .ConfigureServices((context, descriptors) =>
             {
-                /*---- 事件总线 ----*/
-                descriptors.AddPubSub();
-
-
                 /*---- 生命周期 ----*/
                 descriptors.AddLifecycles();
 
 
-                /*---- 触发器 ----*/
+                /*---- 触发器----*/
                 descriptors.AddTriggers();
                 descriptors.AddTriggersConfig();
 
 
-                /*---- 编码器 ----*/
+                /*---- 编码器----*/
                 descriptors.AddCodecs();
                 descriptors.AddCodecsConfig();
 
@@ -71,14 +66,13 @@ internal static class EdgeGatewayHost
                 /*---- 网关 ----*/
                 descriptors.AddEdgeGateway();
                 descriptors.AddEdgeGatewayHost();
-                descriptors.AddEdgeGatewayConfig();
                 // 配置
                 var configFilePath = context.Configuration.GetValue<string>("Gateway:Config:FilePath").Required("缺少配置文件路径");
                 var configRealoadDebounce = context.Configuration.GetValue<TimeSpan>("Gateway:Config:Debounce");
                 descriptors.AddJsonConfig<GatewayConfig>(configFilePath, configRealoadDebounce);
 
 
-                /*---- 客户端 ----*/
+                /*---- 客户端----*/
                 descriptors.AddEdgeGatewayApp();
                 descriptors.AddEdgeGatewayAppDesktop();
             });

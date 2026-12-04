@@ -1,4 +1,4 @@
-ï»¿using Avalonia.Collections;
+using Avalonia.Collections;
 using Avalonia.Controls;
 using Avalonia.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -6,7 +6,7 @@ using ThabeSoft.EdgeGateway.App.Features.Gateway;
 using ThabeSoft.EdgeGateway.Devices;
 using ThabeSoft.EdgeGateway.Messages;
 using ThabeSoft.EdgeGateway.Ports;
-using ThabeSoft.PubSub;
+using ThabeSoft.EdgeGateway.Events;
 
 namespace ThabeSoft.EdgeGateway.App.Features.Topology;
 
@@ -17,7 +17,7 @@ internal sealed class TopologyMenuViewModel : ObservableObject
 
     public TopologyMenuViewModel(IGateway gateway, PortViewModelFactory portViewModelFactory, DeviceViewModelFactory deviceViewModelFactory, IEventSubscriber eventSubscriber)
     {
-        // åˆå§‹åŒ–èœå•
+        // ³õÊ¼»¯²Ëµ¥
         _items = [.. gateway.Ports.Values.Select(x => CreatePortItem(portViewModelFactory.Create(x)))];
 
         eventSubscriber.Subscribe<PortAddedMessage>((e, _) =>
@@ -77,30 +77,30 @@ internal sealed class TopologyMenuViewModel : ObservableObject
 
     public bool AddDevice(PortId portId, DeviceViewModel device)
     {
-        // æ‰¾åˆ°ç«¯å£èœå•
+        // ÕÒµ½¶Ë¿Ú²Ëµ¥
         var portMenu = FindPortMenu(_items, portId);
         if (portMenu is null) return false;
 
-        // æ‰¾åˆ°ç«¯å£ä¸‹è®¾å¤‡èœå•
+        // ÕÒµ½¶Ë¿ÚÏÂÉè±¸²Ëµ¥
         var deviceMenu = FindDeviceMenu(portMenu.ChildIs, device.Id);
         if (deviceMenu is not null) return false;
 
-        // åˆ›å»ºæ–°çš„è®¾å¤‡èœå•
+        // ´´½¨ĞÂµÄÉè±¸²Ëµ¥
         var item = CreateDeviceItem(device);
         portMenu.AddChild(item);
         return true;
     }
     public bool RemoveDevice(PortId portId, DeviceId deviceId)
     {
-        // æ‰¾åˆ°ç«¯å£èœå•
+        // ÕÒµ½¶Ë¿Ú²Ëµ¥
         var portMenu = FindPortMenu(_items, portId);
         if (portMenu is null) return false;
 
-        // æ‰¾åˆ°ç«¯å£ä¸‹è®¾å¤‡èœå•
+        // ÕÒµ½¶Ë¿ÚÏÂÉè±¸²Ëµ¥
         var deviceMenu = FindDeviceMenu(portMenu.ChildIs, deviceId);
         if (deviceMenu is null) return false;
 
-        // åˆ é™¤èœå•
+        // É¾³ı²Ëµ¥
         return portMenu.RemoveChild(deviceMenu);
     }
 

@@ -13,7 +13,7 @@ using ThabeSoft.EdgeGateway.Simulation.DependencyInjection;
 using ThabeSoft.EdgeGateway.Subscription;
 using ThabeSoft.Lifecycles;
 using ThabeSoft.Lifecycles.DependencyInjection;
-using ThabeSoft.PubSub.DependencyInjection;
+using ThabeSoft.EdgeGateway.Events.DependencyInjection;
 using ThabeSoft.Protocols;
 using ThabeSoft.Protocols.Accessor;
 using ThabeSoft.Protocols.DependencyInjection;
@@ -59,9 +59,9 @@ public class GatewayIntegrationTests
                 .AddLifecycles()
                 .AddCodecs()
                 .AddTriggers()
-                .AddPubSub()
+                .AddEdgeGatewayEvents()
 
-                // 模拟器
+                // 模拟�?
                 .AddEdgeGatewaySimulation()
                 .AddEdgeGatewayModbusSimulation()
 
@@ -92,7 +92,7 @@ public class GatewayIntegrationTests
         var device = await port.AddDeviceAsync(SimulationBuilder.ModbusDevice(1), TestContext.CancellationToken);
         await device.ValueAsync(_tag, _trigger, SimulationBuilder.SineWaveValue(1, 0.1), TestContext.CancellationToken);
 
-        // 模拟器 启动
+        // 模拟�?启动
         await port.StartAsync(TestContext.CancellationToken);
 
         Assert.AreEqual(LifecycleState.Running, device.State);
@@ -101,10 +101,9 @@ public class GatewayIntegrationTests
 
 
     /// <summary>
-    /// 需要外部 Modbus 从站（127.0.0.1:2334）配合，默认不参与自动化测试。
-    /// </summary>
+    /// 需要外�?Modbus 从站�?27.0.0.1:2334）配合，默认不参与自动化测试�?    /// </summary>
     [TestMethod]
-    [Ignore("需要外部 Modbus 从站监听 127.0.0.1:2334")]
+    [Ignore("需要外�?Modbus 从站监听 127.0.0.1:2334")]
     public async Task StartGateway()
     {
         ConcurrentQueue<double> values = [];

@@ -5,27 +5,38 @@ using ThabeSoft.Primitives;
 namespace ThabeSoft.Configuration.Monitor;
 
 
-internal sealed class ConfigMonitor<T> : IConfigMonitor<T>, IDisposable
+internal sealed class ConfigMonitor<T> : IConfigMonitor<T>, IAsyncDisposable
 {
     private readonly ConcurrentDictionary<Guid, Func<T, CancellationToken, ValueTask>> _handlers = [];
     private readonly IConfigSerializer _configSerializer;
-    private readonly ConfigFileWatcher _fileWatcher;
     private readonly ILogger<ConfigMonitor<T>> _logger;
 
 
+    private readonly FileSystemWatcher _watcher;
+    private SingleSlotTaskExecutor _singleSlotTaskExecutor;
+
+
     public ConfigMonitor(
+            string filePath,
             IConfigSerializer configSerializer,
-            ConfigFileWatcher fileWatcher,
             ILogger<ConfigMonitor<T>> logger
         )
     {
-        _fileWatcher = fileWatcher;
         _logger = logger;
-        fileWatcher.Changed += OnFileChanged;
-
         _configSerializer = configSerializer;
-        _fileWatcher = fileWatcher;
+        _singleSlotTaskExecutor = new SingleSlotTaskExecutor();
+
+        _watcher = new FileSystemWatcher(Path.GetDirectoryName(filePath), Path.GetFileName(filePath))
+        {
+            NotifyFilter = NotifyFilters.LastWrite | NotifyFilters.Size | NotifyFilters.FileName,
+            EnableRaisingEvents = true
+        };
+
+        _watcher.Changed += OnFileChanged;
+        _watcher.Created += OnFileChanged;
+        _watcher.Renamed += OnFileChanged;
     }
+
 
     public T? CurrentValue { get; private set; }
 
@@ -37,16 +48,27 @@ internal sealed class ConfigMonitor<T> : IConfigMonitor<T>, IDisposable
 
         return Disposer.Create(static state => state.Handlers.TryRemove(state.Id, out _), (Handlers: _handlers, Id: id));
     }
-    public void Dispose()
+    public async ValueTask DisposeAsync()
     {
-        _fileWatcher.Changed -= OnFileChanged;
+        _watcher.Changed -= OnFileChanged;
+        _watcher.Created -= OnFileChanged;
+        _watcher.Renamed -= OnFileChanged;
+
+        _watcher.EnableRaisingEvents = false;
+        _watcher?.DisposeSafely(_logger);
+
+        await _singleSlotTaskExecutor.DisposeSafelyAsync(_logger);
     }
 
 
+
+    private void OnFileChanged(object sender, FileSystemEventArgs e)
+    {
+        _singleSlotTaskExecutor.Post(OnFileChanged);
+    }
     private async Task OnFileChanged(CancellationToken cancellationToken)
     {
-        var newConfig = await _configSerializer.DeserializeFileAsync<T>(_fileWatcher.FilePath, cancellationToken);
-
+        var newConfig = await _configSerializer.DeserializeFileAsync<T>(_watcher.Path, cancellationToken);
         CurrentValue = newConfig;
 
         var tasks = _handlers.Values.Select(async x =>

@@ -34,20 +34,17 @@ public static class DependencyInjectionExtensions
         /// <summary>
         /// 提供Json配置文件监视能力, 通过 <see cref="IConfigMonitor{T}"/> 拿到最新数据或者订阅更新
         /// </summary>
-        public IServiceCollection AddJsonConfigMonitor<T>(string configFilePath, TimeSpan debouncePeriod)
+        public IServiceCollection AddJsonConfigMonitor<T>(string configFilePath)
         {
             var monitorDescriptor = ServiceDescriptor.Singleton<IConfigMonitor<T>>(sp =>
             {
                 // 序列化
                 var configSerializer = sp.GetRequiredService<IConfigSerializer>();
-                // 文件监视
-                var configFileWatcherLogger = sp.GetRequiredService<ILogger<ConfigFileWatcher>>();
-                var configFileWatcher = new ConfigFileWatcher(configFilePath, configFileWatcherLogger) { Debounce = debouncePeriod };
                 // 日志
                 var configMonitorLogger = sp.GetRequiredService<ILogger<ConfigMonitor<T>>>();
 
 
-                return new ConfigMonitor<T>(configSerializer, configFileWatcher, configMonitorLogger);
+                return new ConfigMonitor<T>(configFilePath, configSerializer, configMonitorLogger);
             });
 
             descriptors.Add(monitorDescriptor);

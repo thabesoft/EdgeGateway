@@ -55,8 +55,7 @@ internal static class EdgeGatewayHost
                 descriptors.AddEdgeGatewayHost();
                 // 配置
                 var configFilePath = context.Configuration.GetValue<string>("Gateway:Config:FilePath").Required("缺少配置文件路径");
-                var configRealoadDebounce = context.Configuration.GetValue<TimeSpan>("Gateway:Config:Debounce");
-                descriptors.AddJsonConfigMonitor<GatewayConfig>(configFilePath, configRealoadDebounce);
+                descriptors.AddJsonConfigMonitor<GatewayConfig>(configFilePath);
 
 
                 // 客户端

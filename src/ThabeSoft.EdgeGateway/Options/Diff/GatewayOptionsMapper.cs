@@ -13,10 +13,10 @@ using ThabeSoft.Protocols;
 using ThabeSoft.Transports;
 using ThabeSoft.Triggers;
 
-namespace ThabeSoft.EdgeGateway.Options;
+namespace ThabeSoft.EdgeGateway.Options.Diff;
 
 
-internal sealed class GatewayConfigurationMapper(
+internal sealed class GatewayOptionsMapper(
         IServiceProvider serviceProvider,
         IEnumerable<IConfigurationMapper<TransportDescriptor>> transportMappers,
         IEnumerable<IConfigurationMapper<ProtocolDescriptor>> protocolMappers,

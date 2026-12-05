@@ -1,7 +1,8 @@
-﻿using ThabeSoft.EdgeGateway.Options;
+﻿using ThabeSoft.EdgeGateway.Configuration;
+using ThabeSoft.EdgeGateway.Options;
 using ThabeSoft.EdgeGateway.Subscription;
 
-namespace ThabeSoft.EdgeGateway.Configuration.Diff;
+namespace ThabeSoft.EdgeGateway.Options.Diff;
 
 
 internal sealed class ConfigDiffCalculator
@@ -56,7 +57,7 @@ internal sealed class ConfigDiffCalculator
 
 interface IDiffExecutor
 {
-    ValueTask AddedSubscription(SubscriptionConfig config);
+    ValueTask AddedSubscription(SubscriptionOptions config);
     ValueTask RemoveSubscription(SubscriptionId id);
-    ValueTask UpdateSubscription(SubscriptionConfig config);
+    ValueTask UpdateSubscription(SubscriptionOptions config);
 }

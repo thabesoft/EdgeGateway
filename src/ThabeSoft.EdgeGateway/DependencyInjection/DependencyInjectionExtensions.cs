@@ -2,10 +2,11 @@
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using ThabeSoft.Configuration.Mapping;
 using ThabeSoft.EdgeGateway.Configuration;
-using ThabeSoft.EdgeGateway.Configuration.Diff;
 using ThabeSoft.EdgeGateway.Devices;
 using ThabeSoft.EdgeGateway.Events;
 using ThabeSoft.EdgeGateway.Hosting;
+using ThabeSoft.EdgeGateway.Options;
+using ThabeSoft.EdgeGateway.Options.Diff;
 using ThabeSoft.EdgeGateway.Ports;
 using ThabeSoft.EdgeGateway.Readings;
 using ThabeSoft.EdgeGateway.Subscription;
@@ -23,7 +24,7 @@ public static class DependencyInjectionExtensions
         public IServiceCollection AddEdgeGateway(GatewayDescriptor? gatewayDescriptor = null)
         {
             // 配置解析
-            descriptors.TryAddSingleton<GatewayConfigApplier>();
+            descriptors.TryAddSingleton<GatewayOptionsApplier>();
             descriptors.AddSingleton<IConfigurationMapper<GatewayOptions>, GatewayConfigurationMapper>();
 
             // 事件总线

@@ -3,8 +3,8 @@ using Microsoft.Extensions.DependencyInjection;
 using System.Collections;
 using ThabeSoft.Codecs;
 using ThabeSoft.Configuration.Mapping;
+using ThabeSoft.EdgeGateway.Configuration;
 using ThabeSoft.EdgeGateway.Devices;
-using ThabeSoft.EdgeGateway.Options;
 using ThabeSoft.EdgeGateway.Ports;
 using ThabeSoft.EdgeGateway.Subscription;
 using ThabeSoft.Primitives;
@@ -13,7 +13,7 @@ using ThabeSoft.Protocols;
 using ThabeSoft.Transports;
 using ThabeSoft.Triggers;
 
-namespace ThabeSoft.EdgeGateway.Configuration;
+namespace ThabeSoft.EdgeGateway.Options;
 
 
 internal sealed class GatewayConfigurationMapper(
@@ -36,7 +36,7 @@ internal sealed class GatewayConfigurationMapper(
         };
     }
 
-    private PortConfig GetPortConfig(IConfigurationSection section)
+    private PortOptions GetPortConfig(IConfigurationSection section)
     {
         return new()
         {
@@ -49,7 +49,7 @@ internal sealed class GatewayConfigurationMapper(
         };
     }
 
-    private DeviceConfig GetDeviceConfig(IConfigurationSection section)
+    private DeviceOptions GetDeviceConfig(IConfigurationSection section)
     {
         return new()
         {
@@ -62,7 +62,7 @@ internal sealed class GatewayConfigurationMapper(
         };
     }
 
-    private SubscriptionConfig GetSubscriptionConfig(IConfigurationSection section)
+    private SubscriptionOptions GetSubscriptionConfig(IConfigurationSection section)
     {
         var dataType = section.GetSection("Codec:DataType").Value.Required($"缺少数据类型: {section.Path}")
              .ToEnum<DataType>();

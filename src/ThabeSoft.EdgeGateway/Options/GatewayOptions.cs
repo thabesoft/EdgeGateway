@@ -9,5 +9,5 @@ public sealed record class GatewayOptions
 {
     public const string SelectionPath = "Gateway";
 
-    public ImmutableArray<PortConfig> Ports { get; init => field = [.. value.WhereNotNull()]; } = [];
+    public ImmutableArray<PortOptions> Ports { get; set => field = [.. value.WhereNotNull()]; } = [];
 }

@@ -2,7 +2,6 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using ThabeSoft.Codecs.DependencyInjection;
-using ThabeSoft.Configuration.DependencyInjection;
 using ThabeSoft.Configuration.Mapping.DependencyInjection;
 using ThabeSoft.EdgeGateway.App.DependencyInjection;
 using ThabeSoft.EdgeGateway.App.Desktop.DependencyInjection;
@@ -35,9 +34,6 @@ internal static class EdgeGatewayHost
                 .AddJsonFile("appsettings.Gateway.json", optional: false, reloadOnChange: true))
             .ConfigureServices(descriptors =>
             {
-                // Json配置解析
-                descriptors.AddJsonConfig();
-
                 // 生命周期
                 descriptors.AddLifecycles();
 

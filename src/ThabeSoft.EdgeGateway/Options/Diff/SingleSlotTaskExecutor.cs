@@ -1,4 +1,5 @@
-﻿namespace ThabeSoft.Configuration.Monitor;
+﻿namespace ThabeSoft.EdgeGateway.Options.Diff;
+
 
 /// <summary>
 /// 单槽任务执行器, 仅执行第一个传入和最后一次传入的任务, 中间的任务会被丢弃
@@ -22,7 +23,7 @@ internal sealed class SingleSlotTaskExecutor : IAsyncDisposable
 
     public void Post(Func<CancellationToken, Task> handler, Action<Exception>? exceptionCallback = null)
     {
-        if (_cts.IsCancellationRequested) throw new ObjectDisposedException(nameof(SingleSlotTaskExecutor));
+        ObjectDisposedException.ThrowIf(_cts.IsCancellationRequested, this);
 
         lock (_lock)
         {

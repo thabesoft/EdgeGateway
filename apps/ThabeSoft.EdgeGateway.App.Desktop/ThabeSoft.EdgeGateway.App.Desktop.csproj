@@ -14,7 +14,6 @@
 	<ItemGroup>
 		<ProjectReference Include="..\..\infrastructures\ThabeSoft.Codecs\ThabeSoft.Codecs.csproj" />
 		<ProjectReference Include="..\..\infrastructures\ThabeSoft.Configuration.Mapping\ThabeSoft.Configuration.Mapping.csproj" />
-		<ProjectReference Include="..\..\infrastructures\ThabeSoft.Configuration\ThabeSoft.Configuration.csproj" />
 		<ProjectReference Include="..\..\infrastructures\ThabeSoft.Lifecycles\ThabeSoft.Lifecycles.csproj" />
 		<ProjectReference Include="..\..\infrastructures\ThabeSoft.Protocols.Modbus\ThabeSoft.Protocols.Modbus.csproj" />
 		<ProjectReference Include="..\..\infrastructures\ThabeSoft.Protocols\ThabeSoft.Protocols.csproj" />

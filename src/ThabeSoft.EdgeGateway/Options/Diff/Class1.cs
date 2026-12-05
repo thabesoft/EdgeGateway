@@ -2,7 +2,7 @@
 using ThabeSoft.EdgeGateway.Ports;
 using ThabeSoft.EdgeGateway.Subscription;
 
-namespace ThabeSoft.EdgeGateway.Configuration.Diff;
+namespace ThabeSoft.EdgeGateway.Options.Diff;
 
 
 public sealed class PortDiffResult

@@ -1,13 +1,13 @@
 ﻿using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
-using ThabeSoft.EdgeGateway.Configuration.Diff;
+using ThabeSoft.EdgeGateway.Options.Diff;
 
 namespace ThabeSoft.EdgeGateway.Hosting;
 
 
 internal sealed class LaunchHostedService(
         IGateway gateway,
-        GatewayConfigApplier configApplier,
+        GatewayOptionsApplier configApplier,
         ILogger<LaunchHostedService> logger
     ) : IHostedService
 {

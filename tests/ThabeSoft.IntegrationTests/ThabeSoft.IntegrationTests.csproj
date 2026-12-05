@@ -13,7 +13,6 @@
 
 	<ItemGroup>
 		<ProjectReference Include="..\..\infrastructures\ThabeSoft.Codecs\ThabeSoft.Codecs.csproj" />
-		<ProjectReference Include="..\..\infrastructures\ThabeSoft.Configuration\ThabeSoft.Configuration.csproj" />
 		<ProjectReference Include="..\..\infrastructures\ThabeSoft.Lifecycles\ThabeSoft.Lifecycles.csproj" />
 		<ProjectReference Include="..\..\infrastructures\ThabeSoft.Primitives\ThabeSoft.Primitives.csproj" />
 		<ProjectReference Include="..\..\infrastructures\ThabeSoft.Protocols.Modbus\ThabeSoft.Protocols.Modbus.csproj" />
@@ -23,6 +22,12 @@
 		<ProjectReference Include="..\..\infrastructures\ThabeSoft.Triggers\ThabeSoft.Triggers.csproj" />
 		<ProjectReference Include="..\..\src\ThabeSoft.EdgeGateway\ThabeSoft.EdgeGateway.csproj" />
 		<ProjectReference Include="..\..\src\ThabeSoft.EdgeGateway.Simulation\ThabeSoft.EdgeGateway.Simulation.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <None Update="gateway.test.json.json">
+	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+	  </None>
 	</ItemGroup>
 
 </Project>

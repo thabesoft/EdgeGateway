@@ -1,12 +1,11 @@
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
+using Microsoft.Extensions.Options;
+using System.Text;
 using ThabeSoft.Codecs.DependencyInjection;
-using ThabeSoft.Configuration;
-using ThabeSoft.Configuration.DependencyInjection;
-using ThabeSoft.EdgeGateway.DependencyInjection;
-using ThabeSoft.EdgeGateway.Options;
+using ThabeSoft.EdgeGateway.Configuration;
 using ThabeSoft.EdgeGateway.Subscription;
-using ThabeSoft.Protocols.DependencyInjection;
 using ThabeSoft.Protocols.Modbus;
 using ThabeSoft.Protocols.Modbus.DependencyInjection;
 using ThabeSoft.Transports.Ethernet;
@@ -15,7 +14,7 @@ using ThabeSoft.Transports.Serial;
 using ThabeSoft.Transports.Serial.DependencyInjection;
 using ThabeSoft.Triggers.DependencyInjection;
 
-namespace ThabeSoft.EdgeGateway.IntegrationTests.Configuration;
+namespace ThabeSoft.IntegrationTests.Configuration;
 
 
 /// <summary>
@@ -25,7 +24,62 @@ namespace ThabeSoft.EdgeGateway.IntegrationTests.Configuration;
 [TestClass]
 public class JsonConfigSerializerTests
 {
-    private const string ConfigJson = """
+    [TestMethod]
+    public async Task Deserialize_MapsGatewayStructure()
+    {
+        using var jsonStream = new MemoryStream(Encoding.UTF8.GetBytes(_configJson));
+
+        var app = Host.CreateDefaultBuilder()
+            .ConfigureAppConfiguration(x => x
+                .AddJsonFile("gateway.test.json", optional: false, reloadOnChange: true)
+                .AddEnvironmentVariables()
+                )
+            .ConfigureServices(x => x
+                .AddCodecs()
+                .AddTriggers()
+                .AddSerialTransport()
+                .AddEthernetTransport()
+                .AddModbusProtocol())
+            .Build();
+
+        var options = app.Services.GetRequiredService<IOptions<GatewayOptions>>().Value;
+
+        Assert.AreEqual(2, options.Ports.Length);
+
+        // 以太网端口
+        var ethernetPort = options.Ports[0].Descriptor;
+        Assert.AreEqual("PortId", ethernetPort.Id.ToString());
+
+        var ip = Assert.IsInstanceOfType<IpTransportDescriptor>(ethernetPort.Transport);
+        Assert.AreEqual(2333, ip.Port);
+
+        // 设备与协议
+        var device = options.Ports[0].Devices.Single().Descriptor;
+        Assert.AreEqual("DeviceId", device.Id.ToString());
+        Assert.IsNotNull(device.Protocol);
+
+        // 订阅：Int32 编码器 + HoldingRegister 地址
+        var subscriptions = options.Ports[0].Devices.Single().Subscriptions;
+        Assert.AreEqual(2, subscriptions.Length);
+
+        var subscription = subscriptions[0].Descriptor;
+        Assert.AreEqual("SubscriptionId", subscription.Id.ToString());
+
+        var typed = Assert.IsInstanceOfType<SubscriptionDescriptor<int>>(subscription);
+        var address = Assert.IsInstanceOfType<ModbusProtocolAddress>(typed.Tag.Address);
+        Assert.AreEqual((ushort)2, address.Quantity);
+
+        // 非 Int32 类型同样能被映射（CodecDescriptorConfigMapper.CanMap 曾只认 Int32/Float）
+        Assert.IsInstanceOfType<SubscriptionDescriptor<ushort>>(subscriptions[1].Descriptor);
+
+        // 串口端口
+        var serial = Assert.IsInstanceOfType<SerialTransportDescriptor>(options.Ports[1].Descriptor.Transport);
+        Assert.AreEqual(9600, serial.BaudRate);
+    }
+
+    public TestContext TestContext { get; set; }
+
+    private const string _configJson = """
     {
       "Ports": [
         {
@@ -106,58 +160,4 @@ public class JsonConfigSerializerTests
       ]
     }
     """;
-
-
-    [TestMethod]
-    public async Task Deserialize_MapsGatewayStructure()
-    {
-        var app = Host.CreateDefaultBuilder()
-            .ConfigureServices(x => x
-                .AddLogging()
-                .AddJsonConfig()
-                .AddEthernetTransportDescriptorConfigMapper()
-                .AddSerialTransportDescriptorConfigMapper()
-                .AddCodecsConfigMapper()
-                .AddTriggersConfigMapper()
-                .AddProtocols()
-                .AddModbusProtocolConfigMapper())
-            .Build();
-
-        var serializer = app.Services.GetRequiredService<IConfigSerializer>();
-        var config = await serializer.DeserializeStringAsync<GatewayOptions>(ConfigJson, TestContext.CancellationToken);
-
-        Assert.AreEqual(2, config.Ports.Length);
-
-        // 以太网端口
-        var ethernetPort = config.Ports[0].Descriptor;
-        Assert.AreEqual("PortId", ethernetPort.Id.ToString());
-
-        var ip = Assert.IsInstanceOfType<IpTransportDescriptor>(ethernetPort.Transport);
-        Assert.AreEqual(2333, ip.Port);
-
-        // 设备与协议
-        var device = config.Ports[0].Devices.Single().Descriptor;
-        Assert.AreEqual("DeviceId", device.Id.ToString());
-        Assert.IsNotNull(device.Protocol);
-
-        // 订阅：Int32 编码器 + HoldingRegister 地址
-        var subscriptions = config.Ports[0].Devices.Single().Subscriptions;
-        Assert.AreEqual(2, subscriptions.Length);
-
-        var subscription = subscriptions[0].Descriptor;
-        Assert.AreEqual("SubscriptionId", subscription.Id.ToString());
-
-        var typed = Assert.IsInstanceOfType<SubscriptionDescriptor<int>>(subscription);
-        var address = Assert.IsInstanceOfType<ModbusProtocolAddress>(typed.Tag.Address);
-        Assert.AreEqual((ushort)2, address.Quantity);
-
-        // 非 Int32 类型同样能被映射（CodecDescriptorConfigMapper.CanMap 曾只认 Int32/Float）
-        Assert.IsInstanceOfType<SubscriptionDescriptor<ushort>>(subscriptions[1].Descriptor);
-
-        // 串口端口
-        var serial = Assert.IsInstanceOfType<SerialTransportDescriptor>(config.Ports[1].Descriptor.Transport);
-        Assert.AreEqual(9600, serial.BaudRate);
-    }
-
-    public TestContext TestContext { get; set; }
 }

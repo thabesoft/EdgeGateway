@@ -1,25 +1,25 @@
 ﻿using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
-using ThabeSoft.EdgeGateway.Options;
+using ThabeSoft.EdgeGateway.Configuration;
 using ThabeSoft.Primitives;
 
-namespace ThabeSoft.EdgeGateway.Configuration.Diff;
+namespace ThabeSoft.EdgeGateway.Options.Diff;
 
 
-internal sealed class GatewayConfigApplier : IDisposable
+internal sealed class GatewayOptionsApplier : IDisposable
 {
     private IDisposable? _monitorDisposable;
     private readonly IGateway _gateway;
-    private readonly ILogger<GatewayConfigApplier> _logger;
+    private readonly ILogger<GatewayOptionsApplier> _logger;
     private GatewayOptions? _current;
     private bool _isEnable;
     private SingleSlotTaskExecutor _singleSlotTaskExecutor;
 
 
-    public GatewayConfigApplier(
+    public GatewayOptionsApplier(
             IGateway gateway,
             IOptionsMonitor<GatewayOptions> monitor,
-            ILogger<GatewayConfigApplier> logger
+            ILogger<GatewayOptionsApplier> logger
         )
     {
         _gateway = gateway;
@@ -95,7 +95,7 @@ internal sealed class GatewayConfigApplier : IDisposable
         _current = config;
     }
 
-    private async Task AddPortRecursiveAsync(PortConfig portConfig, CancellationToken cancellationToken)
+    private async Task AddPortRecursiveAsync(PortOptions portConfig, CancellationToken cancellationToken)
     {
         var port = await _gateway.AddPortAsync(portConfig.Descriptor, cancellationToken);
 

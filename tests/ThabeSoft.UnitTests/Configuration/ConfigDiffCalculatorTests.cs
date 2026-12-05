@@ -1,7 +1,8 @@
 using ThabeSoft.Codecs;
 using ThabeSoft.EdgeGateway.Configuration;
-using ThabeSoft.EdgeGateway.Configuration.Diff;
 using ThabeSoft.EdgeGateway.Devices;
+using ThabeSoft.EdgeGateway.Options;
+using ThabeSoft.EdgeGateway.Options.Diff;
 using ThabeSoft.EdgeGateway.Ports;
 using ThabeSoft.EdgeGateway.Subscription;
 using ThabeSoft.Protocols.Modbus;
@@ -39,7 +40,7 @@ public class ConfigDiffCalculatorTests
                     },
                     Devices =
                     [
-                        new DeviceConfig()
+                        new DeviceOptions()
                         {
                             Descriptor = new()
                             {
@@ -48,7 +49,7 @@ public class ConfigDiffCalculatorTests
                             },
                             Subscriptions =
                             [
-                                new SubscriptionConfig()
+                                new SubscriptionOptions()
                                 {
                                     Descriptor = new SubscriptionDescriptor<int>()
                                     {

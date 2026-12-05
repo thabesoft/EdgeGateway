@@ -42,7 +42,7 @@ public static class HostBuilderExtensions
                     descriptors.AddEthernetTransport();  // 以太
 
                     // 协议
-                    descriptors.AddProtocolAccessorFactory();
+                    descriptors.AddProtocol();
                     descriptors.AddModbusProtocol();  // Modbus
 
                     // 网关

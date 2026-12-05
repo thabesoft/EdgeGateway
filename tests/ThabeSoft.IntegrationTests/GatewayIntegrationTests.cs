@@ -1,3 +1,4 @@
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
@@ -5,29 +6,27 @@ using System.Collections.Concurrent;
 using System.Net;
 using ThabeSoft.Codecs;
 using ThabeSoft.Codecs.DependencyInjection;
+using ThabeSoft.EdgeGateway;
 using ThabeSoft.EdgeGateway.DependencyInjection;
 using ThabeSoft.EdgeGateway.Devices;
-using ThabeSoft.EdgeGateway.Hosting;
-using ThabeSoft.EdgeGateway.Simulation;
-using ThabeSoft.EdgeGateway.Simulation.DependencyInjection;
 using ThabeSoft.EdgeGateway.Subscription;
 using ThabeSoft.Lifecycles;
 using ThabeSoft.Lifecycles.DependencyInjection;
-using ThabeSoft.EdgeGateway.Events.DependencyInjection;
 using ThabeSoft.Protocols;
 using ThabeSoft.Protocols.Accessor;
 using ThabeSoft.Protocols.DependencyInjection;
 using ThabeSoft.Protocols.Modbus;
 using ThabeSoft.Protocols.Modbus.DependencyInjection;
-using ThabeSoft.Transports;
+using ThabeSoft.Simulation;
 using ThabeSoft.Transports.DependencyInjection;
 using ThabeSoft.Transports.Ethernet;
 using ThabeSoft.Transports.Ethernet.DependencyInjection;
 using ThabeSoft.Triggers;
 using ThabeSoft.Triggers.DependencyInjection;
-using Ethernet = ThabeSoft.Transports.Ethernet.Ethernet;
+using ThabeSoft.EdgeGateway.Hosting;
+using ThabeSoft.Simulation.DependencyInjection;
 
-namespace ThabeSoft.EdgeGateway;
+namespace ThabeSoft.IntegrationTests;
 
 
 [TestClass]
@@ -50,26 +49,14 @@ public class GatewayIntegrationTests
     {
         _app = Host.CreateDefaultBuilder()
             .ConfigureLogging(x => x.SetMinimumLevel(LogLevel.Trace))
+            .ConfigureAppConfiguration(x => x
+                .AddJsonFile("gateway.test.json"))
+            .UseEdgeGateway()
             .ConfigureServices(x => x
-
-                // 网关
-                .AddEdgeGateway()
-
-                // 基础设施
-                .AddLifecycles()
-                .AddCodecs()
-                .AddTriggers()
-                .AddEdgeGatewayEvents()
-
-                // 模拟�?
-                .AddEdgeGatewaySimulation()
-                .AddEdgeGatewayModbusSimulation()
-
-                // 网关
-                .AddModbusProtocol()
-                .AddProtocolAccessorFactory()
-                .AddTransport()
-                .AddEthernetTransport())
+                .AddSimulation()
+                .AddSimulationHost()
+                .AddModbusSimulator()
+                )
             .Build();
 
         Gateway = _app.Services.GetRequiredService<IGateway>();
@@ -84,28 +71,11 @@ public class GatewayIntegrationTests
         _app?.Dispose();
     }
 
-
     [TestMethod]
-    public async Task StartSimulator()
-    {
-        var port = Simulator.AddPort(SimulationBuilder.ModbusIpPort(_transportDescriptor));
-        var device = await port.AddDeviceAsync(SimulationBuilder.ModbusDevice(1), TestContext.CancellationToken);
-        await device.ValueAsync(_tag, _trigger, SimulationBuilder.SineWaveValue(1, 0.1), TestContext.CancellationToken);
-
-        // 模拟�?启动
-        await port.StartAsync(TestContext.CancellationToken);
-
-        Assert.AreEqual(LifecycleState.Running, device.State);
-        Assert.AreEqual(LifecycleState.Running, port.State);
-    }
-
-
-    /// <summary>
-    /// �??要外�?Modbus 从站�?27.0.0.1:2334）配合，默认不参与自动化测试�?    /// </summary>
-    [TestMethod]
-    [Ignore("�??要外�?Modbus 从站监听 127.0.0.1:2334")]
     public async Task StartGateway()
     {
+        await StartSimulatorAsync();
+
         ConcurrentQueue<double> values = [];
 
         var port = await Gateway.AddPortAsync(_transportDescriptor, TestContext.CancellationToken);
@@ -122,6 +92,21 @@ public class GatewayIntegrationTests
 
         Assert.IsGreaterThan(0, values.Count);
     }
+
+    private async Task StartSimulatorAsync()
+    {
+        await Simulator.StartAsync(TestContext.CancellationToken);
+
+        var port = Simulator.AddPort(Simulation.Simulation.ModbusIpPort(_transportDescriptor));
+        var device = await port.AddDeviceAsync(Simulation.Simulation.ModbusDevice(1), TestContext.CancellationToken);
+        await device.ValueAsync(_tag, _trigger, Simulation.Simulation.SineWaveValue(1, 0.1), TestContext.CancellationToken);
+
+        await port.StartAsync(TestContext.CancellationToken);
+
+        Assert.AreEqual(LifecycleState.Running, device.State);
+        Assert.AreEqual(LifecycleState.Running, port.State);
+    }
+
 
     public TestContext TestContext { get; set; }
 }

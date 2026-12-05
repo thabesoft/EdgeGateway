@@ -15,7 +15,7 @@ public static class DependencyInjectionExtensions
         /// <summary>
         /// 添加协议工厂
         /// </summary>
-        public IServiceCollection AddProtocolAccessorFactory()
+        public IServiceCollection  AddProtocol()
         {
             descriptors.TryAddSingleton<IProtocolAccessorFactory, ProtocolAccessorFactory>();
             return descriptors;

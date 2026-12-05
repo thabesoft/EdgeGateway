@@ -3,7 +3,7 @@
     <Project Path="apps/ThabeSoft.EdgeGateway.App.Browser/ThabeSoft.EdgeGateway.App.Browser.csproj" />
     <Project Path="apps/ThabeSoft.EdgeGateway.App.Desktop/ThabeSoft.EdgeGateway.App.Desktop.csproj" />
     <Project Path="apps/ThabeSoft.EdgeGateway.App/ThabeSoft.EdgeGateway.App.csproj" />
-    <Project Path="apps/ThabeSoft.EdgeGateway.Simulator/ThabeSoft.EdgeGateway.Simulator.csproj" />
+    <Project Path="apps/ThabeSoft.Simulator.Console/ThabeSoft.Simulator.Console.csproj" />
   </Folder>
   <Folder Name="/Core/">
     <Project Path="src/ThabeSoft.EdgeGateway.Abstractions/ThabeSoft.EdgeGateway.Abstractions.csproj" Id="2c45d842-15d4-4141-a034-745e2f81d658" />
@@ -19,12 +19,12 @@
     <Project Path="infrastructures/ThabeSoft.Primitives/ThabeSoft.Primitives.csproj" Id="4695430b-a564-4139-93bd-286bb2e1fd98" />
     <Project Path="infrastructures/ThabeSoft.Protocols.Modbus/ThabeSoft.Protocols.Modbus.csproj" Id="cd7d7503-e423-46dc-a475-0ab02a094dbc" />
     <Project Path="infrastructures/ThabeSoft.Protocols/ThabeSoft.Protocols.csproj" Id="e337dd79-d70f-4225-b4ad-f96152ef89d4" />
+    <Project Path="infrastructures/ThabeSoft.Simulation/ThabeSoft.Simulation.csproj" />
     <Project Path="infrastructures/ThabeSoft.Transports.Ethernet/ThabeSoft.Transports.Ethernet.csproj" Id="b409de6e-b4bf-45e3-8617-cfce0642d935" />
     <Project Path="infrastructures/ThabeSoft.Transports.Serial/ThabeSoft.Transports.Serial.csproj" Id="336fd480-eae9-4892-be9f-a8fff9a565ab" />
     <Project Path="infrastructures/ThabeSoft.Transports/ThabeSoft.Transports.csproj" Id="feaf3ac7-85ed-491d-8c82-9b633fac4317" />
     <Project Path="infrastructures/ThabeSoft.Triggers.Abstractions/ThabeSoft.Triggers.Abstractions.csproj" Id="a30948c2-5b64-4e38-b39a-67e216e8e8e5" />
     <Project Path="infrastructures/ThabeSoft.Triggers/ThabeSoft.Triggers.csproj" Id="e786af9c-f964-4a26-9e5d-78ad2122838b" />
-    <Project Path="src/ThabeSoft.EdgeGateway.Simulation/ThabeSoft.EdgeGateway.Simulation.csproj" />
   </Folder>
   <Folder Name="/Tests/">
     <Project Path="tests/ThabeSoft.IntegrationTests/ThabeSoft.IntegrationTests.csproj" />

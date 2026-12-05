@@ -108,9 +108,9 @@ internal sealed class TcpTransportConnection : ITransportConnection
         try { await OnStopAsync(CancellationToken.None); }
         catch (Exception ex) { _logger.LogError(ex, "Tcp 传输停止失败"); }
 
-        await Safe.DisposeSafelyAsync(_tcpClient, _logger);
-        await Safe.DisposeSafelyAsync(_reconnectBackgroundLifecycle, _logger);
-        await Safe.DisposeSafelyAsync(_stateMachine, _logger);
+        await Safe.DisposeAsync(_tcpClient, _logger);
+        await Safe.DisposeAsync(_reconnectBackgroundLifecycle, _logger);
+        await Safe.DisposeAsync(_stateMachine, _logger);
     }
 
 

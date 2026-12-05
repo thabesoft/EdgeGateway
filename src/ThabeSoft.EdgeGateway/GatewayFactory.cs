@@ -45,9 +45,9 @@ internal sealed class GatewayFactory(
             Logger = logger,
             OnDispose = async () =>
             {
-                await Safe.DisposeSafelyAsync(portManager, logger);
-                await Safe.DisposeSafelyAsync(gatewayStateEventDisposable, logger);
-                await Safe.DisposeSafelyAsync(gatewayStateMachine, logger);
+                await Safe.DisposeAsync(portManager, logger);
+                await Safe.DisposeAsync(gatewayStateEventDisposable, logger);
+                await Safe.DisposeAsync(gatewayStateMachine, logger);
             }
         };
 

@@ -2,7 +2,7 @@
 using ThabeSoft.EdgeGateway.Devices;
 using ThabeSoft.Primitives.Guard;
 
-namespace ThabeSoft.EdgeGateway.Configuration;
+namespace ThabeSoft.EdgeGateway.Options;
 
 
 public sealed record class DeviceConfig

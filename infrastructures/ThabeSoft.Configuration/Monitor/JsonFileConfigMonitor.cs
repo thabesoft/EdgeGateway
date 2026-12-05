@@ -1,25 +1,26 @@
-﻿using Microsoft.Extensions.Logging;
+﻿using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.Logging;
 using System.Collections.Concurrent;
 using ThabeSoft.Primitives;
 
 namespace ThabeSoft.Configuration.Monitor;
 
 
-internal sealed class ConfigMonitor<T> : IConfigMonitor<T>, IAsyncDisposable
+internal sealed class JsonFileConfigMonitor<T> : IConfigMonitor<T>, IAsyncDisposable
 {
     private readonly ConcurrentDictionary<Guid, Func<T, CancellationToken, ValueTask>> _handlers = [];
     private readonly IConfigSerializer _configSerializer;
-    private readonly ILogger<ConfigMonitor<T>> _logger;
+    private readonly ILogger<JsonFileConfigMonitor<T>> _logger;
 
 
     private readonly FileSystemWatcher _watcher;
     private SingleSlotTaskExecutor _singleSlotTaskExecutor;
 
 
-    public ConfigMonitor(
+    public JsonFileConfigMonitor(
             string filePath,
             IConfigSerializer configSerializer,
-            ILogger<ConfigMonitor<T>> logger
+            ILogger<JsonFileConfigMonitor<T>> logger
         )
     {
         _logger = logger;

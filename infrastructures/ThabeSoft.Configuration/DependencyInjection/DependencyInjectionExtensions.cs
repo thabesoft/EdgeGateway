@@ -41,10 +41,10 @@ public static class DependencyInjectionExtensions
                 // 序列化
                 var configSerializer = sp.GetRequiredService<IConfigSerializer>();
                 // 日志
-                var configMonitorLogger = sp.GetRequiredService<ILogger<ConfigMonitor<T>>>();
+                var configMonitorLogger = sp.GetRequiredService<ILogger<JsonFileConfigMonitor<T>>>();
 
 
-                return new ConfigMonitor<T>(configFilePath, configSerializer, configMonitorLogger);
+                return new JsonFileConfigMonitor<T>(configFilePath, configSerializer, configMonitorLogger);
             });
 
             descriptors.Add(monitorDescriptor);

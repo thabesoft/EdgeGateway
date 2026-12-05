@@ -1,17 +1,14 @@
-﻿using Microsoft.Extensions.Configuration;
-using Microsoft.Extensions.DependencyInjection;
+﻿using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using ThabeSoft.Configuration.Mapping;
 using ThabeSoft.EdgeGateway.Configuration;
 using ThabeSoft.EdgeGateway.Configuration.Diff;
-using ThabeSoft.EdgeGateway.Configuration.Mappers;
 using ThabeSoft.EdgeGateway.Devices;
 using ThabeSoft.EdgeGateway.Events;
 using ThabeSoft.EdgeGateway.Hosting;
 using ThabeSoft.EdgeGateway.Ports;
 using ThabeSoft.EdgeGateway.Readings;
 using ThabeSoft.EdgeGateway.Subscription;
-using ThabeSoft.Transports;
 
 namespace ThabeSoft.EdgeGateway.DependencyInjection;
 
@@ -27,8 +24,8 @@ public static class DependencyInjectionExtensions
         {
             // 配置解析
             descriptors.TryAddSingleton<GatewayConfigApplier>();
-            descriptors.TryAddEnumerable(ServiceDescriptor.Singleton<IConfigMapper<GatewayConfig>, GatewayConfigMapper>());
-            descriptors.TryAddEnumerable(ServiceDescriptor.Singleton<IConfigMapper<RetryDescriptor>, RetryDescriptorConfigMapper>());
+            descriptors.AddSingleton<IConfigurationMapper<GatewayOptions>, GatewayConfigurationMapper>();
+
             // 事件总线
             descriptors.TryAddSingleton<EventBus>();
             descriptors.TryAddSingleton<IEventPublisher>(sp => sp.GetRequiredService<EventBus>());

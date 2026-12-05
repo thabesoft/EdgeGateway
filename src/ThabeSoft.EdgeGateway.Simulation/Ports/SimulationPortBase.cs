@@ -67,7 +67,7 @@ internal abstract class SimulationPortBase : ISimulationPort
     public async ValueTask DisposeAsync()
     {
         //TODO: 没有释放幂等
-        await Safe.DisposeSafelyAsync(_stateMachine);
+        await Safe.DisposeAsync(_stateMachine);
     }
 
 
@@ -85,6 +85,6 @@ internal abstract class SimulationPortBase : ISimulationPort
     }
     protected virtual async ValueTask OnDisposeAsync()
     {
-        await Safe.DisposeSafelyAsync(_batchExecutor);
+        await Safe.DisposeAsync(_batchExecutor);
     }
 }

@@ -1,6 +1,5 @@
 ﻿using Microsoft.Extensions.Logging;
 using ThabeSoft.Lifecycles.StateMachines;
-using ThabeSoft.Transports;
 using ThabeSoft.Primitives;
 
 namespace ThabeSoft.Transports.Serial;
@@ -29,7 +28,7 @@ internal sealed class SerialTransportResolver(
             descriptor: serial,
             stateMachine: stateMachine,
             logger: logger,
-            onDispose: () => Safe.DisposeSafelyAsync(stateMachine, logger)
+            onDispose: () => Safe.DisposeAsync(stateMachine, logger)
         );
     }
 }

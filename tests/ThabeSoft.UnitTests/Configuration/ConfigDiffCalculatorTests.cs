@@ -18,7 +18,7 @@ public class ConfigDiffCalculatorTests
     [TestMethod]
     public void Diff_DoesNotThrow()
     {
-        var old = new GatewayConfig()
+        var old = new GatewayOptions()
         {
             Ports =
             [
@@ -64,7 +64,7 @@ public class ConfigDiffCalculatorTests
             ]
         };
 
-        var @new = new GatewayConfig();
+        var @new = new GatewayOptions();
 
         var calculator = new ConfigDiffCalculator();
         calculator.Diff(old, @new);

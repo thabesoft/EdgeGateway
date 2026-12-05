@@ -2,6 +2,7 @@
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using System.Diagnostics.CodeAnalysis;
 using ThabeSoft.Configuration.Mapping;
+using ThabeSoft.Configuration.Mapping.DependencyInjection;
 using ThabeSoft.Protocols.Accessor;
 
 namespace ThabeSoft.Protocols.DependencyInjection;
@@ -25,9 +26,9 @@ public static class DependencyInjectionExtensions
         /// 添加指定类型的协议配置映射器
         /// </summary>
         public IServiceCollection AddProtocolConfigMapper<[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicConstructors)] TMapper>()
-            where TMapper : class, IConfigMapper<ProtocolDescriptor>
+            where TMapper : class, IConfigurationMapper<ProtocolDescriptor>
         {
-            descriptors.TryAddEnumerable(ServiceDescriptor.Singleton<IConfigMapper<ProtocolDescriptor>, TMapper>());
+            descriptors.AddConfigurationMapper<ProtocolDescriptor, TMapper>();
             return descriptors;
         }
 
@@ -35,9 +36,9 @@ public static class DependencyInjectionExtensions
         /// 添加指定类型的协议地址配置映射器
         /// </summary>
         public IServiceCollection AddProtocolAddressMapper<[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicConstructors)] TMapper>()
-           where TMapper : class, IConfigMapper<ProtocolAddress>
+           where TMapper : class, IConfigurationMapper<ProtocolAddress>
         {
-            descriptors.TryAddEnumerable(ServiceDescriptor.Singleton<IConfigMapper<ProtocolAddress>, TMapper>());
+            descriptors.AddConfigurationMapper<ProtocolAddress, TMapper>();
             return descriptors;
         }
     }

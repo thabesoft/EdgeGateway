@@ -49,10 +49,10 @@ internal sealed class SubscriptionFactory(
             Logger = subscriptionLogger,
             OnDispose = async () =>
             {
-                await Safe.DisposeSafelyAsync(subscriptionStateEventDisposable, subscriptionLogger);
-                await Safe.DisposeSafelyAsync(readingObservable, readingObservableLogger);
-                await Safe.DisposeSafelyAsync(readingSource, readingSourceLogger);
-                await Safe.DisposeSafelyAsync(stateMachine, subscriptionLogger);
+                await Safe.DisposeAsync(subscriptionStateEventDisposable, subscriptionLogger);
+                await Safe.DisposeAsync(readingObservable, readingObservableLogger);
+                await Safe.DisposeAsync(readingSource, readingSourceLogger);
+                await Safe.DisposeAsync(stateMachine, subscriptionLogger);
             }
         };
 

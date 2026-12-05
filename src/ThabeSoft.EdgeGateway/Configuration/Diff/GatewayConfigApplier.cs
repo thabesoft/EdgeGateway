@@ -1,27 +1,35 @@
 ﻿using Microsoft.Extensions.Logging;
-using ThabeSoft.Configuration.Monitor;
+using Microsoft.Extensions.Options;
+using ThabeSoft.EdgeGateway.Options;
+using ThabeSoft.Primitives;
 
 namespace ThabeSoft.EdgeGateway.Configuration.Diff;
 
 
-internal sealed class GatewayConfigApplier
+internal sealed class GatewayConfigApplier : IDisposable
 {
+    private IDisposable? _monitorDisposable;
     private readonly IGateway _gateway;
     private readonly ILogger<GatewayConfigApplier> _logger;
-    private GatewayConfig? _current;
+    private GatewayOptions? _current;
     private bool _isEnable;
+    private SingleSlotTaskExecutor _singleSlotTaskExecutor;
 
 
     public GatewayConfigApplier(
             IGateway gateway,
-            IConfigMonitor<GatewayConfig> monitor,
+            IOptionsMonitor<GatewayOptions> monitor,
             ILogger<GatewayConfigApplier> logger
-    )
+        )
     {
         _gateway = gateway;
         _logger = logger;
+        _singleSlotTaskExecutor = new();
 
-        monitor.OnChange(ApplyAsync);
+        _monitorDisposable = monitor.OnChange(options =>
+            _singleSlotTaskExecutor.Post(ct => ApplyAsync(options, ct)));
+
+        _singleSlotTaskExecutor.Post(ct => ApplyAsync(monitor.CurrentValue, ct));
     }
 
     public void Enable()
@@ -33,11 +41,17 @@ internal sealed class GatewayConfigApplier
         _isEnable = false;
     }
 
-    private async ValueTask ApplyAsync(GatewayConfig config, CancellationToken cancellationToken = default)
+    public void Dispose()
+    {
+        _monitorDisposable?.DisposeSafely();
+    }
+
+
+    private async Task ApplyAsync(GatewayOptions config, CancellationToken cancellationToken = default)
     {
         if (!_isEnable) return;
 
-        if(_current is not null)
+        if (_current is not null)
         {
             var oldPorts = _current.Ports.ToDictionary(p => p.Descriptor.Id);
             var newPorts = config.Ports.ToDictionary(p => p.Descriptor.Id);

@@ -9,8 +9,6 @@ public static class Safe
     /// <summary>
     /// 尝试运行方法
     /// </summary>
-    /// <param name="handler"></param>
-    /// <param name="logger"></param>
     /// <param name="errorMessage">发生异常时的消息提示</param>
     public static async ValueTask<bool> TryEexecuteAsync(Func<ValueTask> handler, ILogger? logger = null, string errorMessage = null)
     {
@@ -27,6 +25,17 @@ public static class Safe
     }
 
 
+
+    #region -安全释放--
+
+
+    /// <summary>
+    /// 尝试识别并释放未知对象
+    /// </summary>
+    public static async ValueTask DisposeAsync(object? obj, ILogger? logger = null)
+    {
+        await TryDisposeAsync(obj, logger);
+    }
     /// <summary>
     /// 尝试识别并释放未知对象
     /// <para>返回值说明：</para>
@@ -47,19 +56,11 @@ public static class Safe
         return null;
     }
 
-    /// <summary>
-    /// 尝试识别并释放未知对象
-    /// </summary>
-    public static async ValueTask DisposeSafelyAsync(object? obj, ILogger? logger = null)
-    {
-
-        await TryDisposeAsync(obj, logger);
-    }
 
     /// <summary>
     /// 安全释放所有对象
     /// </summary>
-    public static async ValueTask<int> DisposeSafelyBatchAsync(IEnumerable<object> objects, ILogger? logger = null)
+    public static async ValueTask<int> BatchDisposeAsync(IEnumerable<object> objects, ILogger? logger = null)
     {
         int count = 0;
 
@@ -71,4 +72,6 @@ public static class Safe
 
         return count;
     }
+
+    #endregion
 }

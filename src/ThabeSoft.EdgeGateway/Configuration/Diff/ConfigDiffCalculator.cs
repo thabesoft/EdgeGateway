@@ -1,11 +1,12 @@
-﻿using ThabeSoft.EdgeGateway.Subscription;
+﻿using ThabeSoft.EdgeGateway.Options;
+using ThabeSoft.EdgeGateway.Subscription;
 
 namespace ThabeSoft.EdgeGateway.Configuration.Diff;
 
 
 internal sealed class ConfigDiffCalculator
 {
-    public void Diff(GatewayConfig old, GatewayConfig @new)
+    public void Diff(GatewayOptions old, GatewayOptions @new)
     {
         var a = old.Ports.SelectMany(x => x.Devices.SelectMany(y => y.Subscriptions));
 

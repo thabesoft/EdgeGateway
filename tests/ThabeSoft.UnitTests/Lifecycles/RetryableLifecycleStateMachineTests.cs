@@ -45,7 +45,7 @@ public class RetryableLifecycleStateMachineTests
         Assert.AreEqual(LifecycleState.Running, lifecycle.State);
 
         // 运行状态可以直接释放
-        await Safe.DisposeSafelyAsync(lifecycle);
+        await Safe.DisposeAsync(lifecycle);
         Assert.AreEqual(LifecycleState.Terminated, lifecycle.State);
 
         // 释放之后不可启动
@@ -57,7 +57,7 @@ public class RetryableLifecycleStateMachineTests
             await lifecycle.TransitionToStoppedAsync(EmptyMethod, TestContext.CancellationToken));
 
         // 幂等释放
-        await Safe.DisposeSafelyAsync(lifecycle);
+        await Safe.DisposeAsync(lifecycle);
         Assert.AreEqual(LifecycleState.Terminated, lifecycle.State);
     }
 

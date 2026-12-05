@@ -1,13 +1,14 @@
 using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using ThabeSoft.Codecs.DependencyInjection;
 using ThabeSoft.Configuration.DependencyInjection;
+using ThabeSoft.Configuration.Mapping.DependencyInjection;
 using ThabeSoft.EdgeGateway.App.DependencyInjection;
 using ThabeSoft.EdgeGateway.App.Desktop.DependencyInjection;
 using ThabeSoft.EdgeGateway.Configuration;
 using ThabeSoft.EdgeGateway.DependencyInjection;
 using ThabeSoft.Lifecycles.DependencyInjection;
-using ThabeSoft.Primitives.Guard;
 using ThabeSoft.Protocols.DependencyInjection;
 using ThabeSoft.Protocols.Modbus.DependencyInjection;
 using ThabeSoft.Transports.DependencyInjection;
@@ -30,7 +31,9 @@ internal static class EdgeGatewayHost
     public static IHostBuilder UseEdgeGatewayDesktopApp(this IHostBuilder hostBuilder)
     {
         return hostBuilder
-            .ConfigureServices((context, descriptors) =>
+            .ConfigureAppConfiguration(builder => builder
+                .AddJsonFile("appsettings.Gateway.json", optional: false, reloadOnChange: true))
+            .ConfigureServices(descriptors =>
             {
                 // Json配置解析
                 descriptors.AddJsonConfig();
@@ -45,7 +48,7 @@ internal static class EdgeGatewayHost
                 descriptors.AddCodecs();
 
                 // 传输
-                descriptors.AddTransportConnectionFactory();
+                descriptors.AddTransport();
                 descriptors.AddSerialTransport();    // 串行
                 descriptors.AddEthernetTransport();  // 以太
 
@@ -56,9 +59,9 @@ internal static class EdgeGatewayHost
                 // 网关
                 descriptors.AddEdgeGateway();
                 descriptors.AddEdgeGatewayHost();
-                var configFilePath = context.Configuration.GetValue<string>("Gateway:Config:FilePath").Required("缺少配置文件路径");
-                descriptors.AddJsonConfigMonitor<GatewayConfig>(configFilePath);
-
+                // 配置
+                descriptors.AddOptions<GatewayOptions>()
+                    .MapConfiguration(GatewayOptions.SelectionPath);
 
                 // 客户端
                 descriptors.AddEdgeGatewayApp();

@@ -2,7 +2,6 @@
 using RJCP.IO.Ports;
 using ThabeSoft.Lifecycles;
 using ThabeSoft.Lifecycles.StateMachines;
-using ThabeSoft.Transports;
 using ThabeSoft.Transports.Byte;
 using ThabeSoft.Primitives;
 using RJCPParity = RJCP.IO.Ports.Parity;
@@ -62,7 +61,7 @@ internal sealed class SerialTransportConnection(
     {
         if (!_disposeFlag.TryMarkDisposed()) return;
 
-        await Safe.DisposeSafelyAsync(_serialPort, logger);
+        await Safe.DisposeAsync(_serialPort, logger);
         await Safe.TryEexecuteAsync(onDispose, logger);
     }
 

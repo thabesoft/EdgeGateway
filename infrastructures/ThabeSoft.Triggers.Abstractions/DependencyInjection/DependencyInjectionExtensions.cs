@@ -1,5 +1,4 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.DependencyInjection.Extensions;
 using System.Diagnostics.CodeAnalysis;
 using ThabeSoft.Configuration.Mapping;
 
@@ -14,9 +13,9 @@ public static class DependencyInjectionExtensions
         /// 添加触发器配置映射器
         /// </summary>
         public IServiceCollection AddTriggerConfigMapper<[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicConstructors)] TMapper>()
-           where TMapper : class, IConfigMapper<TriggerDescriptor>
+           where TMapper : class, IConfigurationMapper<TriggerDescriptor>
         {
-            descriptors.TryAddEnumerable(ServiceDescriptor.Singleton<IConfigMapper<TriggerDescriptor>, TMapper>());
+            descriptors.AddSingleton<IConfigurationMapper<TriggerDescriptor>, TMapper>();
             return descriptors;
         }
     }

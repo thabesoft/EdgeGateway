@@ -21,7 +21,7 @@ public static class DependencyInjectionExtensions
             descriptors.TryAddEnumerable(ServiceDescriptor.Singleton<ITransportConnectionResolver, UdpTransportConnectionResolver>());
 
             // 传输配置映射器
-            descriptors.AddTransportConfigMapper<IpTransportDescriptorConfigMapper>();
+            descriptors.AddTransportConfigurationMapper<IpTransportDescriptorConfigurationMapper>();
 
             return descriptors;
         }

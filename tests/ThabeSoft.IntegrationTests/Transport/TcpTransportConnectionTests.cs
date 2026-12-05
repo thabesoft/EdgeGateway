@@ -22,7 +22,7 @@ public class TcpTransportConnectionTests
                 .AddLogging()
                 .AddLifecycles()
                 .AddEthernetTransport()
-                .AddTransportConnectionFactory())
+                .AddTransport())
             .Build();
 
         var factory = app.Services.GetRequiredService<ITransportConnectionFactory>();

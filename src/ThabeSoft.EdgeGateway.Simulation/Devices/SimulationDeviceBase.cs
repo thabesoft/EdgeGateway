@@ -36,8 +36,8 @@ internal abstract class SimulationDeviceBase(in SimulationDeviceBaseArgs args) :
     {
         if (!_disposeFlag.TryMarkDisposed()) return;
 
-        await Safe.DisposeSafelyAsync(_taskManager, _logger);
-        await Safe.DisposeSafelyAsync(_stateMachine, _logger);
+        await Safe.DisposeAsync(_taskManager, _logger);
+        await Safe.DisposeAsync(_stateMachine, _logger);
     }
 
 

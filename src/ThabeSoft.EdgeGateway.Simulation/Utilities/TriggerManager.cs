@@ -27,7 +27,7 @@ internal sealed class TriggerScheduler : ILifecycle, IAsyncDisposable
     public ValueTask StopAsync(CancellationToken cancellationToken = default) =>
         _background.StopAsync(cancellationToken);
     public ValueTask DisposeAsync() =>
-        Safe.DisposeSafelyAsync(_background);
+        Safe.DisposeAsync(_background);
 
 
     public IDisposable Subcribe(Action action)

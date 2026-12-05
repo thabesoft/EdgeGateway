@@ -72,7 +72,7 @@ internal sealed class Simulator(in SimulatorArgs args) : ISimulator, IAsyncDispo
     {
         // TODO : 没有幂等释放
 
-        await Safe.DisposeSafelyAsync(_stateMachine);
-        await Safe.DisposeSafelyBatchAsync(_ports.Values);
+        await Safe.DisposeAsync(_stateMachine);
+        await Safe.BatchDisposeAsync(_ports.Values);
     }
 }

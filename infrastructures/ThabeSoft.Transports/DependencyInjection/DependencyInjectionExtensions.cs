@@ -2,6 +2,7 @@
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using System.Diagnostics.CodeAnalysis;
 using ThabeSoft.Configuration.Mapping;
+using ThabeSoft.Configuration.Mapping.DependencyInjection;
 
 namespace ThabeSoft.Transports.DependencyInjection;
 
@@ -11,21 +12,23 @@ public static class DependencyInjectionExtensions
     extension(IServiceCollection descriptors)
     {
         /// <summary>
-        /// 添加传输连接工厂
+        /// 添加传输模块
         /// </summary>
-        public IServiceCollection AddTransportConnectionFactory()
+        public IServiceCollection AddTransport()
         {
             descriptors.TryAddSingleton<ITransportConnectionFactory, TransportConnectionFactory>();
+            descriptors.AddConfigurationMapper<RetryDescriptor, RetryDescriptorConfigurationMapper>();
+
             return descriptors;
         }
 
         /// <summary>
         /// 添加传输配置映射器
         /// </summary>
-        public IServiceCollection AddTransportConfigMapper<[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicConstructors)] TMapper>()
-            where TMapper : class, IConfigMapper<TransportDescriptor>
+        public IServiceCollection AddTransportConfigurationMapper<[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicConstructors)] TMapper>()
+            where TMapper : class, IConfigurationMapper<TransportDescriptor>
         {
-            descriptors.TryAddEnumerable(ServiceDescriptor.Singleton<IConfigMapper<TransportDescriptor>, TMapper>());
+            descriptors.AddConfigurationMapper<TransportDescriptor, TMapper>();
             return descriptors;
         }
     }

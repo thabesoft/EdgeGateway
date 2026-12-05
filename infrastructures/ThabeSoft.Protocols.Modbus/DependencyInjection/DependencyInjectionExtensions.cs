@@ -21,8 +21,8 @@ public static class DependencyInjectionExtensions
             descriptors.TryAddEnumerable(ServiceDescriptor.Singleton<IProtocolAccessorResolver, ModbusProtocolAccessorResolver>());
 
             // 协议配置解析器
-            descriptors.AddProtocolConfigMapper<ModbusProtocolDescriptorConfigMapper>();
-            descriptors.AddProtocolAddressMapper<ModbusProtocolAddressConfigMapper>();
+            descriptors.AddProtocolConfigMapper<ModbusProtocolDescriptorConfigurationMapper>();
+            descriptors.AddProtocolAddressMapper<ModbusProtocolAddressConfigurationMapper>();
 
             return descriptors;
         }

@@ -6,33 +6,16 @@ namespace ThabeSoft.Primitives;
 
 public static class DisposableExtensions
 {
-    extension<T>(T obj) where T : IAsyncDisposable
+    extension(IDisposable disposable)
     {
-        public async ValueTask<bool> TryDisposeAsync(ILogger? logger = null)
-        {
-            try
-            {
-                await obj.DisposeAsync();
-                return true;
-            }
-            catch (Exception ex)
-            {
-                (logger ?? NullLogger.Instance).LogError(ex, "资源释放失败");
-                return false;
-            }
-        }
-
-        public async ValueTask DisposeSafelyAsync(ILogger? logger = null) =>
-           await obj.TryDisposeAsync(logger);
-    }
-
-    extension<T>(T obj) where T : IDisposable
-    {
+        /// <summary>
+        /// 安全释放对象, 错误记录日志
+        /// </summary>
         public bool TryDispose(ILogger? logger = null)
         {
             try
             {
-                obj.Dispose();
+                disposable.Dispose();
                 return true;
             }
             catch (Exception ex)
@@ -42,7 +25,40 @@ public static class DisposableExtensions
             }
         }
 
-        public void DisposeSafely(ILogger? logger = null) =>
-            obj.TryDispose(logger);
+        /// <summary>
+        /// 安全释放对象, 错误记录日志
+        /// </summary>
+        public void DisposeSafely(ILogger? logger = null)
+        {
+            disposable.TryDispose(logger);
+        }
+    }
+
+    extension(IAsyncDisposable asyncDisposable)
+    {
+        /// <summary>
+        /// 安全释放对象, 错误记录日志
+        /// </summary>
+        public async ValueTask<bool> TryDisposeAsync(ILogger? logger = null)
+        {
+            try
+            {
+                await asyncDisposable.DisposeAsync();
+                return true;
+            }
+            catch (Exception ex)
+            {
+                (logger ?? NullLogger.Instance).LogError(ex, "资源释放失败");
+                return false;
+            }
+        }
+
+        /// <summary>
+        /// 安全释放对象, 错误记录日志
+        /// </summary>
+        public async ValueTask DisposeSafelyAsync(ILogger? logger = null)
+        {
+            await asyncDisposable.TryDisposeAsync(logger);
+        }
     }
 }

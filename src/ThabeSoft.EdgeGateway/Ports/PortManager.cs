@@ -20,7 +20,7 @@ internal sealed class PortManager(PortManagerDependencies dependencies) : IAsync
     public ValueTask StopAllAsync(CancellationToken cancellationToken = default) =>
         dependencies.BatchExecutor.StopBatchAsync(dependencies.Collection.Values, cancellationToken);
     public ValueTask DisposeAsync() =>
-        Safe.DisposeSafelyAsync(dependencies.OnDispose, dependencies.Logger);
+        Safe.DisposeAsync(dependencies.OnDispose, dependencies.Logger);
 
     public async ValueTask<IPort> AddAsync(PortDescriptor descriptor, CancellationToken cancellationToken = default)
     {

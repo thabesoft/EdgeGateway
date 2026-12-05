@@ -3,8 +3,8 @@ using Microsoft.Extensions.Hosting;
 using ThabeSoft.Codecs.DependencyInjection;
 using ThabeSoft.Configuration;
 using ThabeSoft.Configuration.DependencyInjection;
-using ThabeSoft.EdgeGateway.Configuration;
 using ThabeSoft.EdgeGateway.DependencyInjection;
+using ThabeSoft.EdgeGateway.Options;
 using ThabeSoft.EdgeGateway.Subscription;
 using ThabeSoft.Protocols.DependencyInjection;
 using ThabeSoft.Protocols.Modbus;
@@ -124,7 +124,7 @@ public class JsonConfigSerializerTests
             .Build();
 
         var serializer = app.Services.GetRequiredService<IConfigSerializer>();
-        var config = await serializer.DeserializeStringAsync<GatewayConfig>(ConfigJson, TestContext.CancellationToken);
+        var config = await serializer.DeserializeStringAsync<GatewayOptions>(ConfigJson, TestContext.CancellationToken);
 
         Assert.AreEqual(2, config.Ports.Length);
 

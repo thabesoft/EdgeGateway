@@ -50,8 +50,8 @@ internal sealed class DeviceManagerFactory(
             },
             OnDispose = async () =>
             {
-                await Safe.DisposeSafelyAsync(batchExecutor, logger);
-                await Safe.DisposeSafelyAsync(collection, logger);
+                await Safe.DisposeAsync(batchExecutor, logger);
+                await Safe.DisposeAsync(collection, logger);
             }
         };
 

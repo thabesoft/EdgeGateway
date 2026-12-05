@@ -70,11 +70,11 @@ internal sealed class PortFactory(
             Logger = logger,
             OnDispose = async () =>
             {
-                await Safe.DisposeSafelyAsync(deviceManager, logger);
+                await Safe.DisposeAsync(deviceManager, logger);
                 protocolAccessors.Clear();
-                await Safe.DisposeSafelyAsync(transport, logger);
-                await Safe.DisposeSafelyAsync(deviceStateEventDisposable, logger);
-                await Safe.DisposeSafelyAsync(portStateMachine, logger);
+                await Safe.DisposeAsync(transport, logger);
+                await Safe.DisposeAsync(deviceStateEventDisposable, logger);
+                await Safe.DisposeAsync(portStateMachine, logger);
             }
         };
 

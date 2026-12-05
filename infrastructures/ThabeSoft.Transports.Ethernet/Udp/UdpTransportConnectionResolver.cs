@@ -30,7 +30,7 @@ internal sealed class UdpTransportConnectionResolver(
            port: ip.Port,
            endpoint: ip.Endpoint,
            stateMachine: stateMachine,
-           logger: logger, onDispose: () => Safe.DisposeSafelyAsync(stateMachine, logger)
+           logger: logger, onDispose: () => Safe.DisposeAsync(stateMachine, logger)
         );
     }
 }

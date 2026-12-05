@@ -39,7 +39,7 @@ internal sealed class DeviceManager(DeviceManagerDependencies dependencies) : IA
     public async ValueTask DisposeAsync()
     {
         if (!_disposeFlag.TryMarkDisposed()) return;
-        await Safe.DisposeSafelyAsync(dependencies.OnDispose, dependencies.Logger);
+        await Safe.DisposeAsync(dependencies.OnDispose, dependencies.Logger);
     }
 }
 

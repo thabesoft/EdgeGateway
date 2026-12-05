@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 	<PropertyGroup>
 		<OutputType>WinExe</OutputType>
 		<TargetFrameworks>net10.0</TargetFrameworks>
@@ -13,6 +13,7 @@
 
 	<ItemGroup>
 		<ProjectReference Include="..\..\infrastructures\ThabeSoft.Codecs\ThabeSoft.Codecs.csproj" />
+		<ProjectReference Include="..\..\infrastructures\ThabeSoft.Configuration.Mapping\ThabeSoft.Configuration.Mapping.csproj" />
 		<ProjectReference Include="..\..\infrastructures\ThabeSoft.Configuration\ThabeSoft.Configuration.csproj" />
 		<ProjectReference Include="..\..\infrastructures\ThabeSoft.Lifecycles\ThabeSoft.Lifecycles.csproj" />
 		<ProjectReference Include="..\..\infrastructures\ThabeSoft.Protocols.Modbus\ThabeSoft.Protocols.Modbus.csproj" />
@@ -30,31 +31,21 @@
 		<None Update="appsettings.json">
 			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
 		</None>
-		<None Update="Gateway.json">
-		  <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		<None Update="appsettings.Gateway.json">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
 		</None>
 	</ItemGroup>
 
 	<!-- Aot-->
 	<PropertyGroup>
 
-		<!-- ���� AOT ���� -->
 		<PublishAot>true</PublishAot>
-		<!-- ������ AOT ���� -->
 		<IsAotCompatible>true</IsAotCompatible>
-		<!-- ������õĿ��Ƿ��� AOT ���� -->
 		<VerifyReferenceAotCompatibility>true</VerifyReferenceAotCompatibility>
-
-		<!-- AOT �Ż�ѡ�� -->
-		<!-- partial: �����ܼ�ã����������ͨ������ʹ�õĴ��� -->
 		<TrimMode>partial</TrimMode>
-		<!-- ȫ�򻯲���ģʽ���ɼ�С�������ȷ�����Ӧ�ò���Ҫ�ض��Ļ���Ϣ -->
 		<InvariantGlobalization>true</InvariantGlobalization>
-		<!-- AOT �������Ż�ƫ�ã�Size �� Speed -->
 		<IlcOptimizationPreference>Size</IlcOptimizationPreference>
-		<!-- �ϲ���ͬ�ķ������Լ�С��� -->
 		<IlcFoldIdenticalMethodBodies>true</IlcFoldIdenticalMethodBodies>
-		<!-- JIT �������Ż�ƫ�ã��˴�Ϊ Speed -->
 		<OptimizationPreference>Speed</OptimizationPreference>
 
 	</PropertyGroup>

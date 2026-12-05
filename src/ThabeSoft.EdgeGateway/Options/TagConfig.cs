@@ -2,7 +2,7 @@
 using ThabeSoft.Primitives.Guard;
 using ThabeSoft.Protocols.Accessor;
 
-namespace ThabeSoft.EdgeGateway.Configuration;
+namespace ThabeSoft.EdgeGateway.Options;
 
 
 public sealed class TagConfig

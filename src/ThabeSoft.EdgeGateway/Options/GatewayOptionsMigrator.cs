@@ -1,7 +1,7 @@
 ﻿using Microsoft.Extensions.Logging;
 using ThabeSoft.EdgeGateway.Configuration;
 
-namespace ThabeSoft.EdgeGateway.Options.Diff;
+namespace ThabeSoft.EdgeGateway.Options;
 
 
 internal sealed class GatewayOptionsMigrator(IGateway gateway, ILogger<GatewayOptionsMigrator> logger)

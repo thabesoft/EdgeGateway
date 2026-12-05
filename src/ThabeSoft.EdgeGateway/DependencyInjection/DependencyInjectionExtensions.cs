@@ -4,7 +4,7 @@ using ThabeSoft.Configuration.Mapping.DependencyInjection;
 using ThabeSoft.EdgeGateway.Configuration;
 using ThabeSoft.EdgeGateway.Devices;
 using ThabeSoft.EdgeGateway.Events;
-using ThabeSoft.EdgeGateway.Options.Diff;
+using ThabeSoft.EdgeGateway.Options;
 using ThabeSoft.EdgeGateway.Ports;
 using ThabeSoft.EdgeGateway.Readings;
 using ThabeSoft.EdgeGateway.Subscription;
@@ -62,7 +62,7 @@ public static class DependencyInjectionExtensions
         public IServiceCollection AddEdgeGatewayHost()
         {
             descriptors.AddHostedService<LaunchHostedService>();
-            descriptors.AddHostedService<OptionsMonitorHostedService>();
+            descriptors.AddHostedService<GatewayOptionsMonitorHostedService>();
 
             return descriptors;
         }

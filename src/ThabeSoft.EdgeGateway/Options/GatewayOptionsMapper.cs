@@ -13,7 +13,7 @@ using ThabeSoft.Protocols;
 using ThabeSoft.Transports;
 using ThabeSoft.Triggers;
 
-namespace ThabeSoft.EdgeGateway.Options.Diff;
+namespace ThabeSoft.EdgeGateway.Options;
 
 
 internal sealed class GatewayOptionsMapper(

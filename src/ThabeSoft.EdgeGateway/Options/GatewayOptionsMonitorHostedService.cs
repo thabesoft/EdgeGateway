@@ -3,10 +3,10 @@ using Microsoft.Extensions.Options;
 using ThabeSoft.EdgeGateway.Configuration;
 using ThabeSoft.Primitives;
 
-namespace ThabeSoft.EdgeGateway.Options.Diff;
+namespace ThabeSoft.EdgeGateway.Options;
 
 
-internal sealed class OptionsMonitorHostedService : IHostedService
+internal sealed class GatewayOptionsMonitorHostedService : IHostedService
 {
     private readonly IOptionsMonitor<GatewayOptions> _monitor;
     private readonly GatewayOptionsMigrator _gatewayOptionsMigrator;
@@ -19,7 +19,7 @@ internal sealed class OptionsMonitorHostedService : IHostedService
 
 
 
-    public OptionsMonitorHostedService(
+    public GatewayOptionsMonitorHostedService(
             IOptionsMonitor<GatewayOptions> monitor,
             GatewayOptionsMigrator gatewayOptionsUpdater
         )

@@ -1,4 +1,4 @@
-﻿namespace ThabeSoft.EdgeGateway.Options.Diff;
+﻿namespace ThabeSoft.EdgeGateway.Options;
 
 
 /// <summary>

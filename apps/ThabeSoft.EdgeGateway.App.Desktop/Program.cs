@@ -1,4 +1,8 @@
 ﻿using Avalonia;
+using Microsoft.Extensions.Hosting;
+using ThabeSoft.EdgeGateway.App.DependencyInjection;
+using ThabeSoft.EdgeGateway.App.Desktop.DependencyInjection;
+using ThabeSoft.EdgeGateway.Hosting;
 
 namespace ThabeSoft.EdgeGateway.App.Desktop;
 
@@ -13,9 +17,20 @@ static class Program
 
     // Avalonia configuration, don't remove; also used by visual designer.
     public static AppBuilder BuildAvaloniaApp()
-        => AppBuilder.Configure(() => new App(EdgeGatewayHost.Create()))
+        => AppBuilder.Configure(() => new App(CreateHost()))
             .UsePlatformDetect()
             .WithInterFont()
             .LogToTrace();
 
+    // 创建 Host
+    public static IHost CreateHost()
+    {
+        return Host.CreateDefaultBuilder()
+            .UseEdgeGateway()
+            .ConfigureServices(x => x
+                .AddEdgeGatewayApp()
+                .AddEdgeGatewayAppDesktop()
+                )
+            .Build();
+    }
 }

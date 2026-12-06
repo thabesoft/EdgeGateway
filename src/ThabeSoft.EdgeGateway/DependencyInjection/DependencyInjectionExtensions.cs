@@ -62,6 +62,8 @@ public static class DependencyInjectionExtensions
         public IServiceCollection AddEdgeGatewayHost()
         {
             descriptors.AddHostedService<LaunchHostedService>();
+
+            descriptors.AddSingleton<GatewayOptionsMigrator>();
             descriptors.AddHostedService<GatewayOptionsMonitorHostedService>();
 
             return descriptors;

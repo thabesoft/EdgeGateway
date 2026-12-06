@@ -1,68 +1,92 @@
 ﻿using Microsoft.Extensions.Logging;
+using ThabeSoft.Difference.Entries;
 using ThabeSoft.EdgeGateway.Configuration;
+using ThabeSoft.EdgeGateway.Ports;
+using ThabeSoft.EdgeGateway.Subscription;
+using ThabeSoft.Transports;
+using ThabeSoft.Triggers;
 
 namespace ThabeSoft.EdgeGateway.Options;
 
 
 internal sealed class GatewayOptionsMigrator(IGateway gateway, ILogger<GatewayOptionsMigrator> logger)
 {
+    private readonly static GatewayOptions EmptyGatewayOptions = new();
+
     public async Task MigrationAsync(GatewayOptions? old, GatewayOptions @new, CancellationToken cancellationToken)
     {
-        if (old is not null)
+        ArgumentNullException.ThrowIfNull(@new);
+
+        foreach (var diff in (old ?? EmptyGatewayOptions).Difference(@new))
         {
-            var oldPorts = old.Ports.ToDictionary(p => p.Descriptor.Id);
-            var newPorts = @new.Ports.ToDictionary(p => p.Descriptor.Id);
-
-
-            // 删除：旧的有，新的没有
-            foreach (var (id, _) in oldPorts)
+            if(diff is CollectionDiffEntry collectionDiff)
             {
-                if (!newPorts.ContainsKey(id))
-                {
-                    try { await gateway.RemovePortAsync(id, cancellationToken); }
-                    catch (Exception ex) { logger.LogError(ex, "移除端口 {Id} 失败", id); }
-                }
+
             }
 
-            // 新增：新的有，旧的没有
-            foreach (var (id, portCfg) in newPorts)
-            {
-                if (!oldPorts.ContainsKey(id))
-                {
-                    try { await AddPortRecursiveAsync(portCfg, cancellationToken); }
-                    catch (Exception ex) { logger.LogError(ex, "新增端口 {Id} 失败", id); }
-                }
-            }
 
-            // 修改：两边都有，但内容不同
-            foreach (var (id, newPortCfg) in newPorts)
+            switch (diff)
             {
-                if (oldPorts.TryGetValue(id, out var oldPortCfg) && oldPortCfg != newPortCfg)
-                {
-                    try
-                    {
-                        await gateway.RemovePortAsync(id, cancellationToken);
-                        await AddPortRecursiveAsync(newPortCfg, cancellationToken);
-                    }
-                    catch (Exception ex) { logger.LogError(ex, "重建端口 {Id} 失败", id); }
-                }
+                case CollectionDiffEntry { Action: CollectionDiffAction.Add } addEntry:
+                    await HandleAddAsync(addEntry, cancellationToken);
+                    break;
+
+                case CollectionDiffEntry { Action: CollectionDiffAction.Remove } removeEntry:
+                    await HandleRemoveAsync(removeEntry, cancellationToken);
+                    break;
+
+                case ModifiedDiffEntry<TransportDescriptor> transportDiff:
+                    await HandleTransportChangeAsync(transportDiff, @new, cancellationToken);
+                    break;
+
+                case ModifiedDiffEntry<TriggerDescriptor> triggerDiff:
+                    await HandleTriggerChangeAsync(triggerDiff, cancellationToken);
+                    break;
+
+                default:
+                    logger.LogWarning("未知的差异类型: {Diff}", diff);
+                    break;
             }
         }
     }
 
-    private async Task AddPortRecursiveAsync(PortOptions portConfig, CancellationToken cancellationToken)
+    private async Task HandleAddAsync(CollectionDiffEntry diff, CancellationToken cancellationToken)
     {
-        var port = await gateway.AddPortAsync(portConfig.Descriptor, cancellationToken);
 
-        foreach (var deviceConfig in portConfig.Devices)
-        {
-            var device = await port.AddDeviceAsync(deviceConfig.Descriptor, cancellationToken);
+    }
 
-            foreach (var subscriptionsConfig in deviceConfig.Subscriptions)
-            {
-                var descriptor = subscriptionsConfig.Descriptor;
-                await descriptor.AddToDeviceAsync(device, cancellationToken);
-            }
-        }
+    private async Task HandleRemoveAsync(CollectionDiffEntry diff, CancellationToken cancellationToken)
+    {
+
+    }
+
+
+    private async Task HandleTransportChangeAsync(ModifiedDiffEntry<TransportDescriptor> diff, GatewayOptions newOptions, CancellationToken cancellationToken)
+    {
+        // diff.Owner 应该能告诉你这是哪个 Port（假设你把它改成了 PortId）
+        var portId = (PortId)diff.Owner;
+        logger.LogInformation("端口 {PortId} 的传输方式发生变化: {Old} -> {New}", portId, diff.OldValue, diff.NewValue);
+
+        // ⭐ 核心逻辑：物理连接参数变了，必须重建 Port
+        // 1. 从 Gateway 中移除旧的 Port
+        await gateway.RemovePortAsync(portId, cancellationToken);
+
+        // 2. 从新的配置树里找到这个 Port 的新配置
+        var newPortOptions = newOptions.Ports.First(p => p.Descriptor.Id == portId);
+
+        // 3. 重新添加（AddPortAsync 内部会自动根据新的 TransportDescriptor 去连 TCP 或串口）
+        await gateway.AddPortAsync(newPortOptions.Descriptor, cancellationToken);
+
+        logger.LogInformation("端口 {PortId} 传输方式更新完成，已重建连接。", portId);
+    }
+
+    private async Task HandleTriggerChangeAsync(ModifiedDiffEntry<TriggerDescriptor> diff, CancellationToken ct)
+    {
+        var subId = (SubscriptionId)diff.Owner;
+        logger.LogInformation("订阅 {SubId} 的触发器发生变更: {Old} -> {New}", subId, diff.OldValue, diff.NewValue);
+
+        // 这里不需要销毁设备，只需要在内存里更新订阅的 Trigger
+        // 假设你的 gateway 有接口可以精准更新 Trigger
+        // await gateway.UpdateSubscriptionTriggerAsync(subId, diff.NewValue, ct); 
     }
 }

@@ -12,6 +12,7 @@
 
 	<ItemGroup>
 		<ProjectReference Include="..\..\infrastructures\ThabeSoft.Codecs.Abstractions\ThabeSoft.Codecs.Abstractions.csproj" />
+		<ProjectReference Include="..\..\infrastructures\ThabeSoft.Difference.Abstractions\ThabeSoft.Difference.Abstractions.csproj" />
 		<ProjectReference Include="..\..\infrastructures\ThabeSoft.Lifecycles.Abstractions\ThabeSoft.Lifecycles.Abstractions.csproj" />
 		<ProjectReference Include="..\..\infrastructures\ThabeSoft.Primitives\ThabeSoft.Primitives.csproj" />
 		<ProjectReference Include="..\..\infrastructures\ThabeSoft.Protocols\ThabeSoft.Protocols.csproj" />

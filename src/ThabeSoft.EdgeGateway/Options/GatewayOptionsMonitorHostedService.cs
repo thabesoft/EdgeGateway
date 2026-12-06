@@ -50,11 +50,13 @@ internal sealed class GatewayOptionsMonitorHostedService : IHostedService
         _monitorDisposable?.DisposeSafely();
     }
 
-    private Task ApplyAsync(GatewayOptions config, CancellationToken cancellationToken = default)
+    private async Task ApplyAsync(GatewayOptions config, CancellationToken cancellationToken = default)
     {
-        if (!_isStarted) return Task.CompletedTask;
+        if (!_isStarted) return;
 
+        await _gatewayOptionsMigrator.MigrationAsync(_current, config, cancellationToken);
         _current = config;
-        return _gatewayOptionsMigrator.MigrationAsync(_current, config, cancellationToken);
+
+        return;
     }
 }

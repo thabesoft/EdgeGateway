@@ -14,15 +14,11 @@ using ThabeSoft.Transports.Serial;
 using ThabeSoft.Transports.Serial.DependencyInjection;
 using ThabeSoft.Triggers.DependencyInjection;
 
-namespace ThabeSoft.IntegrationTests.Configuration;
+namespace ThabeSoft.IntegrationTests.Options;
 
 
-/// <summary>
-/// 端到端校验「JSON 文本 → GatewayConfig」的映射链路：
-/// 序列化器 + 各配置映射器（传输/协议/编码器/触发器/地址）协同工作。
-/// </summary>
 [TestClass]
-public class JsonConfigSerializerTests
+public class JsonGatewayOptionsTests
 {
     [TestMethod]
     public async Task Deserialize_MapsGatewayStructure()

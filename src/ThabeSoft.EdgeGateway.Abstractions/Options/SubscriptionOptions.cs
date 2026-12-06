@@ -1,10 +1,18 @@
 ﻿using ThabeSoft.Primitives.Guard;
 using ThabeSoft.EdgeGateway.Subscription;
+using ThabeSoft.Difference;
+using ThabeSoft.Difference.Entries;
 
 namespace ThabeSoft.EdgeGateway.Options;
 
 
-public sealed record class SubscriptionOptions
+public sealed record class SubscriptionOptions : IDifferenceable<SubscriptionOptions>
 {
     public required ISubscriptionDescriptor Descriptor { get; set => field = value.Required(); }
+
+
+    public IEnumerable<DiffEntry> Difference(SubscriptionOptions other)
+    {
+        return Descriptor.Difference(other.Descriptor);
+    }
 }

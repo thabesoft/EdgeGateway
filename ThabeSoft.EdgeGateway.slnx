@@ -14,6 +14,7 @@
     <Project Path="infrastructures/ThabeSoft.Codecs.Abstractions/ThabeSoft.Codecs.Abstractions.csproj" Id="d21c3e31-5a11-4be1-9531-a11c4a34c794" />
     <Project Path="infrastructures/ThabeSoft.Codecs/ThabeSoft.Codecs.csproj" />
     <Project Path="infrastructures/ThabeSoft.Configuration.Mapping/ThabeSoft.Configuration.Mapping.csproj" Id="69bb43bb-812f-4862-ab0a-616276ae16de" />
+    <Project Path="infrastructures/ThabeSoft.Difference.Abstractions/ThabeSoft.Difference.Abstractions.csproj" Id="d4a26517-14ce-4f15-9ae2-f5389a74ccc0" />
     <Project Path="infrastructures/ThabeSoft.Lifecycles.Abstractions/ThabeSoft.Lifecycles.Abstractions.csproj" Id="ded1c87a-a1ea-42f7-85eb-cf35f16148d6" />
     <Project Path="infrastructures/ThabeSoft.Lifecycles/ThabeSoft.Lifecycles.csproj" />
     <Project Path="infrastructures/ThabeSoft.Primitives/ThabeSoft.Primitives.csproj" Id="4695430b-a564-4139-93bd-286bb2e1fd98" />

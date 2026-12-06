@@ -1,4 +1,6 @@
-﻿using ThabeSoft.Lifecycles;
+﻿using ThabeSoft.Difference;
+using ThabeSoft.Difference.Entries;
+using ThabeSoft.Lifecycles;
 using ThabeSoft.Lifecycles.Collections;
 using ThabeSoft.Lifecycles.StateMachines;
 using ThabeSoft.Primitives.Guard;
@@ -7,7 +9,7 @@ using ThabeSoft.Transports;
 namespace ThabeSoft.EdgeGateway.Ports;
 
 
-public sealed record class PortDescriptor
+public sealed record class PortDescriptor : IDifferenceable<PortDescriptor>
 {
     public PortId Id { get; init => field = value.Required(); } = PortId.Create();
     public required TransportDescriptor Transport { get; init => field = value.Required(); }
@@ -25,4 +27,16 @@ public sealed record class PortDescriptor
         .WithItemDisposeTimeout(TimeSpan.FromSeconds(5))
         .WithMaxConcurrency(3)
     );
+
+
+    public IEnumerable<DiffEntry> Difference(PortDescriptor newValue)
+    {
+        if (Id != newValue.Id)
+            yield return DiffEntry.Modified(this, Id, newValue.Id);
+
+        foreach (var i in Transport.Difference(newValue.Transport))
+            yield return i;
+
+        // TODO: 状态机差异对比没写
+    }
 }

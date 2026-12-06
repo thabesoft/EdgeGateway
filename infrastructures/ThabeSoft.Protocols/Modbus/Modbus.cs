@@ -20,14 +20,14 @@ public static class Modbus
 
     public static DataAccessDescriptor<bool> Coil(byte slaveId, ushort address, int bitOffset = 0)
     {
-        var protocolAddress = ModbusProtocolAddress.Coil(slaveId, address, 1);
+        var protocolAddress = ModbusProtocolAddress.Coil(slaveId, address, 8);
         var codec = Codec.Bool(bitOffset);
 
         return DataAccessDescriptor.Create(protocolAddress, codec);
     }
     public static DataAccessDescriptor<bool> DiscreteInput(byte slaveId, ushort address, int bitOffset = 0)
     {
-        var protocolAddress = ModbusProtocolAddress.DiscreteInput(slaveId, address, 1);
+        var protocolAddress = ModbusProtocolAddress.DiscreteInput(slaveId, address, 8);
         var codec = Codec.Bool(bitOffset);
 
         return DataAccessDescriptor.Create(protocolAddress, codec);

@@ -13,12 +13,12 @@ public sealed record class PortOptions : IDifferenceable<PortOptions>
     public ImmutableArray<DeviceOptions> Devices { get; set => field = [.. value.WhereNotNull()]; } = [];
 
 
-    public IEnumerable<DiffEntry> Difference(PortOptions newValue)
+    public IEnumerable<IDiffEntry> Difference(PortOptions newValue)
     {
-        foreach (var i in Descriptor.Difference(newValue.Descriptor))
-            yield return DiffEntry.Wrap(this, i);
+        foreach (var i in Descriptor.Difference(newValue.Descriptor).Parent(this))
+            yield return i;
 
-        foreach (var i in Devices.Difference(newValue.Devices, x => x.Descriptor.Id))
-            yield return DiffEntry.Wrap(this, i);
+        foreach (var i in Devices.Difference(newValue.Devices, x => x.Descriptor.Id).Parent(this))
+            yield return i;
     }
 }

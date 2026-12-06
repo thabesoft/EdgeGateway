@@ -1,7 +1,8 @@
 ﻿using ThabeSoft.EdgeGateway.Devices;
+using ThabeSoft.EdgeGateway.Options;
 using ThabeSoft.Lifecycles;
-using ThabeSoft.Transports;
 using ThabeSoft.Protocols;
+using ThabeSoft.Transports;
 
 namespace ThabeSoft.EdgeGateway.Ports;
 
@@ -25,5 +26,16 @@ public static class PortExtensions
             port.AddDeviceAsync(new DeviceDescriptor() { Id = deviceId, Protocol = protocol }, cancellationToken);
         public ValueTask<IDevice> AddDeviceAsync(ProtocolDescriptor protocol, CancellationToken cancellationToken = default) =>
             port.AddDeviceAsync(DeviceId.Create(), protocol, cancellationToken);
+
+
+        public async ValueTask<IDevice> AddDeviceAsync(DeviceOptions options, CancellationToken cancellationToken = default)
+        {
+            var device = await port.AddDeviceAsync(options.Descriptor, cancellationToken);
+
+            foreach (var subscriptionOptions in options.Subscriptions)
+                await device.AddSubscriptionAsync(subscriptionOptions, cancellationToken);
+
+            return device;
+        }
     }
 }

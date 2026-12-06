@@ -49,10 +49,10 @@ public sealed record class SubscriptionDescriptor<T> : ISubscriptionDescriptor
         return other is SubscriptionDescriptor<T> subscription && subscription.Equals(this);
     }
 
-    public IEnumerable<DiffEntry> Difference(ISubscriptionDescriptor newValue)
+    public IEnumerable<IDiffEntry> Difference(ISubscriptionDescriptor newValue)
     {
         if (Id != newValue.Id)
-            yield return DiffEntry.Modified(this, Id, newValue.Id);
+            yield break;
 
         if (!Tag.Equals(newValue.Tag))
             yield return DiffEntry.Modified(this, Tag, newValue.Tag);

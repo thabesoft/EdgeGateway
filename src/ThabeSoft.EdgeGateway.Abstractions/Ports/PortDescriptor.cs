@@ -29,12 +29,12 @@ public sealed record class PortDescriptor : IDifferenceable<PortDescriptor>
     );
 
 
-    public IEnumerable<DiffEntry> Difference(PortDescriptor newValue)
+    public IEnumerable<IDiffEntry> Difference(PortDescriptor newValue)
     {
         if (Id != newValue.Id)
             yield break;
 
-        foreach (var i in Transport.Difference(newValue.Transport))
-            yield return DiffEntry.Wrap(this, i);
+        foreach (var i in Transport.Difference(newValue.Transport).Parent(this))
+            yield return i;
     }
 }

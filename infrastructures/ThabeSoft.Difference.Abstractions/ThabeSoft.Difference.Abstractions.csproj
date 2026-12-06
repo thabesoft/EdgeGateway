@@ -4,4 +4,8 @@
 		<RootNamespace>ThabeSoft.Difference</RootNamespace>
 	</PropertyGroup>
 
+	<ItemGroup>
+		<PackageReference Include="System.Collections.Immutable" />
+	</ItemGroup>
+
 </Project>

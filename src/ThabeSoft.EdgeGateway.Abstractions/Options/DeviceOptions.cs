@@ -13,12 +13,12 @@ public sealed record class DeviceOptions : IDifferenceable<DeviceOptions>
     public ImmutableArray<SubscriptionOptions> Subscriptions { get; set => field = [.. value.WhereNotNull()]; } = [];
 
 
-    public IEnumerable<DiffEntry> Difference(DeviceOptions newValue)
+    public IEnumerable<IDiffEntry> Difference(DeviceOptions newValue)
     {
-        foreach (var i in Descriptor.Difference(newValue.Descriptor))
-            yield return DiffEntry.Wrap(this, i);
+        foreach (var i in Descriptor.Difference(newValue.Descriptor).Parent(this))
+            yield return i;
 
-        foreach (var i in Subscriptions.Difference(newValue.Subscriptions, x => x.Descriptor.Id))
-            yield return DiffEntry.Wrap(this, i);
+        foreach (var i in Subscriptions.Difference(newValue.Subscriptions, x => x.Descriptor.Id).Parent(this))
+            yield return i;
     }
 }

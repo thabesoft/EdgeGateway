@@ -17,13 +17,13 @@ public sealed record class DeviceDescriptor : IDifferenceable<DeviceDescriptor>
     public LifecycleBatchExecutorDescriptor SubscriptionBatchExecutor { get; init; } = Lifecycle.BatchExecutor();
 
 
-    public IEnumerable<DiffEntry> Difference(DeviceDescriptor newValue)
+    public IEnumerable<IDiffEntry> Difference(DeviceDescriptor newValue)
     {
         if (Id != newValue.Id)
             yield break;
 
-        foreach (var i in Protocol.Difference(newValue.Protocol))
-            yield return DiffEntry.Wrap(this, i);
+        foreach (var i in Protocol.Difference(newValue.Protocol).Parent(this))
+            yield return i;
 
         // TODO: 状态机对比
     }

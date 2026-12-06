@@ -1,27 +1,24 @@
-﻿using System.Diagnostics.CodeAnalysis;
-
-namespace ThabeSoft.Difference.Entries;
+﻿namespace ThabeSoft.Difference.Entries;
 
 
-public sealed record class ModifiedDiffEntry : DiffEntry
+public sealed record class ModifiedDiffEntry<TOwner, TValue> : DiffEntry<TOwner>
+    where TOwner : notnull
+    where TValue : notnull
 {
     internal ModifiedDiffEntry() { }
 
-    public required object OldValue { get; init; }
-    public required object NewValue { get; init; }
+    public required TValue OldValue { get; init; }
+    public required TValue NewValue { get; init; }
 
 
-    public bool TryGetValue<TValue>([NotNullWhen(true)] out TValue old, [NotNullWhen(true)] out TValue @new)
+    public override IDiffEntry WithAncestor(object parent)
     {
-        if (OldValue is TValue oldTValue && NewValue is TValue newTValue)
+        return new ModifiedDiffEntry<TOwner, TValue>()
         {
-            old = oldTValue;
-            @new = newTValue;
-            return true;
-        }
-
-        old = default!;
-        @new = default!;
-        return false;
+            Owner = Owner,
+            NewValue = NewValue,
+            OldValue = OldValue,
+            Ancestors = Ancestors.Add(parent)
+        };
     }
 }

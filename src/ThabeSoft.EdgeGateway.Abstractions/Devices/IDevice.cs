@@ -1,8 +1,9 @@
-﻿using ThabeSoft.Lifecycles;
+﻿using ThabeSoft.EdgeGateway.Options;
 using ThabeSoft.EdgeGateway.Subscription;
-using ThabeSoft.Triggers;
-using ThabeSoft.Protocols.Accessor;
+using ThabeSoft.Lifecycles;
 using ThabeSoft.Protocols;
+using ThabeSoft.Protocols.Accessor;
+using ThabeSoft.Triggers;
 
 namespace ThabeSoft.EdgeGateway.Devices;
 
@@ -51,6 +52,11 @@ public static class DeviceExtensions
             ) where T : notnull
         {
             return device.AddSubscriptionAsync(SubscriptionId.Create(), tag, trigger, cancellationToken);
+        }
+
+        public ValueTask<ISubscription> AddSubscriptionAsync(SubscriptionOptions options, CancellationToken cancellationToken = default)
+        {
+            return options.Descriptor.AddToDeviceAsync(device, cancellationToken);
         }
     }
 }

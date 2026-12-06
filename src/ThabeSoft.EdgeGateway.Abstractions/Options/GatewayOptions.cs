@@ -14,9 +14,9 @@ public sealed record class GatewayOptions : IDifferenceable<GatewayOptions>
     public ImmutableArray<PortOptions> Ports { get; set => field = [.. value.WhereNotNull()]; } = [];
 
 
-    public IEnumerable<DiffEntry> Difference(GatewayOptions newValue)
+    public IEnumerable<IDiffEntry> Difference(GatewayOptions newValue)
     {
-        foreach (var i in Ports.Difference(newValue.Ports, key => key.Descriptor.Id))
-            yield return DiffEntry.Wrap(this, i);
+        foreach (var i in Ports.Difference(newValue.Ports, key => key.Descriptor.Id).Parent(this))
+            yield return i;
     }
 }

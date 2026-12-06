@@ -11,7 +11,7 @@ public sealed record class SubscriptionOptions : IDifferenceable<SubscriptionOpt
     public required ISubscriptionDescriptor Descriptor { get; set => field = value.Required(); }
 
 
-    public IEnumerable<DiffEntry> Difference(SubscriptionOptions other)
+    public IEnumerable<IDiffEntry> Difference(SubscriptionOptions other)
     {
         return Descriptor.Difference(other.Descriptor);
     }

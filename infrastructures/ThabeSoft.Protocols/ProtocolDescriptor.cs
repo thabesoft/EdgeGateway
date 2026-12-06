@@ -8,7 +8,7 @@ public abstract record ProtocolDescriptor : IEquatable<ProtocolDescriptor>, IDif
 {
     public abstract ProtocolType Type { get; }
 
-    public virtual IEnumerable<DiffEntry> Difference(ProtocolDescriptor newValue)
+    public virtual IEnumerable<IDiffEntry> Difference(ProtocolDescriptor newValue)
     {
         if (Type != newValue.Type)
             yield return DiffEntry.Modified(this, Type, newValue.Type);

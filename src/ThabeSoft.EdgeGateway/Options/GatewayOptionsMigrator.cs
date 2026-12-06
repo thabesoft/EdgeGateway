@@ -2,37 +2,49 @@
 using ThabeSoft.Difference.Entries;
 using ThabeSoft.EdgeGateway.Configuration;
 using ThabeSoft.EdgeGateway.Ports;
-using ThabeSoft.EdgeGateway.Subscription;
 using ThabeSoft.Transports;
-using ThabeSoft.Triggers;
 
 namespace ThabeSoft.EdgeGateway.Options;
 
 
 internal sealed class GatewayOptionsMigrator(IGateway gateway, ILogger<GatewayOptionsMigrator> logger)
 {
-    private readonly static GatewayOptions EmptyGatewayOptions = new();
+    private readonly static GatewayOptions _emptyGatewayOptions = new();
 
     public async Task MigrationAsync(GatewayOptions? old, GatewayOptions @new, CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(@new);
 
-        foreach (var diff in (old ?? EmptyGatewayOptions).Difference(@new))
+        foreach (var diff in (old ?? _emptyGatewayOptions).Difference(@new))
         {
-            if (diff is CollectionDiffEntry collection)
-            {
-                logger.LogInformation(collection.ToString());
+            await Fuck(diff, cancellationToken: cancellationToken);
+        }
+    }
 
-            }
-            if (diff is WrapDiffEntry wrap)
-            {
-                logger.LogInformation(wrap.ToString());
-            }
+    private async Task Fuck(IDiffEntry entry, CancellationToken cancellationToken = default)
+    {
+        switch(entry)
+        {
+            case ModifiedDiffEntry<GatewayOptions, PortOptions> modified:
+                logger.LogInformation("1");
+                break;
 
-            if (diff is ModifiedDiffEntry modified)
-            {
-                logger.LogInformation(modified.ToString());
-            }
+            // Ports
+            case CollectionAddDiffEntry<PortOptions> add:
+                await gateway.AddPortAsync(add.Owner, cancellationToken);
+                break;
+            case CollectionRemoveDiffEntry<PortOptions> remove:
+                await gateway.RemovePortAsync(remove.Owner.Descriptor.Id, cancellationToken);
+                break;
+            case ModifiedDiffEntry<PortOptions, PortDescriptor> modified:
+                await gateway.RemovePortAsync(modified.OldValue.Id, cancellationToken);
+                await gateway.AddPortAsync(modified.NewValue, cancellationToken);
+                break;
+            case ModifiedDiffEntry<TransportDescriptor, ConnectionEndpoint> modified:
+                var options = modified.FindAncestor<PortOptions>();
+                await gateway.RemovePortAsync(options.Descriptor.Id, cancellationToken);
+                await gateway.AddPortAsync(options, cancellationToken);
+                break;
         }
     }
 }

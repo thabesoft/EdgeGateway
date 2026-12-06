@@ -14,7 +14,7 @@ public abstract record class TransportDescriptor : IDifferenceable<TransportDesc
     public LifecycleStateMachineDescriptor StateMachine { get; init => field = value.Required(); } = Lifecycle.StrictStateMachine();
 
 
-    public IEnumerable<DiffEntry> Difference(TransportDescriptor newValue)
+    public IEnumerable<IDiffEntry> Difference(TransportDescriptor newValue)
     {
         if (Endpoint != newValue.Endpoint)
             yield return DiffEntry.Modified(this, Endpoint, newValue.Endpoint);

@@ -32,11 +32,9 @@ public sealed record class PortDescriptor : IDifferenceable<PortDescriptor>
     public IEnumerable<DiffEntry> Difference(PortDescriptor newValue)
     {
         if (Id != newValue.Id)
-            yield return DiffEntry.Modified(this, Id, newValue.Id);
+            yield break;
 
         foreach (var i in Transport.Difference(newValue.Transport))
-            yield return i;
-
-        // TODO: 状态机差异对比没写
+            yield return DiffEntry.Wrap(this, i);
     }
 }

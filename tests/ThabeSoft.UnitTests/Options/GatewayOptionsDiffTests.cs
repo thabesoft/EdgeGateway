@@ -1,4 +1,5 @@
 using System.Net;
+using ThabeSoft.Difference.Entries;
 using ThabeSoft.EdgeGateway.Configuration;
 using ThabeSoft.EdgeGateway.Devices;
 using ThabeSoft.EdgeGateway.Options;
@@ -19,8 +20,10 @@ public class GatewayOptionsDiffTests
     public async Task TestMethod1()
     {
         var (old, @new) = GetMockOptions();
+        var results = old.Difference(@new).ToArray();
 
-        foreach (var i in old.Difference(@new))
+
+        foreach (var i in results)
         {
             TestContext.WriteLine(i.ToString());
         }

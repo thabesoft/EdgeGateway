@@ -8,7 +8,7 @@ public abstract record class DiffEntry
     public required object Owner { get; init; }
 
 
-    public static ModifiedDiffEntry<TValue> Modified<TValue>(object owner, TValue old, TValue @new)
+    public static ModifiedDiffEntry Modified(object owner, object old, object @new)
     {
         return new()
         {
@@ -33,5 +33,35 @@ public abstract record class DiffEntry
             Owner = owner,
             Action = CollectionDiffAction.Remove
         };
+    }
+
+    public static WrapDiffEntry Wrap(object owner, DiffEntry content)
+    {
+        return new()
+        {
+            Owner = owner,
+            Content = content
+        };
+    }
+}
+
+public static class DiffEntryExtensions
+{
+    extension(DiffEntry entry)
+    {
+        public IEnumerable<DiffEntry> Flatten()
+        {
+            if (entry is WrapDiffEntry wrapper)
+            {
+                foreach (var child in wrapper.Content.Flatten())
+                {
+                    yield return child;
+                }
+            }
+            else
+            {
+                yield return entry;
+            }
+        }
     }
 }

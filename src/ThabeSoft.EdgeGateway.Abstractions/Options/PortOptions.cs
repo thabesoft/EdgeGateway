@@ -16,9 +16,9 @@ public sealed record class PortOptions : IDifferenceable<PortOptions>
     public IEnumerable<DiffEntry> Difference(PortOptions newValue)
     {
         foreach (var i in Descriptor.Difference(newValue.Descriptor))
-            yield return i;
+            yield return DiffEntry.Wrap(this, i);
 
         foreach (var i in Devices.Difference(newValue.Devices, x => x.Descriptor.Id))
-            yield return i;
+            yield return DiffEntry.Wrap(this, i);
     }
 }

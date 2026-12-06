@@ -16,9 +16,9 @@ public sealed record class DeviceOptions : IDifferenceable<DeviceOptions>
     public IEnumerable<DiffEntry> Difference(DeviceOptions newValue)
     {
         foreach (var i in Descriptor.Difference(newValue.Descriptor))
-            yield return i;
+            yield return DiffEntry.Wrap(this, i);
 
         foreach (var i in Subscriptions.Difference(newValue.Subscriptions, x => x.Descriptor.Id))
-            yield return i;
+            yield return DiffEntry.Wrap(this, i);
     }
 }

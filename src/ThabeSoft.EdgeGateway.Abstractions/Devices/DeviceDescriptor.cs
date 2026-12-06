@@ -23,7 +23,7 @@ public sealed record class DeviceDescriptor : IDifferenceable<DeviceDescriptor>
             yield break;
 
         foreach (var i in Protocol.Difference(newValue.Protocol))
-            yield return i;
+            yield return DiffEntry.Wrap(this, i);
 
         // TODO: 状态机对比
     }

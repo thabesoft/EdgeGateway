@@ -51,21 +51,16 @@ public sealed record class SubscriptionDescriptor<T> : ISubscriptionDescriptor
 
     public IEnumerable<DiffEntry> Difference(ISubscriptionDescriptor newValue)
     {
-        if (!Id.Equals(newValue.Id))
-            throw new InvalidOperationException("无法对比不同 ID 的订阅实例");
+        if (Id != newValue.Id)
+            yield return DiffEntry.Modified(this, Id, newValue.Id);
 
-        return GetDifferences();
+        if (!Tag.Equals(newValue.Tag))
+            yield return DiffEntry.Modified(this, Tag, newValue.Tag);
 
-        IEnumerable<DiffEntry> GetDifferences()
-        {
-            if (!Tag.Equals(newValue.Tag))
-                yield return DiffEntry.Modified(this, Tag, newValue.Tag);
+        if (!Trigger.Equals(newValue.Trigger))
+            yield return DiffEntry.Modified(this, Trigger, newValue.Trigger);
 
-            if (!Trigger.Equals(newValue.Trigger))
-                yield return DiffEntry.Modified(this, Trigger, newValue.Trigger);
-
-            if (!StateMachine.Equals(newValue.StateMachine))
-                yield return DiffEntry.Modified(this, StateMachine, newValue.StateMachine);
-        }
+        if (!StateMachine.Equals(newValue.StateMachine))
+            yield return DiffEntry.Modified(this, StateMachine, newValue.StateMachine);
     }
 }

@@ -13,7 +13,7 @@ public static class DiffEntry
 {
     extension(IDiffEntry entry)
     {
-        public T FindAncestor<T>()
+        public T? FindAncestor<T>()
             where T : notnull
         {
             foreach(var ancestor in entry.Ancestors)
@@ -22,7 +22,7 @@ public static class DiffEntry
                     return owner;
             }
 
-            throw new InvalidOperationException("未查询到");
+            return default;
         }
     }
 

@@ -17,18 +17,14 @@ internal sealed class GatewayOptionsMigrator(IGateway gateway, ILogger<GatewayOp
 
         foreach (var diff in (old ?? _emptyGatewayOptions).Difference(@new))
         {
-            await Fuck(diff, cancellationToken: cancellationToken);
+            await HandleAsync(diff, cancellationToken: cancellationToken);
         }
     }
 
-    private async Task Fuck(IDiffEntry entry, CancellationToken cancellationToken = default)
+    private async Task HandleAsync(IDiffEntry entry, CancellationToken cancellationToken = default)
     {
         switch(entry)
         {
-            case ModifiedDiffEntry<GatewayOptions, PortOptions> modified:
-                logger.LogInformation("1");
-                break;
-
             // Ports
             case CollectionAddDiffEntry<PortOptions> add:
                 await gateway.AddPortAsync(add.Owner, cancellationToken);
@@ -42,8 +38,29 @@ internal sealed class GatewayOptionsMigrator(IGateway gateway, ILogger<GatewayOp
                 break;
             case ModifiedDiffEntry<TransportDescriptor, ConnectionEndpoint> modified:
                 var options = modified.FindAncestor<PortOptions>();
+                if(options is null)
+                {
+                    logger.LogError("严重错误：无法在 Diff 上下文中找到 Transport 所属的 PortOptions！已跳过该端口的重建。");
+                    break;
+                }
                 await gateway.RemovePortAsync(options.Descriptor.Id, cancellationToken);
                 await gateway.AddPortAsync(options, cancellationToken);
+                break;
+
+            // Devices
+            case CollectionAddDiffEntry<DeviceOptions> add:
+                var portOptions = add.FindAncestor<PortOptions>();
+                if(portOptions is null)
+                {
+                    logger.LogError("严重错误：无法在 Diff 上下文中找到 Transport 所属的 PortOptions！已跳过该端口的重建。");
+                    break;
+                }
+                if(!gateway.Ports.TryGetValue(portOptions.Descriptor.Id, out var port))
+                {
+                    logger.LogError("严重错误：无法在 Diff 上下文中找到 Transport 所属的 PortOptions！已跳过该端口的重建。");
+                    break;
+                }
+                await port.AddDeviceAsync(add.Owner, cancellationToken);
                 break;
         }
     }

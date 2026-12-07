@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
 	<PropertyGroup>
-		<RootNamespace>ThabeSoft.Primitives</RootNamespace>
+		<RootNamespace>ThabeSoft</RootNamespace>
 	</PropertyGroup>
 
 	<ItemGroup>

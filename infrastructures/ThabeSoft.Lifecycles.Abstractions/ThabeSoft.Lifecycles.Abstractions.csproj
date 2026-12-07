@@ -5,7 +5,7 @@
 	</PropertyGroup>
 
 	<ItemGroup>
-	  <ProjectReference Include="..\ThabeSoft.Primitives\ThabeSoft.Primitives.csproj" />
+	  <ProjectReference Include="..\ThabeSoft.Primitives\ThabeSoft.Abstractions.csproj" />
 	</ItemGroup>
 
 </Project>

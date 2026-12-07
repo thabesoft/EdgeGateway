@@ -1,6 +1,6 @@
 using ThabeSoft.Lifecycles.Collections;
 using ThabeSoft.Lifecycles.StateMachines;
-using ThabeSoft.Primitives.Guard;
+using ThabeSoft.Guard;
 
 namespace ThabeSoft.Lifecycles;
 

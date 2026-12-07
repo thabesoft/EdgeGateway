@@ -5,7 +5,7 @@ using ThabeSoft.Lifecycles;
 using ThabeSoft.Lifecycles.Collections;
 using ThabeSoft.Lifecycles.StateMachines;
 using ThabeSoft.Primitives;
-using ThabeSoft.Primitives.Guard;
+using ThabeSoft.Guard;
 using ThabeSoft.Transports;
 
 namespace ThabeSoft.Simulation;

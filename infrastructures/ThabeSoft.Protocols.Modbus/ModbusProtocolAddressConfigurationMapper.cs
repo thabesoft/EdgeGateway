@@ -2,7 +2,7 @@
 using System.Xml.Linq;
 using ThabeSoft.Codecs;
 using ThabeSoft.Configuration.Mapping;
-using ThabeSoft.Primitives.Guard;
+using ThabeSoft.Guard;
 
 namespace ThabeSoft.Protocols.Modbus;
 

@@ -3,7 +3,7 @@ using ThabeSoft.EdgeGateway.Readings;
 using ThabeSoft.Lifecycles;
 using ThabeSoft.Lifecycles.StateMachines;
 using ThabeSoft.Primitives;
-using ThabeSoft.Primitives.Guard;
+using ThabeSoft.Guard;
 using ThabeSoft.Protocols;
 using ThabeSoft.Triggers;
 

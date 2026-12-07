@@ -1,6 +1,6 @@
 ﻿using Microsoft.Extensions.Configuration;
 using ThabeSoft.Configuration.Mapping;
-using ThabeSoft.Primitives.Guard;
+using ThabeSoft.Guard;
 
 namespace ThabeSoft.Transports.Ethernet;
 

@@ -1,5 +1,5 @@
 ﻿using System.Diagnostics.CodeAnalysis;
-using ThabeSoft.Primitives.Guard;
+using ThabeSoft.Guard;
 using ThabeSoft.Transports;
 
 namespace ThabeSoft.Transports.Serial;

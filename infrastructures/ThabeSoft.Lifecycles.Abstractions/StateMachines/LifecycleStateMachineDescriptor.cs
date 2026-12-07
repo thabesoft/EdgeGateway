@@ -1,4 +1,4 @@
-﻿using ThabeSoft.Primitives.Guard;
+﻿using ThabeSoft.Guard;
 
 namespace ThabeSoft.Lifecycles.StateMachines;
 

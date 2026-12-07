@@ -1,5 +1,5 @@
 ﻿using NModbus;
-using ThabeSoft.Primitives.Guard;
+using ThabeSoft.Guard;
 using ThabeSoft.Transports.Serial;
 
 namespace ThabeSoft.EdgeGateway.Ports.Modbus.Serial;

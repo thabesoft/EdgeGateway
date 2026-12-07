@@ -1,6 +1,6 @@
 ﻿using ThabeSoft.EdgeGateway.Devices;
 using ThabeSoft.EdgeGateway.Ports;
-using ThabeSoft.Primitives.Guard;
+using ThabeSoft.Guard;
 using ThabeSoft.Protocols;
 
 namespace ThabeSoft.EdgeGateway.Readings;

@@ -2,7 +2,7 @@
 using NModbus;
 using ThabeSoft.Codecs;
 using ThabeSoft.EdgeGateway.Devices;
-using ThabeSoft.Primitives.Guard;
+using ThabeSoft.Guard;
 using ThabeSoft.Protocols.Accessor;
 using ThabeSoft.Protocols.Modbus;
 

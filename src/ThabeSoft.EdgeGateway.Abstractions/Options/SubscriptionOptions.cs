@@ -1,4 +1,4 @@
-﻿using ThabeSoft.Primitives.Guard;
+﻿using ThabeSoft.Guard;
 using ThabeSoft.EdgeGateway.Subscription;
 using ThabeSoft.Difference;
 using ThabeSoft.Difference.Entries;

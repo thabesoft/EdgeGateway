@@ -4,7 +4,7 @@ using ThabeSoft.EdgeGateway.Events;
 using ThabeSoft.Lifecycles;
 using ThabeSoft.Lifecycles.StateMachines;
 using ThabeSoft.EdgeGateway.Ports;
-using ThabeSoft.Primitives.Guard;
+using ThabeSoft.Guard;
 using ThabeSoft.EdgeGateway.Readings;
 using ThabeSoft.Triggers;
 using ThabeSoft.Primitives;

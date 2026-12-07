@@ -2,7 +2,7 @@
 using System.Net;
 using System.Runtime.CompilerServices;
 
-namespace ThabeSoft.Primitives.Guard;
+namespace ThabeSoft.Guard;
 
 
 public static class ThabeSoftEnumGuard

@@ -1,4 +1,4 @@
-﻿namespace ThabeSoft.Primitives.Guard;
+﻿namespace ThabeSoft.Guard;
 
 
 public static class IEnumerableGuardExtensions

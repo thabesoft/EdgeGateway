@@ -1,6 +1,6 @@
 ﻿using NModbus;
 using ThabeSoft.Transports.Ethernet;
-using ThabeSoft.Primitives.Guard;
+using ThabeSoft.Guard;
 
 namespace ThabeSoft.EdgeGateway.Ports.Modbus.Ip;
 

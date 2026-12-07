@@ -1,5 +1,5 @@
 ﻿using ThabeSoft.Primitives;
-using ThabeSoft.Primitives.Guard;
+using ThabeSoft.Guard;
 
 namespace ThabeSoft.Codecs.Bytes;
 

@@ -1,6 +1,6 @@
 ﻿using System.Collections;
 using ThabeSoft.Codecs;
-using ThabeSoft.Primitives.Guard;
+using ThabeSoft.Guard;
 using ThabeSoft.Protocols.Accessor;
 
 namespace ThabeSoft.Protocols.Modbus;

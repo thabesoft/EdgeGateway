@@ -4,7 +4,7 @@ using ThabeSoft.EdgeGateway.Messages;
 using ThabeSoft.EdgeGateway.Ports;
 using ThabeSoft.Lifecycles.Collections;
 using ThabeSoft.Primitives;
-using ThabeSoft.Primitives.Guard;
+using ThabeSoft.Guard;
 using ThabeSoft.EdgeGateway.Events;
 
 namespace ThabeSoft.EdgeGateway.Subscription;

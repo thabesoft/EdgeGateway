@@ -3,7 +3,7 @@ using ThabeSoft.Difference.Entries;
 using ThabeSoft.Lifecycles;
 using ThabeSoft.Lifecycles.Collections;
 using ThabeSoft.Lifecycles.StateMachines;
-using ThabeSoft.Primitives.Guard;
+using ThabeSoft.Guard;
 using ThabeSoft.Transports;
 
 namespace ThabeSoft.EdgeGateway.Ports;

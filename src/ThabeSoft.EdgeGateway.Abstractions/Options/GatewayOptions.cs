@@ -2,7 +2,7 @@
 using ThabeSoft.Difference;
 using ThabeSoft.Difference.Entries;
 using ThabeSoft.EdgeGateway.Options;
-using ThabeSoft.Primitives.Guard;
+using ThabeSoft.Guard;
 
 namespace ThabeSoft.EdgeGateway.Configuration;
 

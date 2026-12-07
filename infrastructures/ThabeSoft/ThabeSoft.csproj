@@ -2,12 +2,12 @@
 
 	<ItemGroup>
 		<PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" />
-		<PackageReference Include="Microsoft.Extensions.Options" PrivateAssets="All" />
-		<PackageReference Include="Microsoft.Extensions.Options.ConfigurationExtensions" PrivateAssets="All"/>
+		<PackageReference Include="Microsoft.Extensions.Options" />
+		<PackageReference Include="Microsoft.Extensions.Options.ConfigurationExtensions" />
 	</ItemGroup>
 
 	<ItemGroup>
-	  <ProjectReference Include="..\ThabeSoft.Abstractions\ThabeSoft.Abstractions.csproj" />
+		<ProjectReference Include="..\ThabeSoft.Abstractions\ThabeSoft.Abstractions.csproj" />
 	</ItemGroup>
-	
+
 </Project>

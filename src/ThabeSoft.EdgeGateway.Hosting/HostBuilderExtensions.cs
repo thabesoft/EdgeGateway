@@ -1,8 +1,9 @@
 ﻿using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Hosting;
 using ThabeSoft.Codecs.DependencyInjection;
-using ThabeSoft.Configuration.Mapping.DependencyInjection;
+using ThabeSoft.Configuration;
 using ThabeSoft.DependencyInjection;
 using ThabeSoft.EdgeGateway.Configuration;
 using ThabeSoft.EdgeGateway.DependencyInjection;
@@ -33,8 +34,6 @@ public static class HostBuilderExtensions
                     descriptors.AddServiceFactory();
                     // 事件总线
                     descriptors.AddEventBus();
-
-
                     // 生命周期
                     descriptors.AddLifecycles();
                     // 触发器
@@ -48,6 +47,7 @@ public static class HostBuilderExtensions
                     // 协议
                     descriptors.AddProtocol();
                     descriptors.AddModbusProtocol();  // Modbus
+
 
                     // 网关
                     descriptors.AddEdgeGateway();

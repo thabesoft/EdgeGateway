@@ -1,8 +1,9 @@
 ﻿using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Options;
 using System.Diagnostics.CodeAnalysis;
+using ThabeSoft.Configuration.Mapping;
 
-namespace ThabeSoft.Configuration.Mapping;
+namespace ThabeSoft.Configuration;
 
 
 internal sealed class MapperOptionsFactory<[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicParameterlessConstructor)] TOptions>(

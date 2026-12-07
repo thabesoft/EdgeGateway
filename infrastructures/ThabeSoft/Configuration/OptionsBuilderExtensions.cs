@@ -2,11 +2,12 @@
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
 using System.Diagnostics.CodeAnalysis;
+using ThabeSoft.Configuration.Mapping;
 
-namespace ThabeSoft.Configuration.Mapping.DependencyInjection;
+namespace ThabeSoft.Configuration;
 
 
-public static class DependencyInjectionExtensions
+public static class OptionsBuilderExtensions
 {
     extension<[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicConstructors)] TOptions>(
             OptionsBuilder<TOptions> builder

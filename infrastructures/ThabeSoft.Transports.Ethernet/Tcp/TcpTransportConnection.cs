@@ -2,7 +2,6 @@
 using System.Net.Sockets;
 using ThabeSoft.Lifecycles;
 using ThabeSoft.Lifecycles.StateMachines;
-using ThabeSoft.Transports;
 
 namespace ThabeSoft.Transports.Ethernet.Tcp;
 
@@ -70,7 +69,7 @@ internal sealed class TcpTransportConnection : ITransportConnection
         if (_tcpClient?.Connected != true)
         {
             _reconnectGate.Open();
-            throw new ArgumentNullException($"TCP({Endpoint})连接未建立，无法写入");
+            throw new InvalidOperationException($"TCP({Endpoint})连接未建立，无法写入");
         }
 
         try

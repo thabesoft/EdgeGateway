@@ -44,6 +44,10 @@ internal sealed class ModbusProtocolAccessor(IModbusMaster master, ICodecFactory
                 return codec.DecodeWords(words);
             }
         }
+        catch(Exception ex)
+        {
+            throw;
+        }
         finally
         {
             _lock.Release();

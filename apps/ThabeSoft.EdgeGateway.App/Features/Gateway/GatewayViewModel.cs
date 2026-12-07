@@ -2,12 +2,14 @@ using Avalonia.Collections;
 using Avalonia.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Microsoft.Extensions.DependencyInjection;
 using SukiUI.Toasts;
 using ThabeSoft.EdgeGateway.App.Services;
 using ThabeSoft.EdgeGateway.Events;
-using ThabeSoft.Lifecycles;
-using ThabeSoft.EdgeGateway.Ports;
 using ThabeSoft.EdgeGateway.Messages;
+using ThabeSoft.EdgeGateway.Ports;
+using ThabeSoft.Lifecycles;
+using ThabeSoft.Primitives;
 
 namespace ThabeSoft.EdgeGateway.App.Features.Gateway;
 
@@ -22,6 +24,7 @@ internal sealed partial class GatewayViewModel : ObservableObject, IDisposable
 
     public GatewayViewModel(
             IGateway gateway,
+            IServiceFactory serviceFactory,
             IEventSubscriber eventSubscriber,
             ISukiToastManager sukiToastManager
         )
@@ -54,7 +57,7 @@ internal sealed partial class GatewayViewModel : ObservableObject, IDisposable
         ];
 
         // 创建视图模型
-        PortViewModel CreateViewModel(IPort port) => new(port, eventSubscriber, sukiToastManager);
+        PortViewModel CreateViewModel(IPort port) => serviceFactory.Create<PortViewModel>(port);
     }
 
     public IAvaloniaReadOnlyDictionary<PortId, PortViewModel> Ports => _viewModels;

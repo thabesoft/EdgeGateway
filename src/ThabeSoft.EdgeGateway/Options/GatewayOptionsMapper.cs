@@ -40,6 +40,7 @@ internal sealed class GatewayOptionsMapper(
     {
         return new()
         {
+            Name = section.GetSection("Name").Value ?? "未命名端口",
             Descriptor = new()
             {
                 Id = PortId.From(section.GetSection("Id").Value.Required("缺少端口Id")),
@@ -53,6 +54,7 @@ internal sealed class GatewayOptionsMapper(
     {
         return new()
         {
+            Name = section.GetSection("Name").Value ?? "未命名设备",
             Descriptor = new()
             {
                 Id = DeviceId.From(section.GetSection("Id").Value.Required("缺少设备Id")),
@@ -69,6 +71,7 @@ internal sealed class GatewayOptionsMapper(
 
         return new()
         {
+            Name = section.GetSection("Name").Value ?? "未命名订阅",
             Descriptor = dataType switch
             {
                 DataType.Bits => GetGenericDescriptor<BitArray>(),

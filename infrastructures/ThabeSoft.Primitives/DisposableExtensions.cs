@@ -15,7 +15,7 @@ public static class DisposableExtensions
         {
             try
             {
-                disposable.Dispose();
+                disposable?.Dispose();
                 return true;
             }
             catch (Exception ex)

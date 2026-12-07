@@ -1,7 +1,5 @@
 ﻿using Avalonia;
 using CommunityToolkit.Mvvm.ComponentModel;
-using Microsoft.Extensions.DependencyInjection;
-using ThabeSoft.EdgeGateway.App.Features;
 
 namespace ThabeSoft.EdgeGateway.App.Common;
 

@@ -9,6 +9,7 @@ using ThabeSoft.Lifecycles;
 using ThabeSoft.EdgeGateway.Subscription;
 using ThabeSoft.EdgeGateway.Messages;
 using ThabeSoft.Protocols;
+using ThabeSoft.Primitives;
 
 namespace ThabeSoft.EdgeGateway.App.Features.Gateway;
 
@@ -21,7 +22,11 @@ internal sealed partial class DeviceViewModel : ObservableObject, IDisposable
     private readonly IDisposable[] _eventDisposers;
 
 
-    public DeviceViewModel(IDevice device, IEventSubscriber eventSubscriber, ISukiToastManager sukiToastManager)
+    public DeviceViewModel(
+        IDevice device,
+        IServiceFactory serviceFactory,
+        IEventSubscriber eventSubscriber,
+        ISukiToastManager sukiToastManager)
     {
         _device = device;
         _sukiToastManager = sukiToastManager;
@@ -48,13 +53,14 @@ internal sealed partial class DeviceViewModel : ObservableObject, IDisposable
             eventSubscriber.Subscribe<DeviceStateChangedMessage>((e, _) =>
             {
                 if(e.DeviceId != device.Id) return ValueTask.CompletedTask;
-                
+
                 State = e.New;
                 return ValueTask.CompletedTask;
             })
         ];
 
-        SubscriptionViewModel CreateViewModel(ISubscription subscription) => new(subscription, _sukiToastManager);
+        SubscriptionViewModel CreateViewModel(ISubscription subscription) =>
+            serviceFactory.Create<SubscriptionViewModel>(subscription);
     }
 
     public DeviceId Id => _device.Id;
@@ -89,13 +95,5 @@ internal sealed partial class DeviceViewModel : ObservableObject, IDisposable
     {
         foreach (var i in _eventDisposers)
             i.Dispose();
-    }
-}
-
-internal sealed class DeviceViewModelFactory(IEventSubscriber eventSubscriber, ISukiToastManager sukiToastManager)
-{
-    public DeviceViewModel Create(IDevice device)
-    {
-        return new(device, eventSubscriber, sukiToastManager);
     }
 }

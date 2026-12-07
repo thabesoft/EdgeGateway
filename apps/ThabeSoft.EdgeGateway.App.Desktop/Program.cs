@@ -4,6 +4,7 @@ using Microsoft.Extensions.Logging;
 using ThabeSoft.EdgeGateway.App.DependencyInjection;
 using ThabeSoft.EdgeGateway.App.Desktop.DependencyInjection;
 using ThabeSoft.EdgeGateway.Hosting;
+using ThabeSoft.Transports.DependencyInjection;
 
 namespace ThabeSoft.EdgeGateway.App.Desktop;
 
@@ -31,6 +32,7 @@ static class Program
             .ConfigureServices(x => x
                 .AddEdgeGatewayApp()
                 .AddEdgeGatewayAppDesktop()
+                .AddEdgeGatewayAppDesign()
                 )
             .Build();
     }

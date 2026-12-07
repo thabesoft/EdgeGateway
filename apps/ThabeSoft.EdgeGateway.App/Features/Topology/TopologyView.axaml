@@ -76,6 +76,8 @@
                         <DockPanel>
 
                             <DataGrid ItemsSource="{Binding SelectedPort.Devices.Values}"
+                                      HorizontalScrollBarVisibility="Auto"
+                                      VerticalScrollBarVisibility="Auto"
                                       AutoGenerateColumns="False"
                                       IsReadOnly="True"
                                       CanUserResizeColumns="True">
@@ -159,6 +161,8 @@
                         <DockPanel>
 
                             <DataGrid ItemsSource="{Binding SelectedDevice.Subscriptions.Values}"
+                                      HorizontalScrollBarVisibility="Auto"
+                                      VerticalScrollBarVisibility="Auto"
                                       AutoGenerateColumns="False"
                                       Padding="10"
                                       IsReadOnly="True"

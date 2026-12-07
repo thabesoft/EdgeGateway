@@ -5,10 +5,12 @@ using SukiUI.Toasts;
 using ThabeSoft.EdgeGateway.App.Services;
 using ThabeSoft.EdgeGateway.Devices;
 using ThabeSoft.EdgeGateway.Events;
-using ThabeSoft.Lifecycles;
-using ThabeSoft.EdgeGateway.Ports;
-using ThabeSoft.Transports;
 using ThabeSoft.EdgeGateway.Messages;
+using ThabeSoft.EdgeGateway.Options;
+using ThabeSoft.EdgeGateway.Ports;
+using ThabeSoft.Lifecycles;
+using ThabeSoft.Primitives;
+using ThabeSoft.Transports;
 
 namespace ThabeSoft.EdgeGateway.App.Features.Gateway;
 
@@ -17,13 +19,20 @@ internal sealed partial class PortViewModel : ObservableObject, IDisposable
 {
     private readonly AvaloniaDictionary<DeviceId, DeviceViewModel> _viewModels;
     private readonly IPort _port;
+    private readonly IGatewayOptionsLookup _gatewayOptionsLookup;
     private readonly ISukiToastManager _sukiToastManager;
     private readonly IDisposable[] _eventDisposers;
 
 
-    public PortViewModel(IPort port, IEventSubscriber eventSubscriber, ISukiToastManager sukiToastManager)
+    public PortViewModel(
+        IPort port,
+        IServiceFactory serviceFactory,
+        IGatewayOptionsLookup gatewayOptionsLookup,
+        IEventSubscriber eventSubscriber,
+        ISukiToastManager sukiToastManager)
     {
         _port = port;
+        _gatewayOptionsLookup = gatewayOptionsLookup;
         _sukiToastManager = sukiToastManager;
         _viewModels = new(port.Devices.ToDictionary(k => k.Key, v => CreateViewModel(v.Value)));
 
@@ -55,13 +64,15 @@ internal sealed partial class PortViewModel : ObservableObject, IDisposable
             })
         ];
 
-        DeviceViewModel CreateViewModel(IDevice device) => new(device, eventSubscriber, _sukiToastManager);
+        DeviceViewModel CreateViewModel(IDevice device) => serviceFactory.Create<DeviceViewModel>(device);
     }
 
 
     public PortId Id => _port.Id;
     public ConnectionEndpoint Endpoint => _port.Endpoint;
+    public string Name => _gatewayOptionsLookup.FindPort(Id)?.Name ?? "Î´ÃüÃû¶Ë¿Ú";
     public IAvaloniaReadOnlyDictionary<DeviceId, DeviceViewModel> Devices => _viewModels;
+
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(IsRunning))]
@@ -93,14 +104,5 @@ internal sealed partial class PortViewModel : ObservableObject, IDisposable
     {
         foreach (var i in _eventDisposers)
             i.Dispose();
-    }
-}
-
-
-internal sealed class PortViewModelFactory(IEventSubscriber eventSubscriber, ISukiToastManager sukiToastManager)
-{
-    public PortViewModel Create(IPort port)
-    {
-        return new(port, eventSubscriber, sukiToastManager);
     }
 }

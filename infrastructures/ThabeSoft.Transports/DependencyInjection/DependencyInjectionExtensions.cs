@@ -23,6 +23,16 @@ public static class DependencyInjectionExtensions
         }
 
         /// <summary>
+        /// 添加测试传输模块
+        /// </summary>
+        public IServiceCollection AddTransportTesting()
+        {
+            descriptors.TryAddSingleton<ITransportConnectionFactory, FakeTransportConnectionFactory>();
+            return descriptors;
+        }
+
+
+        /// <summary>
         /// 添加传输配置映射器
         /// </summary>
         public IServiceCollection AddTransportConfigurationMapper<[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicConstructors)] TMapper>()

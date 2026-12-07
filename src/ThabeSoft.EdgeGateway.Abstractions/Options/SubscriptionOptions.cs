@@ -8,6 +8,7 @@ namespace ThabeSoft.EdgeGateway.Options;
 
 public sealed record class SubscriptionOptions : IDifferenceable<SubscriptionOptions>
 {
+    public required string Name { get; set; }
     public required ISubscriptionDescriptor Descriptor { get; set => field = value.Required(); }
 
 

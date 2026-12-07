@@ -35,7 +35,7 @@ public static class DependencyInjectionExtensions
 
             /*---- ViewModes ----*/
             // Gateway
-            descriptors.AddObservableGateway();
+            descriptors.AddSingleton<GatewayViewModel>();
 
             // Shell
             descriptors.AddViewMapping<MainWindow, MainWindowViewModel>(ServiceLifetime.Singleton);
@@ -51,34 +51,22 @@ public static class DependencyInjectionExtensions
             return descriptors;
         }
 
-
-        internal void AddObservableGateway()
-        {
-            // Gateway
-            descriptors.AddSingleton<GatewayViewModel>();
-
-            // Port
-            descriptors.AddSingleton<PortViewModelFactory>();
-            // Device
-            descriptors.AddSingleton<DeviceViewModelFactory>();
-        }
-
-
         internal IServiceCollection AddViewMapping<TView, TViewModel>(ServiceLifetime lifetime)
             where TView : IDataContextProvider, new()
             where TViewModel : ObservableObject
         {
             var viewModelType = typeof(TViewModel);
 
+            // 视图模型
+            descriptors.Add(ServiceDescriptor.Describe(viewModelType, viewModelType, lifetime));
+
+            // 页面视图模型
             if (viewModelType.IsAssignableTo(typeof(PageViewModel)))
             {
-                descriptors.Add(ServiceDescriptor.Describe(typeof(PageViewModel), viewModelType, lifetime));
-            }
-            else
-            {
-                descriptors.Add(ServiceDescriptor.Describe(viewModelType, viewModelType, lifetime));
+                descriptors.Add(ServiceDescriptor.Describe(typeof(PageViewModel), sp => sp.GetRequiredService(viewModelType), lifetime));
             }
 
+            // 视图-模型映射
             return descriptors.AddSingleton(ViewMapping.Create<TView, TViewModel>());
         }
     }

@@ -1,5 +1,4 @@
 using Avalonia.Collections;
-using Avalonia.Controls;
 using Avalonia.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
 using ThabeSoft.EdgeGateway.App.Features.Gateway;
@@ -7,6 +6,7 @@ using ThabeSoft.EdgeGateway.Devices;
 using ThabeSoft.EdgeGateway.Messages;
 using ThabeSoft.EdgeGateway.Ports;
 using ThabeSoft.EdgeGateway.Events;
+using ThabeSoft.Primitives;
 
 namespace ThabeSoft.EdgeGateway.App.Features.Topology;
 
@@ -15,16 +15,20 @@ internal sealed class TopologyMenuViewModel : ObservableObject
 {
     public readonly AvaloniaList<MenuItemViewModel> _items = [];
 
-    public TopologyMenuViewModel(IGateway gateway, PortViewModelFactory portViewModelFactory, DeviceViewModelFactory deviceViewModelFactory, IEventSubscriber eventSubscriber)
+    public TopologyMenuViewModel(
+        IGateway gateway,
+        IServiceFactory serviceFactory,
+        IEventSubscriber eventSubscriber)
     {
         // ³õÊ¼»¯²Ëµ¥
-        _items = [.. gateway.Ports.Values.Select(x => CreatePortItem(portViewModelFactory.Create(x)))];
+        _items = [.. gateway.Ports.Values.Select(port =>
+            CreatePortItem(CreatePortViewModel(port)))];
 
         eventSubscriber.Subscribe<PortAddedMessage>((e, _) =>
         {
             if (gateway.Ports.TryGetValue(e.PortId, out var port))
             {
-                AddPort(portViewModelFactory.Create(port));
+                AddPort(CreatePortViewModel(port));
             }
 
             return ValueTask.CompletedTask;
@@ -39,7 +43,7 @@ internal sealed class TopologyMenuViewModel : ObservableObject
         {
             if (gateway.Ports.TryGetValue(e.PortId, out var port) && port.Devices.TryGetValue(e.DeviceId, out var device))
             {
-                AddDevice(e.PortId, deviceViewModelFactory.Create(device));
+                AddDevice(e.PortId, CreateDeviceViewModel(device));
             }
 
             return ValueTask.CompletedTask;
@@ -49,6 +53,12 @@ internal sealed class TopologyMenuViewModel : ObservableObject
             RemoveDevice(e.PortId, e.DeviceId);
             return ValueTask.CompletedTask;
         });
+
+        PortViewModel CreatePortViewModel(IPort port) =>
+            serviceFactory.Create<PortViewModel>(port);
+
+        DeviceViewModel CreateDeviceViewModel(IDevice device) =>
+            serviceFactory.Create<DeviceViewModel>(device);
     }
 
     public IAvaloniaReadOnlyList<MenuItemViewModel> Items => _items;

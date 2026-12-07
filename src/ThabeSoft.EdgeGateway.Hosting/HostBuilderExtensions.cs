@@ -6,6 +6,7 @@ using ThabeSoft.Configuration.Mapping.DependencyInjection;
 using ThabeSoft.EdgeGateway.Configuration;
 using ThabeSoft.EdgeGateway.DependencyInjection;
 using ThabeSoft.Lifecycles.DependencyInjection;
+using ThabeSoft.Primitives;
 using ThabeSoft.Protocols.DependencyInjection;
 using ThabeSoft.Protocols.Modbus.DependencyInjection;
 using ThabeSoft.Transports.DependencyInjection;
@@ -24,9 +25,12 @@ public static class HostBuilderExtensions
         {
             return builder
                 .ConfigureAppConfiguration((_, builder) => builder
-                    .AddJsonFile("appsettings.Gateway.json", optional: false, reloadOnChange: true))
+                    .AddJsonFile("appsettings.Gateway.json", optional: true, reloadOnChange: true))
                 .ConfigureServices((_, descriptors) =>
                 {
+                    // 业务工厂
+                    descriptors.AddSingleton<IServiceFactory, ServiceFactory>();
+
                     // 生命周期
                     descriptors.AddLifecycles();
 

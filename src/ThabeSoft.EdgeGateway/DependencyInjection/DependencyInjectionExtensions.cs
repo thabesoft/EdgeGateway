@@ -21,8 +21,9 @@ public static class DependencyInjectionExtensions
         /// </summary>
         public IServiceCollection AddEdgeGateway(GatewayDescriptor? gatewayDescriptor = null)
         {
-            // 配置解析
+            // 网关配置
             descriptors.AddConfigurationMapper<GatewayOptions, GatewayOptionsMapper>();
+            descriptors.AddSingleton<IGatewayOptionsLookup, GatewayOptionsLookup>();
 
             // 事件总线
             descriptors.TryAddSingleton<EventBus>();

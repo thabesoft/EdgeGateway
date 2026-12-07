@@ -9,6 +9,7 @@ namespace ThabeSoft.EdgeGateway.Options;
 
 public sealed record class DeviceOptions : IDifferenceable<DeviceOptions>
 {
+    public required string Name { get; set; }
     public required DeviceDescriptor Descriptor { get; set => field = value.Required(); }
     public ImmutableArray<SubscriptionOptions> Subscriptions { get; set => field = [.. value.WhereNotNull()]; } = [];
 

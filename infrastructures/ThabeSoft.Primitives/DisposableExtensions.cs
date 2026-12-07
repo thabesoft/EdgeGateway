@@ -65,7 +65,11 @@ public static class DisposableExtensions
         /// 安全释放对象, 错误记录日志
         /// </summary>
         public async ValueTask<bool> TryDisposeAsync(ILogger? logger = null) =>
-            await asyncDisposable.TryDisposeAsync(ex => (logger ?? NullLogger.Instance).LogError(ex, "资源释放失败"));
+            await asyncDisposable.TryDisposeAsync(ex =>
+            {
+                (logger ?? NullLogger.Instance).LogError(ex, "资源释放失败");
+                return ValueTask.CompletedTask;
+            });
 
         /// <summary>
         /// 安全释放对象, 错误记录日志

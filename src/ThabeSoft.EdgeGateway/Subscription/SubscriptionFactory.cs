@@ -25,7 +25,6 @@ internal sealed class SubscriptionFactory(
     {
         // 日志
         var subscriptionLogger = loggerFactory.CreateLogger<Subscription<T>>();
-        var readingSourceLogger = loggerFactory.CreateLogger<ReadingSource<T>>();
         var readingObservableLogger = loggerFactory.CreateLogger<ReadingObservable<T>>();
 
         // 状态机
@@ -34,7 +33,7 @@ internal sealed class SubscriptionFactory(
                 _ = eventPublisher.PublishAsync(new SubscriptionStateChangedMessage(args.Port.Id, args.Device.Id, args.Subscription.Id, x.Old, x.New)));
 
         // 数据更新
-        var readingSource = new ReadingSource<T>(args.Subscription.Tag, args.ProtocolAccessor, readingSourceLogger);
+        var readingSource = new ReadingSource<T>(args.Subscription.Tag, args.ProtocolAccessor);
         var readingObservable = new ReadingObservable<T>(readingObservableLogger);
 
         // 构造依赖
@@ -51,7 +50,6 @@ internal sealed class SubscriptionFactory(
             {
                 await Safe.DisposeAsync(subscriptionStateEventDisposable, subscriptionLogger);
                 await Safe.DisposeAsync(readingObservable, readingObservableLogger);
-                await Safe.DisposeAsync(readingSource, readingSourceLogger);
                 await Safe.DisposeAsync(stateMachine, subscriptionLogger);
             }
         };

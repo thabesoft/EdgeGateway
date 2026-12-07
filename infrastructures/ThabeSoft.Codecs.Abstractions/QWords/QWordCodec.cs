@@ -14,7 +14,7 @@ public abstract record class QWordCodecDescriptor<TQWord> : CodecDescriptor<TQWo
         }
     }
 
-    public int RequiredBits { get; } = 8 * 8;
+    public int RequiredBits { get; } = BinarySizes.QWordBitsLength;
     public required ImmutableArray<QWordSwap> Swaps { get; init; }
 }
 

@@ -11,9 +11,9 @@ public static class SimulatorDependencyInjectionExtensions
     extension(IServiceCollection descriptors)
     {
         /// <summary>
-        /// 添加视图模块
+        /// 添加模拟器脚本模块
         /// </summary>
-        public IServiceCollection AddEdgeGatewaySimulatorApp()
+        public IServiceCollection AddSimulatorScript()
         {
             // Services
             descriptors.AddOptions<SimulatorOptions>()

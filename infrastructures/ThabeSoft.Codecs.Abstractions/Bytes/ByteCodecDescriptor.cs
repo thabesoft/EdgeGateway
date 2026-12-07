@@ -6,5 +6,5 @@ public sealed record class ByteCodecDescriptor : CodecDescriptor<byte>, IBitSize
     private ByteCodecDescriptor() { }
     public static ByteCodecDescriptor Instance { get; } = new();
 
-    public int RequiredBits { get; } = 8;
+    public int RequiredBits { get; } = BinarySizes.ByteLength;
 }

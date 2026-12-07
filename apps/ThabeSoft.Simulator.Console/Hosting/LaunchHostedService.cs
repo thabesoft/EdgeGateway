@@ -13,8 +13,8 @@ namespace ThabeSoft.Simulator.Console.Hosting;
 
 internal sealed class LaunchHostedService(ISimulator simulator, ILogger<LaunchHostedService> logger) : IHostedService
 {
-    private const int DeviceCount = 2;
-    private const int DeviceValueCount = 10;
+    private const int _deviceCount = 2;
+    private const int _deviceValueCount = 10;
     private static TriggerDescriptor TriggerDescriptor { get; } = Trigger.Interval(100);
 
     private Task? _flakyPortRunningTask;
@@ -24,7 +24,7 @@ internal sealed class LaunchHostedService(ISimulator simulator, ILogger<LaunchHo
     public async Task StartAsync(CancellationToken cancellationToken)
     {
         var network = simulator.AddPort(Simulation.Simulation.ModbusIpPort(Ethernet.Tcp(IPAddress.Loopback, 2333)));
-        for (byte i = 1; i <= DeviceCount; i++)
+        for (byte i = 1; i <= _deviceCount; i++)
             await AddDeviceAsync(i, network, cancellationToken);
 
         await simulator.StartAsync(cancellationToken);
@@ -71,7 +71,7 @@ internal sealed class LaunchHostedService(ISimulator simulator, ILogger<LaunchHo
             {
                 var network = simulator.AddPort(Simulation.Simulation.ModbusIpPort(Ethernet.Tcp(IPAddress.Loopback, 2334)));
 
-                for (byte i = 1; i <= DeviceCount; i++)
+                for (byte i = 1; i <= _deviceCount; i++)
                     await AddDeviceAsync(i, network, cancellationToken);
 
 
@@ -82,7 +82,7 @@ internal sealed class LaunchHostedService(ISimulator simulator, ILogger<LaunchHo
 
 
                 await network.DisposeAsync();
-                simulator.RemovePortAsync(network.Endpoint);
+                await simulator.RemovePortAsync(network.Endpoint, cancellationToken);
                 await Task.Delay(Random.Shared.Next(1000, 3000), cancellationToken);
             }
         }
@@ -101,9 +101,9 @@ internal sealed class LaunchHostedService(ISimulator simulator, ILogger<LaunchHo
     private static async Task AddDeviceAsync(byte id, ISimulationPort network, CancellationToken cancellationToken)
     {
         var slave = await network.AddDeviceAsync(Simulation.Simulation.ModbusDevice(id), cancellationToken);
-        var generators = CreateGenerators(DeviceValueCount);
+        var generators = CreateGenerators(_deviceValueCount);
 
-        for (int i = 0; i < DeviceValueCount; i++)
+        for (int i = 0; i < _deviceValueCount; i++)
         {
             // Double 占 4 个寄存器，地址按 4 递增
             var tag = Modbus.HoldingRegister(id, (ushort)(i * 4), Codecs.Codec.DoubleBigEndian);

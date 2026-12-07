@@ -1,5 +1,6 @@
 ﻿using Avalonia;
 using Microsoft.Extensions.Hosting;
+using Microsoft.Extensions.Logging;
 using ThabeSoft.EdgeGateway.App.DependencyInjection;
 using ThabeSoft.EdgeGateway.App.Desktop.DependencyInjection;
 using ThabeSoft.EdgeGateway.Hosting;

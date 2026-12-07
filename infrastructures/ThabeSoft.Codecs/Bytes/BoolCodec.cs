@@ -1,9 +1,9 @@
 namespace ThabeSoft.Codecs.Bytes;
 
 
-public sealed class BoolCodec : ICodec<bool>
+public sealed class BoolCodec : ICodec<bool>, IBitSized
 {
-    private static readonly ICodec<bool>[] Cache = CreateCache();
+    private static readonly ICodec<bool>[] _cache = CreateCache();
 
     private static ICodec<bool>[] CreateCache()
     {
@@ -15,23 +15,22 @@ public sealed class BoolCodec : ICodec<bool>
 
     public static ICodec<bool> BitOffset(int bitOffset)
     {
-        if (bitOffset is < 0 or > 7)
-            throw new ArgumentOutOfRangeException(nameof(bitOffset), "位偏移必须在 0~7。");
+        const int minOffset = 0;
+        const int maxOffset = BinarySizes.BoolBitsLength - 1;
 
-        return Cache[bitOffset];
+        if (bitOffset is < minOffset or > maxOffset)
+            throw new ArgumentOutOfRangeException(nameof(bitOffset), bitOffset, $"位偏移必须在 {maxOffset}~{maxOffset}");
+
+        return _cache[bitOffset];
     }
 
 
     private readonly int _bitOffset;
-    private BoolCodec(int bitOffset)
-    {
-        if (bitOffset is < 0 or > 7)
-            throw new ArgumentOutOfRangeException(nameof(bitOffset), "位偏移必须在 0~7。");
+    private BoolCodec(int bitOffset) => _bitOffset = bitOffset;
 
-        _bitOffset = bitOffset;
-    }
 
-    public const int RequiredBytes = 1;
+    public const int RequiredBytes = BinarySizes.BoolByteLength;
+    public int RequiredBits { get; } = BinarySizes.BoolBitsLength;
 
 
     public int Encode(bool value, Span<byte> buffer)

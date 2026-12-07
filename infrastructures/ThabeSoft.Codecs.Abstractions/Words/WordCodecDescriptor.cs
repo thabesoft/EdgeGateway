@@ -14,7 +14,7 @@ public abstract record class WordCodecDescriptor<TWord> : CodecDescriptor<TWord>
         }
     }
 
-    public int RequiredBits { get; } = 8 * 2;
+    public int RequiredBits { get; } = BinarySizes.WordBitsLength;
     public required WordEndianess Endianess { get; init => field.Defined(); }
 }
 

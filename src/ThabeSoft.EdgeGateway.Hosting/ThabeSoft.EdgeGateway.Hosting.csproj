@@ -4,12 +4,6 @@
 		<PackageReference Include="Microsoft.Extensions.Configuration.Json" />
 	</ItemGroup>
 
-	<ItemGroup>
-		<None Update="appsettings.Gateway.json">
-			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-		</None>
-	</ItemGroup>
-
 
 	<ItemGroup>
 		<ProjectReference Include="..\..\infrastructures\ThabeSoft.Codecs\ThabeSoft.Codecs.csproj" />

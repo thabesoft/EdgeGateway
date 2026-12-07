@@ -1,42 +1,23 @@
-﻿using Microsoft.Extensions.Logging;
-using Microsoft.Extensions.Logging.Abstractions;
-using ThabeSoft.Protocols.Accessor;
+﻿using ThabeSoft.Protocols.Accessor;
 
 namespace ThabeSoft.EdgeGateway.Readings;
 
 
 internal sealed class ReadingSource<T>(
     DataAccessDescriptor<T> tagDescriptor,
-    IProtocolAccessor protocolAccessor,
-    ILogger<ReadingSource<T>>? logger = null
+    IProtocolAccessor protocolAccessor
     ) where T : notnull
 {
-    private readonly ILogger<ReadingSource<T>> _logger = logger ?? NullLogger<ReadingSource<T>>.Instance;
-
     public Reading<T>? Latest { get; private set; }
 
 
     public async ValueTask<Reading<T>> ReadAsync(CancellationToken cancellationToken)
     {
-        try
-        {
-            var value = await protocolAccessor.ReadAsync(tagDescriptor, cancellationToken);
+        var value = await protocolAccessor.ReadAsync(tagDescriptor, cancellationToken);
 
-            var reading = Reading.Good(value);
-            Latest = reading;
+        var reading = Reading.Good(value);
+        Latest = reading;
 
-            return reading;
-        }
-        catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
-        {
-            throw;
-        }
-        catch (Exception ex)
-        {
-            _logger.LogError(ex, "订阅读取失败");
-            return Reading.Bad(GetLatestValue());
-        }
+        return reading;
     }
-
-    private T GetLatestValue() => Latest is null ? default! : Latest.Value.Value;
 }

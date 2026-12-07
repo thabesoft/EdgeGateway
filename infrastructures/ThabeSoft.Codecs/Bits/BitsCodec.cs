@@ -3,7 +3,7 @@
 namespace ThabeSoft.Codecs.Bits;
 
 
-public sealed class BitsCodec : ICodec<BitArray>
+public sealed class BitsCodec : ICodec<BitArray>, IBitSized
 {
     public static BitsCodec Bits(int bitCount, BitOrder bitOrder) =>
         new(bitCount, bitOrder);

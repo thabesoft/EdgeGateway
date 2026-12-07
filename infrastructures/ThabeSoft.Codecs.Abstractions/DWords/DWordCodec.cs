@@ -14,7 +14,7 @@ public abstract record class DWordCodecDescriptor<TDWord> : CodecDescriptor<TDWo
         }
     }
 
-    public int RequiredBits { get; } = 8 * 4;
+    public int RequiredBits { get; } = BinarySizes.DWordBitsLength;
     public required DWordLayout Layout { get; init => field.Defined(); }
 }
 

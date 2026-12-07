@@ -36,15 +36,14 @@ internal sealed partial class GatewayViewModel : ObservableObject, IDisposable
             {
                 if (gateway.Ports.TryGetValue(e.PortId, out var port))
                 {
-                    _viewModels[e.PortId] = CreateViewModel(port);
+                    Dispatcher.UIThread.Post(()=> _viewModels[e.PortId] = CreateViewModel(port));
                 }
 
                 return ValueTask.CompletedTask;
             }),
             eventSubscriber.Subscribe<PortRemovedMessage>((e, _) =>
             {
-                 Dispatcher.UIThread.InvokeAsync(() =>
-                    _viewModels.Remove(e.PortId));
+                 Dispatcher.UIThread.Post(() => _viewModels.Remove(e.PortId));
                 return ValueTask.CompletedTask;
             }),
             eventSubscriber.Subscribe<GatewayStateChangedMessage>((e, _) =>

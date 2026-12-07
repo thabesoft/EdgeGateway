@@ -1,8 +1,0 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
-
-	<ItemGroup>
-		<ProjectReference Include="..\ThabeSoft.Codecs.Abstractions\ThabeSoft.Codecs.Abstractions.csproj" />
-		<ProjectReference Include="..\ThabeSoft.Transports\ThabeSoft.Transports.csproj"  />
-	</ItemGroup>
-
-</Project>

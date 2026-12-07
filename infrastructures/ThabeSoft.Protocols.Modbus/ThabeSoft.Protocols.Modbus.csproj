@@ -7,7 +7,7 @@
 
 	
 	<ItemGroup>
-	  <ProjectReference Include="..\ThabeSoft.Protocols\ThabeSoft.Protocols.csproj" />
+	  <ProjectReference Include="..\ThabeSoft.Protocols.Abstractions\ThabeSoft.Protocols.Abstractions.csproj" />
 	</ItemGroup>
 
 </Project>

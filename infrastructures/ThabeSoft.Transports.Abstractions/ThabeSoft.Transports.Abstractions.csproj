@@ -1,5 +1,9 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
+	<PropertyGroup>
+		<RootNamespace>ThabeSoft.Transports</RootNamespace>
+	</PropertyGroup>
+
 	<ItemGroup>
 		<ProjectReference Include="..\ThabeSoft.Lifecycles.Abstractions\ThabeSoft.Lifecycles.Abstractions.csproj" />
 	</ItemGroup>

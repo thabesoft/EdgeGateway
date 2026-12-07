@@ -7,6 +7,7 @@ using ThabeSoft.EdgeGateway.Configuration;
 using ThabeSoft.EdgeGateway.DependencyInjection;
 using ThabeSoft.Lifecycles.DependencyInjection;
 using ThabeSoft.Primitives;
+using ThabeSoft.Primitives.DependencyInjection;
 using ThabeSoft.Protocols.DependencyInjection;
 using ThabeSoft.Protocols.Modbus.DependencyInjection;
 using ThabeSoft.Transports.DependencyInjection;
@@ -29,7 +30,7 @@ public static class HostBuilderExtensions
                 .ConfigureServices((_, descriptors) =>
                 {
                     // 业务工厂
-                    descriptors.AddSingleton<IServiceFactory, ServiceFactory>();
+                    descriptors.AddServiceFactory();
 
                     // 生命周期
                     descriptors.AddLifecycles();

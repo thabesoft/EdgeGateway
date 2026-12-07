@@ -2,7 +2,7 @@
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using System.Diagnostics.CodeAnalysis;
 using ThabeSoft.Configuration.Mapping;
-using ThabeSoft.Configuration.Mapping.DependencyInjection;
+using ThabeSoft.DependencyInjection;
 
 namespace ThabeSoft.Transports.DependencyInjection;
 

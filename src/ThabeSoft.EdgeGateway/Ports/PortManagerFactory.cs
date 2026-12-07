@@ -1,7 +1,6 @@
 using Microsoft.Extensions.Logging;
 using ThabeSoft.Lifecycles;
 using ThabeSoft.Lifecycles.Collections;
-using ThabeSoft.Primitives;
 using ThabeSoft.Guard;
 using ThabeSoft.EdgeGateway.Events;
 

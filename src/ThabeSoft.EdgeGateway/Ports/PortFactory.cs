@@ -5,7 +5,6 @@ using ThabeSoft.EdgeGateway.Messages;
 using ThabeSoft.EdgeGateway.Subscription;
 using ThabeSoft.Lifecycles;
 using ThabeSoft.Lifecycles.StateMachines;
-using ThabeSoft.Primitives;
 using ThabeSoft.Guard;
 using ThabeSoft.Protocols;
 using ThabeSoft.Protocols.Accessor;

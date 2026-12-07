@@ -1,9 +1,8 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
-using ThabeSoft.Configuration.Mapping.DependencyInjection;
+using ThabeSoft.DependencyInjection;
 using ThabeSoft.EdgeGateway.Configuration;
 using ThabeSoft.EdgeGateway.Devices;
-using ThabeSoft.EdgeGateway.Events;
 using ThabeSoft.EdgeGateway.Options;
 using ThabeSoft.EdgeGateway.Ports;
 using ThabeSoft.EdgeGateway.Readings;
@@ -24,11 +23,6 @@ public static class DependencyInjectionExtensions
             // 网关配置
             descriptors.AddConfigurationMapper<GatewayOptions, GatewayOptionsMapper>();
             descriptors.AddSingleton<IGatewayOptionsLookup, GatewayOptionsLookup>();
-
-            // 事件总线
-            descriptors.TryAddSingleton<EventBus>();
-            descriptors.TryAddSingleton<IEventPublisher>(sp => sp.GetRequiredService<EventBus>());
-            descriptors.TryAddSingleton<IEventSubscriber>(sp => sp.GetRequiredService<EventBus>());
 
             // 数据点读取
             descriptors.TryAddSingleton<ReadingSinkBus>();
@@ -53,19 +47,6 @@ public static class DependencyInjectionExtensions
                 var gatewayFactory = sp.GetRequiredService<GatewayFactory>();
                 return gatewayFactory.Create(gatewayDescriptor ?? new());
             });
-
-            return descriptors;
-        }
-
-        /// <summary>
-        /// 提供网关跟随Host启动能力
-        /// </summary>
-        public IServiceCollection AddEdgeGatewayHost()
-        {
-            descriptors.AddHostedService<LaunchHostedService>();
-
-            descriptors.AddSingleton<GatewayOptionsMigrator>();
-            descriptors.AddHostedService<GatewayOptionsMonitorHostedService>();
 
             return descriptors;
         }

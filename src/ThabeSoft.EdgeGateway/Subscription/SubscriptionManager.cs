@@ -3,7 +3,6 @@ using ThabeSoft.EdgeGateway.Devices;
 using ThabeSoft.EdgeGateway.Messages;
 using ThabeSoft.EdgeGateway.Ports;
 using ThabeSoft.Lifecycles.Collections;
-using ThabeSoft.Primitives;
 using ThabeSoft.Guard;
 using ThabeSoft.EdgeGateway.Events;
 

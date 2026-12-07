@@ -2,7 +2,6 @@
 using System.Collections.Concurrent;
 using ThabeSoft.Lifecycles;
 using ThabeSoft.Triggers;
-using ThabeSoft.Primitives;
 
 namespace ThabeSoft.EdgeGateway.Utilities;
 

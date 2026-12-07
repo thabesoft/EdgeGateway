@@ -1,3 +1,5 @@
+using ThabeSoft.Sizing;
+
 namespace ThabeSoft.Codecs.Bytes;
 
 

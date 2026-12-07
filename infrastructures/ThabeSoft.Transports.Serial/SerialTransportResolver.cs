@@ -1,6 +1,5 @@
 ﻿using Microsoft.Extensions.Logging;
 using ThabeSoft.Lifecycles.StateMachines;
-using ThabeSoft.Primitives;
 
 namespace ThabeSoft.Transports.Serial;
 

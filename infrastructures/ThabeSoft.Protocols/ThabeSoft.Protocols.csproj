@@ -2,7 +2,6 @@
 
 	<ItemGroup>
 		<ProjectReference Include="..\ThabeSoft.Codecs.Abstractions\ThabeSoft.Codecs.Abstractions.csproj" />
-		<ProjectReference Include="..\ThabeSoft.Configuration.Mapping\ThabeSoft.Configuration.Mapping.csproj"/>
 		<ProjectReference Include="..\ThabeSoft.Transports\ThabeSoft.Transports.csproj"  />
 	</ItemGroup>
 

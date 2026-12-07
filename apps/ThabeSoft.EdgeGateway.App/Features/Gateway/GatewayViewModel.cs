@@ -9,7 +9,6 @@ using ThabeSoft.EdgeGateway.Events;
 using ThabeSoft.EdgeGateway.Messages;
 using ThabeSoft.EdgeGateway.Ports;
 using ThabeSoft.Lifecycles;
-using ThabeSoft.Primitives;
 
 namespace ThabeSoft.EdgeGateway.App.Features.Gateway;
 

@@ -16,11 +16,6 @@ public static class DependencyInjectionExtensions
         {
             descriptors.TryAddEnumerable(ServiceDescriptor.Singleton<ISerialPortNamesProvider, SerialPortNamesProvider>());
 
-            return descriptors;
-        }
-
-        public IServiceCollection AddEdgeGatewayAppDesign()
-        {
             if (Design.IsDesignMode)
             {
                 descriptors.AddTransportTesting();

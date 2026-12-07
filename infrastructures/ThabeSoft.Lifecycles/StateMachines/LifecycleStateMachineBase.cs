@@ -1,7 +1,6 @@
 using Microsoft.Extensions.Logging;
 using System.Diagnostics;
 using ThabeSoft.Lifecycles.Utilities;
-using ThabeSoft.Primitives;
 
 namespace ThabeSoft.Lifecycles.StateMachines.Retryable;
 

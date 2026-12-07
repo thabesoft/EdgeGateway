@@ -10,7 +10,6 @@
 
 	<ItemGroup>
 		<ProjectReference Include="..\ThabeSoft.Codecs.Abstractions\ThabeSoft.Codecs.Abstractions.csproj" />
-		<ProjectReference Include="..\ThabeSoft.Configuration.Mapping\ThabeSoft.Configuration.Mapping.csproj" />
 	</ItemGroup>
 
 </Project>

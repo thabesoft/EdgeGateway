@@ -9,7 +9,6 @@ using ThabeSoft.Lifecycles;
 using ThabeSoft.EdgeGateway.Subscription;
 using ThabeSoft.EdgeGateway.Messages;
 using ThabeSoft.Protocols;
-using ThabeSoft.Primitives;
 
 namespace ThabeSoft.EdgeGateway.App.Features.Gateway;
 

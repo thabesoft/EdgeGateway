@@ -4,7 +4,6 @@ using ThabeSoft.EdgeGateway.Configuration;
 using ThabeSoft.EdgeGateway.Devices;
 using ThabeSoft.EdgeGateway.Ports;
 using ThabeSoft.EdgeGateway.Subscription;
-using ThabeSoft.Primitives;
 
 namespace ThabeSoft.EdgeGateway.Options;
 

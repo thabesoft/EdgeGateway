@@ -2,6 +2,7 @@
 using ThabeSoft.Codecs;
 using ThabeSoft.Guard;
 using ThabeSoft.Protocols.Accessor;
+using ThabeSoft.Sizing;
 
 namespace ThabeSoft.Protocols.Modbus;
 

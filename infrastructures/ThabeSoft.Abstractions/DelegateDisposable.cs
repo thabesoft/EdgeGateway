@@ -1,4 +1,4 @@
-﻿namespace ThabeSoft.Primitives;
+﻿namespace ThabeSoft;
 
 
 public sealed class DelegateDisposable : IDisposable

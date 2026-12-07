@@ -1,4 +1,5 @@
 ﻿using System.Buffers.Binary;
+using ThabeSoft.Sizing;
 
 namespace ThabeSoft.Codecs.Words;
 

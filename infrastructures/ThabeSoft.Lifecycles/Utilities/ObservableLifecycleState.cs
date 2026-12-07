@@ -1,6 +1,5 @@
 ﻿using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
-using ThabeSoft.Primitives;
 
 namespace ThabeSoft.Lifecycles.Utilities;
 

@@ -1,4 +1,4 @@
-﻿namespace ThabeSoft.Primitives;
+﻿namespace ThabeSoft;
 
 
 public enum DataType

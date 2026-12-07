@@ -2,7 +2,7 @@
 using Microsoft.Extensions.Logging.Abstractions;
 using System.Diagnostics;
 
-namespace ThabeSoft.Primitives;
+namespace ThabeSoft;
 
 
 public static class DisposableExtensions

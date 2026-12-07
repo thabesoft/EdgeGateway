@@ -1,7 +1,7 @@
 ﻿using System.Diagnostics.CodeAnalysis;
 using System.Runtime.CompilerServices;
-using ThabeSoft.Codecs;
 using ThabeSoft.Guard;
+using ThabeSoft.Sizing;
 
 namespace ThabeSoft.Protocols.Modbus;
 

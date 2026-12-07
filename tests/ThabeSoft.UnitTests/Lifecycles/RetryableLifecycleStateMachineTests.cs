@@ -1,7 +1,6 @@
 ﻿using Microsoft.Extensions.Logging;
 using ThabeSoft.Lifecycles;
 using ThabeSoft.Lifecycles.StateMachines.Retryable;
-using ThabeSoft.Primitives;
 
 namespace ThabeSoft.UnitTests.Lifecycles;
 

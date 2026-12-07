@@ -1,4 +1,4 @@
-﻿namespace ThabeSoft.EdgeGateway.Options;
+﻿namespace ThabeSoft.EdgeGateway.Hosting.Utilities;
 
 
 /// <summary>

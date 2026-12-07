@@ -2,7 +2,6 @@
 using ThabeSoft.EdgeGateway.Ports;
 using ThabeSoft.Lifecycles;
 using ThabeSoft.Lifecycles.StateMachines;
-using ThabeSoft.Primitives;
 using ThabeSoft.Guard;
 
 namespace ThabeSoft.EdgeGateway;

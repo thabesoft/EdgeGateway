@@ -1,9 +1,7 @@
-﻿using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Logging;
 using System.Collections.Concurrent;
-using System.Linq.Expressions;
-using ThabeSoft.Primitives;
 
-namespace ThabeSoft.PubSub;
+namespace ThabeSoft.EdgeGateway.Events;
 
 
 internal sealed class EventBus(ILogger<EventBus> logger) :

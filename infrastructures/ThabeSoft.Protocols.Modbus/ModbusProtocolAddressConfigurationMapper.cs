@@ -3,6 +3,7 @@ using System.Xml.Linq;
 using ThabeSoft.Codecs;
 using ThabeSoft.Configuration.Mapping;
 using ThabeSoft.Guard;
+using ThabeSoft.Sizing;
 
 namespace ThabeSoft.Protocols.Modbus;
 

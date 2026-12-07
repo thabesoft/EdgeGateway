@@ -7,7 +7,6 @@ using ThabeSoft.EdgeGateway.Ports;
 using ThabeSoft.Guard;
 using ThabeSoft.EdgeGateway.Readings;
 using ThabeSoft.Triggers;
-using ThabeSoft.Primitives;
 using ThabeSoft.EdgeGateway.Messages;
 using ThabeSoft.Protocols.Accessor;
 

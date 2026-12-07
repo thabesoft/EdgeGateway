@@ -3,7 +3,6 @@ using System.Net.Sockets;
 using ThabeSoft.Lifecycles;
 using ThabeSoft.Lifecycles.StateMachines;
 using ThabeSoft.Transports;
-using ThabeSoft.Primitives;
 
 namespace ThabeSoft.Transports.Ethernet.Tcp;
 

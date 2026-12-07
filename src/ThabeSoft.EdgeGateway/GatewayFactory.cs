@@ -2,7 +2,6 @@ using Microsoft.Extensions.Logging;
 using ThabeSoft.EdgeGateway.Messages;
 using ThabeSoft.EdgeGateway.Ports;
 using ThabeSoft.Lifecycles.StateMachines;
-using ThabeSoft.Primitives;
 using ThabeSoft.EdgeGateway.Events;
 
 namespace ThabeSoft.EdgeGateway;

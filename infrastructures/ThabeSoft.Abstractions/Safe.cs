@@ -1,7 +1,7 @@
 ﻿using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
 
-namespace ThabeSoft.Primitives;
+namespace ThabeSoft;
 
 
 public static class Safe

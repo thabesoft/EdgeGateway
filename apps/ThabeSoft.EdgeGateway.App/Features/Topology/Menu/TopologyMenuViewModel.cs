@@ -6,7 +6,6 @@ using ThabeSoft.EdgeGateway.Devices;
 using ThabeSoft.EdgeGateway.Messages;
 using ThabeSoft.EdgeGateway.Ports;
 using ThabeSoft.EdgeGateway.Events;
-using ThabeSoft.Primitives;
 
 namespace ThabeSoft.EdgeGateway.App.Features.Topology;
 

@@ -3,7 +3,6 @@ using RJCP.IO.Ports;
 using ThabeSoft.Lifecycles;
 using ThabeSoft.Lifecycles.StateMachines;
 using ThabeSoft.Transports.Byte;
-using ThabeSoft.Primitives;
 using RJCPParity = RJCP.IO.Ports.Parity;
 using RJCPStopBit = RJCP.IO.Ports.StopBits;
 

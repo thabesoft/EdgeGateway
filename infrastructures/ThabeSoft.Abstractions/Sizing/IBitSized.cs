@@ -1,4 +1,5 @@
-﻿namespace ThabeSoft.Codecs;
+﻿namespace ThabeSoft.Sizing;
+
 
 public interface IBitSized
 {

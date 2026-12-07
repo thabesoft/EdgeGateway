@@ -4,7 +4,6 @@ using ThabeSoft.EdgeGateway.Ports;
 using ThabeSoft.Lifecycles;
 using ThabeSoft.Lifecycles.Collections;
 using ThabeSoft.Lifecycles.StateMachines;
-using ThabeSoft.Primitives;
 using ThabeSoft.Guard;
 using ThabeSoft.Transports;
 

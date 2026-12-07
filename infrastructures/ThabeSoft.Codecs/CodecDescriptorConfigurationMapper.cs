@@ -8,7 +8,6 @@ using ThabeSoft.Codecs.DWords;
 using ThabeSoft.Codecs.QWords;
 using ThabeSoft.Codecs.Words;
 using ThabeSoft.Configuration.Mapping;
-using ThabeSoft.Primitives;
 using ThabeSoft.Guard;
 
 namespace ThabeSoft.Codecs;

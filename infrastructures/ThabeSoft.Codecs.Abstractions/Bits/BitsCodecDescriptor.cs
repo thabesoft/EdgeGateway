@@ -1,5 +1,6 @@
 ﻿using System.Collections;
 using ThabeSoft.Guard;
+using ThabeSoft.Sizing;
 
 namespace ThabeSoft.Codecs.Bits;
 

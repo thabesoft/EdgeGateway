@@ -1,4 +1,5 @@
 ﻿using ThabeSoft.Guard;
+using ThabeSoft.Sizing;
 
 namespace ThabeSoft.Codecs.Words;
 

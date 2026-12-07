@@ -2,7 +2,6 @@ using Microsoft.Extensions.Logging;
 using ThabeSoft.EdgeGateway.Ports;
 using ThabeSoft.Lifecycles;
 using ThabeSoft.Lifecycles.Collections;
-using ThabeSoft.Primitives;
 using ThabeSoft.Guard;
 using ThabeSoft.Protocols;
 using ThabeSoft.Protocols.Accessor;

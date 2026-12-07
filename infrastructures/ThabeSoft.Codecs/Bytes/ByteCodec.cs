@@ -1,4 +1,6 @@
-﻿namespace ThabeSoft.Codecs.Bytes;
+﻿using ThabeSoft.Sizing;
+
+namespace ThabeSoft.Codecs.Bytes;
 
 
 public sealed class ByteCodec : ICodec<byte>, IBitSized

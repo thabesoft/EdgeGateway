@@ -1,4 +1,4 @@
-﻿namespace ThabeSoft.Codecs;
+﻿namespace ThabeSoft.Sizing;
 
 
 public static class BinarySizes

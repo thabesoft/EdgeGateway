@@ -1,9 +1,9 @@
 ﻿using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Options;
 using ThabeSoft.EdgeGateway.Configuration;
-using ThabeSoft.Primitives;
+using ThabeSoft.EdgeGateway.Hosting.Utilities;
 
-namespace ThabeSoft.EdgeGateway.Options;
+namespace ThabeSoft.EdgeGateway.Hosting.HostedServices;
 
 
 internal sealed class GatewayOptionsMonitorHostedService : IHostedService

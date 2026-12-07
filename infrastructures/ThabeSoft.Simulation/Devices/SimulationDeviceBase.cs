@@ -1,13 +1,12 @@
 ﻿using Microsoft.Extensions.Logging;
-using ThabeSoft.Codecs;
 using ThabeSoft.EdgeGateway.Devices;
 using ThabeSoft.EdgeGateway.Utilities;
 using ThabeSoft.EdgeGateway.ValueGenerators;
 using ThabeSoft.Lifecycles;
 using ThabeSoft.Lifecycles.StateMachines;
-using ThabeSoft.Primitives;
 using ThabeSoft.Protocols.Accessor;
 using ThabeSoft.Protocols.Modbus;
+using ThabeSoft.Sizing;
 using ThabeSoft.Triggers;
 
 namespace ThabeSoft.Simulation.Devices;

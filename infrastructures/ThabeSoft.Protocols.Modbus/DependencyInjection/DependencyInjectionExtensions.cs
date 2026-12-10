@@ -17,8 +17,8 @@ public static class DependencyInjectionExtensions
         public IServiceCollection AddModbusProtocol()
         {
             // 协议访问解析器
-            descriptors.AddSingleton<IModbusFactory, ModbusFactory>();
-            descriptors.TryAddEnumerable(ServiceDescriptor.Singleton<IProtocolAccessorResolver, ModbusProtocolAccessorResolver>());
+            descriptors.TryAddSingleton<IModbusFactory, ModbusFactory>();
+            descriptors.TryAddSingleton<IProtocolAccessorResolver, ModbusProtocolAccessorResolver>();
 
             // 协议配置解析器
             descriptors.AddProtocolConfigMapper<ModbusProtocolDescriptorConfigurationMapper>();

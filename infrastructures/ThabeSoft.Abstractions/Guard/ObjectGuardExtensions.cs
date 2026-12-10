@@ -88,5 +88,15 @@ public static class ObjectGuardExtensions
 
             return param;
         }
+
+        public T DefaultValue(T value)
+        {
+            if(param.Equals(default))
+            {
+                return value;
+            }
+
+            return param;
+        }
     }
 }

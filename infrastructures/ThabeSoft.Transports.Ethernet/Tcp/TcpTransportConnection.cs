@@ -2,8 +2,6 @@
 using System.Net.Sockets;
 using ThabeSoft.Lifecycles;
 using ThabeSoft.Lifecycles.StateMachines;
-using ThabeSoft.Transports;
-using ThabeSoft.Primitives;
 
 namespace ThabeSoft.Transports.Ethernet.Tcp;
 
@@ -33,7 +31,7 @@ internal sealed class TcpTransportConnection : ITransportConnection
         _descriptor = descriptor;
         _retryBackoff = new(descriptor.Retry);
         _stateMachine = lifecycleStateMachineFactory.Create(descriptor.StateMachine);
-        _reconnectBackgroundLifecycle = lifecycleFactory.Create(LifecycleBuilder.Background(ReconnectLoopAsync));
+        _reconnectBackgroundLifecycle = lifecycleFactory.Create(Lifecycle.Background(ReconnectLoopAsync));
     }
 
     public ConnectionEndpoint Endpoint => _descriptor.Endpoint;
@@ -71,7 +69,7 @@ internal sealed class TcpTransportConnection : ITransportConnection
         if (_tcpClient?.Connected != true)
         {
             _reconnectGate.Open();
-            throw new ArgumentNullException($"TCP({Endpoint})连接未建立，无法写入");
+            throw new InvalidOperationException($"TCP({Endpoint})连接未建立，无法写入");
         }
 
         try
@@ -108,9 +106,9 @@ internal sealed class TcpTransportConnection : ITransportConnection
         try { await OnStopAsync(CancellationToken.None); }
         catch (Exception ex) { _logger.LogError(ex, "Tcp 传输停止失败"); }
 
-        await Safe.DisposeSafelyAsync(_tcpClient, _logger);
-        await Safe.DisposeSafelyAsync(_reconnectBackgroundLifecycle, _logger);
-        await Safe.DisposeSafelyAsync(_stateMachine, _logger);
+        await Safe.DisposeAsync(_tcpClient, _logger);
+        await Safe.DisposeAsync(_reconnectBackgroundLifecycle, _logger);
+        await Safe.DisposeAsync(_stateMachine, _logger);
     }
 
 

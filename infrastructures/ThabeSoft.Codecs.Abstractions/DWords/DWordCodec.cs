@@ -1,9 +1,10 @@
-﻿using ThabeSoft.Primitives.Guard;
+using ThabeSoft.Guard;
+using ThabeSoft.Sizing;
 
 namespace ThabeSoft.Codecs.DWords;
 
 
-public abstract record class DWordCodecDescriptor<TDWord> : CodecDescriptor<TDWord>, IRequiredBits
+public abstract record class DWordCodecDescriptor<TDWord> : CodecDescriptor<TDWord>, IBitSized
 {
     static DWordCodecDescriptor()
     {
@@ -14,7 +15,7 @@ public abstract record class DWordCodecDescriptor<TDWord> : CodecDescriptor<TDWo
         }
     }
 
-    public int RequiredBits { get; } = 8 * 2;
+    public int RequiredBits { get; } = BinarySizes.DWordBitsLength;
     public required DWordLayout Layout { get; init => field.Defined(); }
 }
 

@@ -1,7 +1,11 @@
-﻿using ThabeSoft.EdgeGateway.Devices;
-using ThabeSoft.Primitives.Guard;
+﻿using ThabeSoft.Difference;
+using ThabeSoft.Difference.Entries;
+using ThabeSoft.EdgeGateway.Devices;
+using ThabeSoft.Lifecycles;
+using ThabeSoft.Lifecycles.StateMachines;
+using ThabeSoft.Guard;
+using ThabeSoft.Protocols.Accessor;
 using ThabeSoft.Triggers;
-using ThabeSoft.Protocols;
 
 namespace ThabeSoft.EdgeGateway.Subscription;
 
@@ -9,14 +13,16 @@ namespace ThabeSoft.EdgeGateway.Subscription;
 /// <summary>
 /// 订阅描述
 /// </summary>
-public interface ISubscriptionDescriptor
+public interface ISubscriptionDescriptor : IDifferenceable<ISubscriptionDescriptor>, IEquatable<ISubscriptionDescriptor>
 {
     SubscriptionId Id { get; }
     TriggerDescriptor Trigger { get; }
     IDataAccessDescriptor Tag { get; }
+    LifecycleStateMachineDescriptor StateMachine { get; }
 
     ValueTask<ISubscription> AddToDeviceAsync(IDevice device, CancellationToken cancellationToken = default);
 }
+
 
 /// <summary>
 /// 订阅描述
@@ -27,6 +33,8 @@ public sealed record class SubscriptionDescriptor<T> : ISubscriptionDescriptor
     public SubscriptionId Id { get; init => field = value.Required(); } = SubscriptionId.Create();
     public required DataAccessDescriptor<T> Tag { get; init => field = value.Required(); }
     public required TriggerDescriptor Trigger { get; init => field = value.Required(); }
+    public LifecycleStateMachineDescriptor StateMachine { get; init => field = value.Required(); } = Lifecycle.StrictStateMachine();
+
     IDataAccessDescriptor ISubscriptionDescriptor.Tag => Tag;
 
 
@@ -34,17 +42,25 @@ public sealed record class SubscriptionDescriptor<T> : ISubscriptionDescriptor
         device.AddSubscriptionAsync(this, cancellationToken);
     async ValueTask<ISubscription> ISubscriptionDescriptor.AddToDeviceAsync(IDevice device, CancellationToken cancellationToken) =>
        await AddToDeviceAsync(device, cancellationToken);
-}
 
-public static class SubscriptionDescriptor
-{
-    public static SubscriptionDescriptor<T> Create<T>(SubscriptionId id, DataAccessDescriptor<T> tag, TriggerDescriptor trigger) where T : notnull
+
+    public bool Equals(ISubscriptionDescriptor other)
     {
-        return new() { Id = id, Tag = tag, Trigger = trigger };
+        return other is SubscriptionDescriptor<T> subscription && subscription.Equals(this);
     }
 
-    public static SubscriptionDescriptor<T> Create<T>(DataAccessDescriptor<T> tag, TriggerDescriptor trigger) where T : notnull
+    public IEnumerable<IDiffEntry> Difference(ISubscriptionDescriptor newValue)
     {
-        return Create(SubscriptionId.Create(), tag, trigger);
+        if (Id != newValue.Id)
+            yield break;
+
+        if (!Tag.Equals(newValue.Tag))
+            yield return DiffEntry.Modified(this, Tag, newValue.Tag);
+
+        if (!Trigger.Equals(newValue.Trigger))
+            yield return DiffEntry.Modified(this, Trigger, newValue.Trigger);
+
+        if (!StateMachine.Equals(newValue.StateMachine))
+            yield return DiffEntry.Modified(this, StateMachine, newValue.StateMachine);
     }
 }

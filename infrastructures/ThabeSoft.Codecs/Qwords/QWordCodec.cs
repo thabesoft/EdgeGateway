@@ -1,9 +1,10 @@
 ﻿using System.Buffers.Binary;
+using ThabeSoft.Sizing;
 
 namespace ThabeSoft.Codecs.QWords;
 
 
-public sealed class QWordCodec : ICodec<ulong>
+public sealed class QWordCodec : ICodec<ulong>, IBitSized
 {
     public static QWordCodec BigEndian { get; } = new QWordCodec(QWordSwapper.BigEndian);
     public static QWordCodec LittleEndian { get; } = new QWordCodec(QWordSwapper.LittleEndian);
@@ -15,13 +16,13 @@ public sealed class QWordCodec : ICodec<ulong>
     }
 
 
-    private readonly ISwapper _swapper;
+    private readonly QWordSwapper _swapper;
     private QWordCodec(QWordSwapper swapper) => _swapper = swapper;
 
 
 
-    public const int RequiredBytes = 8;
-    public int RequiredBits { get; } = RequiredBytes * 8;
+    public const int RequiredBytes = BinarySizes.QWordByteLength;
+    public int RequiredBits { get; } = BinarySizes.QWordBitsLength;
 
 
     public int Encode(ulong value, Span<byte> buffer)
@@ -50,16 +51,20 @@ public sealed class QWordCodec : ICodec<ulong>
 
 
 
-internal sealed class DoubleCodec(ICodec<ulong> codec) : ICodec<double>
+internal sealed class DoubleCodec(ICodec<ulong> codec) : ICodec<double>, IBitSized
 {
+    public int RequiredBits { get; } = BinarySizes.QWordBitsLength;
+
     public int Encode(double value, Span<byte> buffer) =>
         codec.Encode(BitConverter.DoubleToUInt64Bits(value), buffer);
     public double Decode(ReadOnlySpan<byte> raw) =>
         BitConverter.UInt64BitsToDouble(codec.Decode(raw));
 }
 
-internal sealed class LongCodec(ICodec<ulong> Codec) : ICodec<long>
+internal sealed class LongCodec(ICodec<ulong> Codec) : ICodec<long>, IBitSized
 {
+    public int RequiredBits { get; } = BinarySizes.QWordBitsLength;
+
     public int Encode(long value, Span<byte> buffer) => Codec.Encode(unchecked((ulong)value), buffer);
     public long Decode(ReadOnlySpan<byte> raw) => (long)Codec.Decode(raw);
 }

@@ -1,6 +1,7 @@
 ﻿using ThabeSoft.Lifecycles;
 using ThabeSoft.EdgeGateway.Ports;
 using ThabeSoft.Transports;
+using ThabeSoft.EdgeGateway.Options;
 
 namespace ThabeSoft.EdgeGateway;
 
@@ -21,5 +22,15 @@ public static class GatewayExtensions
             gateway.AddPortAsync(new PortDescriptor() { Transport = transportDescriptor, Id = id });
         public ValueTask<IPort> AddPortAsync(TransportDescriptor transportDescriptor, CancellationToken cancellationToken = default) =>
             gateway.AddPortAsync(PortId.Create(), transportDescriptor);
+
+        public async ValueTask<IPort> AddPortAsync(PortOptions options, CancellationToken cancellationToken = default)
+        {
+            var port = await gateway.AddPortAsync(options.Descriptor, cancellationToken);
+
+            foreach (var deviceOptions in options.Devices)
+                await port.AddDeviceAsync(deviceOptions, cancellationToken);
+
+            return port;
+        }
     }
 }

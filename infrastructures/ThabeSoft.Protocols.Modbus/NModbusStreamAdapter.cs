@@ -10,45 +10,62 @@ internal sealed class NModbusStreamAdapter(IByteDuplex byteDuplex) : IStreamReso
     public int InfiniteTimeout { get; set; } = -1;
     public int ReadTimeout { get; set; } = 3000;
     public int WriteTimeout { get; set; } = 3000;
+    private readonly SemaphoreSlim _lock = new(1, 1);
 
 
     public int Read(byte[] buffer, int offset, int count)
     {
-        var targetSlice = buffer.AsMemory(offset, count);
-
-        using var cts = new CancellationTokenSource(ReadTimeout);
+        _lock.Wait();
         try
         {
-            return byteDuplex.ReadAsync(targetSlice, cts.Token).AsTask().GetAwaiter().GetResult();
+            using var cts = new CancellationTokenSource(ReadTimeout);
+            var targetSlice = buffer.AsMemory(offset, count);
+
+            try
+            {
+                return byteDuplex.ReadAsync(targetSlice, cts.Token).AsTask().GetAwaiter().GetResult();
+            }
+            catch (OperationCanceledException) when (cts.IsCancellationRequested)
+            {
+                throw new TimeoutException($"Read timed out after {ReadTimeout} ms.");
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine(ex);
+                throw;
+            }
         }
-        catch (OperationCanceledException) when (cts.IsCancellationRequested)
+        finally
         {
-            throw new TimeoutException($"Read timed out after {ReadTimeout} ms.");
-        }
-        catch (Exception ex)
-        {
-            Debug.WriteLine(ex);
-            throw;
+            _lock.Release();
         }
     }
 
-    public void Write(byte[] buffer, int offset, int count)
+    public async void Write(byte[] buffer, int offset, int count)
     {
-        var targetSlice = buffer.AsMemory(offset, count);
-
-        using var cts = new CancellationTokenSource(WriteTimeout);
+        _lock.Wait();
         try
         {
-            byteDuplex.WriteAsync(targetSlice, cts.Token).AsTask().GetAwaiter().GetResult();
+            var targetSlice = buffer.AsMemory(offset, count);
+            using var cts = new CancellationTokenSource(WriteTimeout);
+
+            try
+            {
+                byteDuplex.WriteAsync(buffer.AsMemory(offset, count)).AsTask().GetAwaiter().GetResult();
+            }
+            catch (OperationCanceledException) when (cts.IsCancellationRequested)
+            {
+                throw new TimeoutException($"Write timed out after {WriteTimeout} ms.");
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine(ex);
+                throw;
+            }
         }
-        catch (OperationCanceledException) when (cts.IsCancellationRequested)
+        finally
         {
-            throw new TimeoutException($"Write timed out after {WriteTimeout} ms.");
-        }
-        catch (Exception ex)
-        {
-            Debug.WriteLine(ex);
-            throw;
+            _lock.Release();
         }
     }
 

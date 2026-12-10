@@ -1,28 +1,44 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using System.Diagnostics.CodeAnalysis;
-using ThabeSoft.Configuration;
-using ThabeSoft.EdgeGateway.Protocols;
-using ThabeSoft.Protocols;
+using ThabeSoft.Configuration.Mapping;
+using ThabeSoft.DependencyInjection;
+using ThabeSoft.Protocols.Accessor;
 
-namespace ThabeSoft.EdgeGateway.Configuration;
+namespace ThabeSoft.Protocols.DependencyInjection;
 
 
 public static class DependencyInjectionExtensions
 {
     extension(IServiceCollection descriptors)
     {
-        public IServiceCollection AddProtocolConfigMapper<[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicConstructors)] TMapper>()
-            where TMapper : class, IConfigMapper<ProtocolDescriptor>
+        /// <summary>
+        /// 添加协议工厂
+        /// </summary>
+        public IServiceCollection  AddProtocol()
         {
-            descriptors.TryAddEnumerable(ServiceDescriptor.Singleton<IConfigMapper<ProtocolDescriptor>, TMapper>());
+            descriptors.TryAddSingleton<IProtocolAccessorFactory, ProtocolAccessorFactory>();
             return descriptors;
         }
 
-        public IServiceCollection AddDataAddressMapper<[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicConstructors)] TMapper>()
-           where TMapper : class, IConfigMapper<ProtocolAddress>
+
+        /// <summary>
+        /// 添加指定类型的协议配置映射器
+        /// </summary>
+        public IServiceCollection AddProtocolConfigMapper<[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicConstructors)] TMapper>()
+            where TMapper : class, IConfigurationMapper<ProtocolDescriptor>
         {
-            descriptors.TryAddEnumerable(ServiceDescriptor.Singleton<IConfigMapper<ProtocolAddress>, TMapper>());
+            descriptors.AddConfigurationMapper<ProtocolDescriptor, TMapper>();
+            return descriptors;
+        }
+
+        /// <summary>
+        /// 添加指定类型的协议地址配置映射器
+        /// </summary>
+        public IServiceCollection AddProtocolAddressMapper<[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicConstructors)] TMapper>()
+           where TMapper : class, IConfigurationMapper<ProtocolAddress>
+        {
+            descriptors.AddConfigurationMapper<ProtocolAddress, TMapper>();
             return descriptors;
         }
     }

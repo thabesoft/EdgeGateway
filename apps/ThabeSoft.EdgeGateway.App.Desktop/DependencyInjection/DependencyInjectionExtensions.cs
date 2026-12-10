@@ -1,4 +1,6 @@
-﻿using Microsoft.Extensions.DependencyInjection;
+﻿using Avalonia.Controls;
+using ThabeSoft.Transports.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using ThabeSoft.EdgeGateway.App.Desktop.Services;
 using ThabeSoft.EdgeGateway.App.Services;
@@ -12,7 +14,12 @@ public static class DependencyInjectionExtensions
     {
         public IServiceCollection AddEdgeGatewayAppDesktop()
         {
-            descriptors.TryAddEnumerable(ServiceDescriptor.Singleton<ISerialPortNamesProvider, SerialPortNamesProvider>());
+            descriptors.TryAddSingleton<ISerialPortNamesProvider, SerialPortNamesProvider>();
+
+            if (Design.IsDesignMode)
+            {
+                descriptors.AddTransportTesting();
+            }
 
             return descriptors;
         }

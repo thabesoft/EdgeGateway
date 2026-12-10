@@ -1,13 +1,12 @@
-ï»¿using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Logging;
 using ThabeSoft.EdgeGateway.Messages;
 using ThabeSoft.EdgeGateway.Ports;
 using ThabeSoft.EdgeGateway.Subscription;
 using ThabeSoft.Lifecycles;
 using ThabeSoft.Lifecycles.StateMachines;
-using ThabeSoft.Primitives;
-using ThabeSoft.Primitives.Guard;
-using ThabeSoft.Protocols;
-using ThabeSoft.PubSub;
+using ThabeSoft.Guard;
+using ThabeSoft.Protocols.Accessor;
+using ThabeSoft.EdgeGateway.Events;
 
 namespace ThabeSoft.EdgeGateway.Devices;
 
@@ -19,20 +18,18 @@ internal sealed class DeviceFactory(
     SubscriptionFactory subscriptionFactory,
     ILoggerFactory loggerFactory)
 {
-    public Device Create(in DeviceCreationArgs args)
+    public Device Create(DeviceCreationArgs args)
     {
         var logger = loggerFactory.CreateLogger<Device>();
 
-        var portId = args.Port.Id;
-        var deviceId = args.Device.Id;
-
-        // çŠ¶æ€æœº
-        var deviceStateMachine = lifecycleStateMachineFactory.Create(args.DeviceStateMachineDescriptor);
+        // ×´Ì¬»ú
+        var deviceStateMachine = lifecycleStateMachineFactory.Create(args.Device.StateMachine);
+        // ×´Ì¬¸Ä±äÊÂ¼þ
         var deviceStateEventDisposable = deviceStateMachine.StateChanged.Subscribe(x =>
-            _ = eventPublisher.PublishAsync(new DeviceStateChangedMessage(portId, deviceId, x.Old, x.New)));
+            _ = eventPublisher.PublishAsync(new DeviceStateChangedMessage(args.Port.Id, args.Device.Id, x.Old, x.New)));
 
-        // è®¢é˜…åˆ›å»ºå™¨
-        var subscriptionCreator = new SubscriptionCreator(new()
+        // ¶©ÔÄ¹ÜÀíÆ÷
+        var subscriptionManager = subscriptionManagerFactory.Create(new()
         {
             Port = args.Port,
             ProtocolAccessor = args.ProtocolAccessor,
@@ -40,67 +37,42 @@ internal sealed class DeviceFactory(
             Device = args.Device,
             DeviceState = deviceStateMachine,
 
-            SubscriptionStateMachineDescriptor = args.SubscriptionStateMachineDescriptor,
-            SubscriptionFactory = subscriptionFactory,
+            SubscriptionFactory = subscriptionFactory
         });
 
-        // è®¢é˜…ç®¡ç†å™¨
-        var subscriptionManager = subscriptionManagerFactory.Create(new()
+        // Éè±¸ÒÀÀµ
+        var deviceDependencies = new DeviceDependencies()
         {
-            Device = args.Device,
             Port = args.Port,
-            DeviceState = deviceStateMachine,
-            SubscriptionCreator = subscriptionCreator,
-            SubscriptionBatchExecutor = args.SubscriptionBatchExecutorDescriptor
-        });
+            PortState = args.PortState,
 
-        // æž„å»º
-        return new
-        (
-            id: args.Device.Id,
-            protocolType: args.Device.Protocol.Type,
-            stateMachine: deviceStateMachine,
-            subscriptionManager: subscriptionManager,
-            portState: args.PortState,
-            logger: logger,
-            onDispose: async () =>
+            Descriptor = args.Device,
+            StateMachine = deviceStateMachine,
+
+            SubscriptionManager = subscriptionManager,
+
+            Logger = logger,
+            OnDispose = async () =>
             {
                 await Safe.TryDisposeAsync(subscriptionManager, logger);
                 await Safe.TryDisposeAsync(deviceStateEventDisposable, logger);
                 await Safe.TryDisposeAsync(deviceStateMachine, logger);
             }
-        );
+        };
+
+        // ¹¹½¨
+        return new(deviceDependencies);
     }
+}
 
 
-    private sealed class SubscriptionCreator(SubscriptionCreatorDependencies dependencies) : ISubscriptionCreator
-    {
-        public Subscription<T> Create<T>(SubscriptionDescriptor<T> descriptor) where T : notnull
-        {
-            return dependencies.SubscriptionFactory.Create<T>(new()
-            {
-                Port = dependencies.Port,
-                ProtocolAccessor = dependencies.ProtocolAccessor,
-                Device = dependencies.Device,
-                DeviceState = dependencies.DeviceState,
-                Subscription = descriptor,
-                SubscriptioStateMachineDescriptor = dependencies.SubscriptionStateMachineDescriptor
-            });
-        }
-    }
+internal readonly struct DeviceCreationArgs
+{
+    // Port
+    public required PortDescriptor Port { get; init => field = value.Required(); }
+    public required ILifecycleStateable PortState { get; init; }
+    public required IProtocolAccessor ProtocolAccessor { get; init => field = value.Required(); }
 
-    private readonly struct SubscriptionCreatorDependencies
-    {
-        // Port
-        public required PortDescriptor Port { get; init => field = value.Required(); }
-        public required IProtocolAccessor ProtocolAccessor { get; init => field = value.Required(); }
-
-        // Device
-        public required DeviceDescriptor Device { get; init => field = value.Required(); }
-        public required ILifecycleStateable DeviceState { get; init => field = value.Required(); }
-
-        // Subscription
-        public required LifecycleStateMachineDescriptor SubscriptionStateMachineDescriptor { get; init => field = value.Required(); }
-        public required SubscriptionFactory SubscriptionFactory { get; init => field = value.Required(); }
-    }
+    // Device
+    public required DeviceDescriptor Device { get; init => field = value.Required(); }
 }

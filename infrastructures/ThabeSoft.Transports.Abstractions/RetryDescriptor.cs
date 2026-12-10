@@ -1,4 +1,6 @@
-﻿using ThabeSoft.Primitives.Guard;
+﻿using Microsoft.Extensions.Configuration;
+using ThabeSoft.Configuration.Mapping;
+using ThabeSoft.Guard;
 
 namespace ThabeSoft.Transports;
 
@@ -31,7 +33,7 @@ public sealed record class RetryDescriptor
     }
 }
 
-public static class RetryBuilder
+public static class Retry
 {
     public static RetryDescriptor Default { get; } = From(TimeSpan.FromSeconds(3), TimeSpan.FromSeconds(30), 1.5);
 
@@ -39,4 +41,31 @@ public static class RetryBuilder
         new(startInterval, maxInterval) { BackoffMultiplier = backoffMultiplier };
     public static RetryDescriptor From(double startIntervalMilliseconds, double maxIntervalMilliseconds, double backoffMultiplier) =>
         From(TimeSpan.FromMilliseconds(startIntervalMilliseconds), TimeSpan.FromMilliseconds(maxIntervalMilliseconds), backoffMultiplier);
+}
+
+internal sealed class RetryDescriptorConfigurationMapper : IConfigurationMapper<RetryDescriptor>
+{
+    public bool CanMap(IConfiguration configuration)
+    {
+        return true;
+    }
+    public RetryDescriptor Map(IConfiguration configuration)
+    {
+        var startInterval = configuration
+            .GetSection("StartInterval").Value
+            .Required("缺少起始间隔")
+            .ToTimeSpan();
+
+        var maxInterval = configuration
+            .GetSection("MaxInterval").Value
+            .Required("缺少最大间隔")
+            .ToTimeSpan();
+
+        var backoffMultiplier = configuration
+            .GetSection("BackoffMultiplier").Value
+            .Required("缺少退避乘数")
+            .ToDouble();
+
+        return new(startInterval, maxInterval) { BackoffMultiplier = backoffMultiplier };
+    }
 }

@@ -5,7 +5,6 @@ using System.Threading.Channels;
 using ThabeSoft.Lifecycles;
 using ThabeSoft.Lifecycles.StateMachines;
 using ThabeSoft.Transports;
-using ThabeSoft.Primitives;
 
 namespace ThabeSoft.Transports.Ethernet.Udp;
 
@@ -83,7 +82,7 @@ internal sealed class UdpTransportConnection(
     {
         if (!_disposeFlag.TryMarkDisposed()) return;
 
-        await Safe.DisposeSafelyAsync(_udpClient, logger);
+        await Safe.DisposeAsync(_udpClient, logger);
         await Safe.TryEexecuteAsync(onDispose, logger);
     }
 

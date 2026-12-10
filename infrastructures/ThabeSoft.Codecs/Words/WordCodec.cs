@@ -1,9 +1,10 @@
 ﻿using System.Buffers.Binary;
+using ThabeSoft.Sizing;
 
 namespace ThabeSoft.Codecs.Words;
 
 
-public sealed class WordCodec : ICodec<ushort>
+public sealed class WordCodec : ICodec<ushort>, IBitSized
 {
     public static WordCodec BigEndian { get; } = new WordCodec(WordSwapper.BigEndian);
     public static WordCodec LittleEndian { get; } = new WordCodec(WordSwapper.LittleEndian);
@@ -24,7 +25,8 @@ public sealed class WordCodec : ICodec<ushort>
     private WordCodec(WordSwapper swapper) => _swapper = swapper;
 
 
-    public const int RequiredBytes = 2;
+    public const int RequiredBytes = BinarySizes.WordByteLength;
+    public int RequiredBits { get; } = BinarySizes.WordBitsLength;
 
 
     public int Encode(ushort value, Span<byte> buffer)
@@ -52,15 +54,19 @@ public sealed class WordCodec : ICodec<ushort>
 }
 
 
-internal sealed class ShortCodec(ICodec<ushort> Codec) : ICodec<short>
+internal sealed class ShortCodec(ICodec<ushort> Codec) : ICodec<short>, IBitSized
 {
+    public int RequiredBits { get; } = BinarySizes.WordBitsLength;
+
     public int Encode(short value, Span<byte> buffer) => Codec.Encode(unchecked((ushort)value), buffer);
     public short Decode(ReadOnlySpan<byte> raw) => (short)Codec.Decode(raw);
 }
 
 
-internal sealed class CharCodec(ICodec<ushort> Codec) : ICodec<char>
+internal sealed class CharCodec(ICodec<ushort> Codec) : ICodec<char>, IBitSized
 {
+    public int RequiredBits { get; } = BinarySizes.WordBitsLength;
+
     public int Encode(char value, Span<byte> buffer) => Codec.Encode(value, buffer);
     public char Decode(ReadOnlySpan<byte> raw) => (char)Codec.Decode(raw);
 }

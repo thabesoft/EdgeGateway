@@ -1,8 +1,7 @@
-﻿using ThabeSoft.EdgeGateway.Devices;
+using ThabeSoft.EdgeGateway.Devices;
 using ThabeSoft.Lifecycles;
 using ThabeSoft.EdgeGateway.Ports;
-using ThabeSoft.EdgeGateway.Subscription;
-using ThabeSoft.PubSub;
+using ThabeSoft.EdgeGateway.Events;
 
 namespace ThabeSoft.EdgeGateway.Messages;
 

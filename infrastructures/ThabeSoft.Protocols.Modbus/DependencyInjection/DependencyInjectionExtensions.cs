@@ -1,8 +1,8 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using NModbus;
-using ThabeSoft.EdgeGateway.Configuration;
-using ThabeSoft.Protocols;
+using ThabeSoft.Protocols.Accessor;
+using ThabeSoft.Protocols.DependencyInjection;
 
 namespace ThabeSoft.Protocols.Modbus.DependencyInjection;
 
@@ -12,23 +12,17 @@ public static class DependencyInjectionExtensions
     extension(IServiceCollection descriptors)
     {
         /// <summary>
-        /// 提供 Modbus 协议访问能力
+        /// 添加 Modbus 协议访问能力和配置解析能力
         /// </summary>
         public IServiceCollection AddModbusProtocol()
         {
-            descriptors.AddSingleton<IModbusFactory, ModbusFactory>();
+            // 协议访问解析器
+            descriptors.TryAddSingleton<IModbusFactory, ModbusFactory>();
+            descriptors.TryAddSingleton<IProtocolAccessorResolver, ModbusProtocolAccessorResolver>();
 
-            descriptors.TryAddEnumerable(ServiceDescriptor.Singleton<IProtocolAccessorResolver, ModbusProtocolAccessorResolver>());
-            return descriptors;
-        }
-
-        /// <summary>
-        /// 提供 Modbus 协议配置解析能力
-        /// </summary>
-        public IServiceCollection AddModbusProtocolConfig()
-        {
-            descriptors.AddProtocolConfigMapper<ModbusProtocolDescriptorConfigMapper>();
-            descriptors.AddDataAddressMapper<ModbusProtocolAddressConfigMapper>();
+            // 协议配置解析器
+            descriptors.AddProtocolConfigMapper<ModbusProtocolDescriptorConfigurationMapper>();
+            descriptors.AddProtocolAddressMapper<ModbusProtocolAddressConfigurationMapper>();
 
             return descriptors;
         }

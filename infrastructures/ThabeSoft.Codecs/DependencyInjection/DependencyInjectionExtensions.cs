@@ -6,7 +6,7 @@ using ThabeSoft.Codecs.Bytes;
 using ThabeSoft.Codecs.DWords;
 using ThabeSoft.Codecs.QWords;
 using ThabeSoft.Codecs.Words;
-using ThabeSoft.Configuration;
+using ThabeSoft.Configuration.Mapping;
 
 namespace ThabeSoft.Codecs.DependencyInjection;
 
@@ -15,64 +15,73 @@ public static class DependencyInjectionExtensions
 {
     extension(IServiceCollection descriptors)
     {
+        /// <summary>
+        /// 添加编码器模块
+        /// </summary>
         public IServiceCollection AddCodecs()
         {
-            descriptors.TryAddEnumerable(ServiceDescriptor.Singleton<ICodecFactory, CodecFactory>());
-
-            // Byte
-            descriptors.TryAddEnumerable(ServiceDescriptor.Singleton<ICodecResolver<bool>, BoolCodecResolver>());
-            descriptors.TryAddEnumerable(ServiceDescriptor.Singleton<ICodecResolver<byte>, ByteCodecResolver>());
-
-            // Word
-            descriptors.TryAddEnumerable(ServiceDescriptor.Singleton<ICodecResolver<ushort>, UInt16CodecResolver>());
-            descriptors.TryAddEnumerable(ServiceDescriptor.Singleton<ICodecResolver<short>, Int16CodecResolver>());
-            descriptors.TryAddEnumerable(ServiceDescriptor.Singleton<ICodecResolver<char>, CharCodecResolver>());
-
-            // DWord
-            descriptors.TryAddEnumerable(ServiceDescriptor.Singleton<ICodecResolver<uint>, UInt32CodecResolver>());
-            descriptors.TryAddEnumerable(ServiceDescriptor.Singleton<ICodecResolver<int>, Int32CodecResolver>());
-            descriptors.TryAddEnumerable(ServiceDescriptor.Singleton<ICodecResolver<float>, FloatCodecResolver>());
-
-            // Qword
-            descriptors.TryAddEnumerable(ServiceDescriptor.Singleton<ICodecResolver<ulong>, UInt64CodecResolver>());
-            descriptors.TryAddEnumerable(ServiceDescriptor.Singleton<ICodecResolver<long>, Int64CodecResolver>());
-            descriptors.TryAddEnumerable(ServiceDescriptor.Singleton<ICodecResolver<double>, DoubleCodecResolver>());
-
-            // Bits
-            descriptors.TryAddEnumerable(ServiceDescriptor.Singleton<ICodecResolver<BitArray>, BitsCodecResolver>());
-
-
+            descriptors.AddCodecResolver();
+            descriptors.AddCodecsConfigMapper();
             return descriptors;
         }
 
-        public IServiceCollection AddCodecsConfig()
+        /// <summary>
+        /// 添加编码能力
+        /// </summary>
+        internal void AddCodecResolver()
         {
-            descriptors.TryAddSingleton<CodecDescriptorConfigMapper>();
+            descriptors.TryAddSingleton<ICodecFactory, CodecFactory>();
+
+            // Byte
+            descriptors.TryAddSingleton<ICodecResolver<bool>, BoolCodecResolver>();
+            descriptors.TryAddSingleton<ICodecResolver<byte>, ByteCodecResolver>();
+
+            // Word 
+            descriptors.TryAddSingleton<ICodecResolver<ushort>, UInt16CodecResolver>();
+            descriptors.TryAddSingleton<ICodecResolver<short>, Int16CodecResolver>();
+            descriptors.TryAddSingleton<ICodecResolver<char>, CharCodecResolver>();
+            // DWord
+            descriptors.TryAddSingleton<ICodecResolver<uint>, UInt32CodecResolver>();
+            descriptors.TryAddSingleton<ICodecResolver<int>, Int32CodecResolver>();
+            descriptors.TryAddSingleton<ICodecResolver<float>, FloatCodecResolver>();
+            // Qword
+            descriptors.TryAddSingleton<ICodecResolver<ulong>, UInt64CodecResolver>();
+            descriptors.TryAddSingleton<ICodecResolver<long>, Int64CodecResolver>();
+            descriptors.TryAddSingleton<ICodecResolver<double>, DoubleCodecResolver>();
+
+            // Bits
+            descriptors.TryAddSingleton<ICodecResolver<BitArray>, BitsCodecResolver>();
+        }
+
+        /// <summary>
+        /// 添加编码配置解析能力
+        /// </summary>
+        internal void AddCodecsConfigMapper()
+        {
+            descriptors.TryAddSingleton<CodecDescriptorConfigurationMapper>();
+            descriptors.TryAddSingleton<IConfigurationMapper<CodecDescriptor>>(sp => sp.GetRequiredService<CodecDescriptorConfigurationMapper>());
 
             // byte
-            descriptors.TryAddSingleton<IConfigMapper<CodecDescriptor<bool>>>(sp => sp.GetRequiredService<CodecDescriptorConfigMapper>());
-            descriptors.TryAddSingleton<IConfigMapper<CodecDescriptor<byte>>>(sp => sp.GetRequiredService<CodecDescriptorConfigMapper>());
+            descriptors.TryAddSingleton<IConfigurationMapper<CodecDescriptor<bool>>>(sp => sp.GetRequiredService<CodecDescriptorConfigurationMapper>());
+            descriptors.TryAddSingleton<IConfigurationMapper<CodecDescriptor<byte>>>(sp => sp.GetRequiredService<CodecDescriptorConfigurationMapper>());
 
             // word
-            descriptors.TryAddSingleton<IConfigMapper<CodecDescriptor<ushort>>>(sp => sp.GetRequiredService<CodecDescriptorConfigMapper>());
-            descriptors.TryAddSingleton<IConfigMapper<CodecDescriptor<short>>>(sp => sp.GetRequiredService<CodecDescriptorConfigMapper>());
-            descriptors.TryAddSingleton<IConfigMapper<CodecDescriptor<char>>>(sp => sp.GetRequiredService<CodecDescriptorConfigMapper>());
+            descriptors.TryAddSingleton<IConfigurationMapper<CodecDescriptor<ushort>>>(sp => sp.GetRequiredService<CodecDescriptorConfigurationMapper>());
+            descriptors.TryAddSingleton<IConfigurationMapper<CodecDescriptor<short>>>(sp => sp.GetRequiredService<CodecDescriptorConfigurationMapper>());
+            descriptors.TryAddSingleton<IConfigurationMapper<CodecDescriptor<char>>>(sp => sp.GetRequiredService<CodecDescriptorConfigurationMapper>());
 
             // dword
-            descriptors.TryAddSingleton<IConfigMapper<CodecDescriptor<int>>>(sp => sp.GetRequiredService<CodecDescriptorConfigMapper>());
-            descriptors.TryAddSingleton<IConfigMapper<CodecDescriptor<uint>>>(sp => sp.GetRequiredService<CodecDescriptorConfigMapper>());
-            descriptors.TryAddSingleton<IConfigMapper<CodecDescriptor<float>>>(sp => sp.GetRequiredService<CodecDescriptorConfigMapper>());
+            descriptors.TryAddSingleton<IConfigurationMapper<CodecDescriptor<int>>>(sp => sp.GetRequiredService<CodecDescriptorConfigurationMapper>());
+            descriptors.TryAddSingleton<IConfigurationMapper<CodecDescriptor<uint>>>(sp => sp.GetRequiredService<CodecDescriptorConfigurationMapper>());
+            descriptors.TryAddSingleton<IConfigurationMapper<CodecDescriptor<float>>>(sp => sp.GetRequiredService<CodecDescriptorConfigurationMapper>());
 
             // qword
-            descriptors.TryAddSingleton<IConfigMapper<CodecDescriptor<double>>>(sp => sp.GetRequiredService<CodecDescriptorConfigMapper>());
-            descriptors.TryAddSingleton<IConfigMapper<CodecDescriptor<ulong>>>(sp => sp.GetRequiredService<CodecDescriptorConfigMapper>());
-            descriptors.TryAddSingleton<IConfigMapper<CodecDescriptor<long>>>(sp => sp.GetRequiredService<CodecDescriptorConfigMapper>());
+            descriptors.TryAddSingleton<IConfigurationMapper<CodecDescriptor<double>>>(sp => sp.GetRequiredService<CodecDescriptorConfigurationMapper>());
+            descriptors.TryAddSingleton<IConfigurationMapper<CodecDescriptor<ulong>>>(sp => sp.GetRequiredService<CodecDescriptorConfigurationMapper>());
+            descriptors.TryAddSingleton<IConfigurationMapper<CodecDescriptor<long>>>(sp => sp.GetRequiredService<CodecDescriptorConfigurationMapper>());
 
             // bits
-            descriptors.TryAddSingleton<IConfigMapper<CodecDescriptor<BitArray>>>(sp => sp.GetRequiredService<CodecDescriptorConfigMapper>());
-
-
-            return descriptors;
+            descriptors.TryAddSingleton<IConfigurationMapper<CodecDescriptor<BitArray>>>(sp => sp.GetRequiredService<CodecDescriptorConfigurationMapper>());
         }
     }
 }

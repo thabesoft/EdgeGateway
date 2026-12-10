@@ -1,15 +1,14 @@
-Ôªøusing Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Logging;
 using ThabeSoft.EdgeGateway.Devices;
-using ThabeSoft.PubSub;
+using ThabeSoft.EdgeGateway.Events;
 using ThabeSoft.Lifecycles;
 using ThabeSoft.Lifecycles.StateMachines;
 using ThabeSoft.EdgeGateway.Ports;
-using ThabeSoft.Primitives.Guard;
+using ThabeSoft.Guard;
 using ThabeSoft.EdgeGateway.Readings;
 using ThabeSoft.Triggers;
-using ThabeSoft.Primitives;
-using ThabeSoft.Protocols;
 using ThabeSoft.EdgeGateway.Messages;
+using ThabeSoft.Protocols.Accessor;
 
 namespace ThabeSoft.EdgeGateway.Subscription;
 
@@ -21,51 +20,45 @@ internal sealed class SubscriptionFactory(
         ILoggerFactory loggerFactory
     )
 {
-    public Subscription<T> Create<T>(in SubscriptionCreationArgs<T> context) where T : notnull
+    public Subscription<T> Create<T>(SubscriptionCreationArgs<T> args) where T : notnull
     {
-        // Êó•Âøó
+        // »’÷æ
         var subscriptionLogger = loggerFactory.CreateLogger<Subscription<T>>();
-        var readingSourceLogger = loggerFactory.CreateLogger<ReadingSource<T>>();
         var readingObservableLogger = loggerFactory.CreateLogger<ReadingObservable<T>>();
 
-        var portId = context.Port.Id;
-        var deviceId = context.Device.Id;
-        var subscriptionId = context.Subscription.Id;
-
-        // Áä∂ÊÄÅÊú∫
-        var stateMachine = lifecycleStateMachineFactory.Create(context.SubscriptioStateMachineDescriptor);
+        // ◊¥Ã¨ª˙
+        var stateMachine = lifecycleStateMachineFactory.Create(args.Subscription.StateMachine);
         var subscriptionStateEventDisposable = stateMachine.StateChanged.Subscribe(x =>
-                _ = eventPublisher.PublishAsync(new SubscriptionStateChangedMessage(portId, deviceId, subscriptionId, x.Old, x.New)));
+                _ = eventPublisher.PublishAsync(new SubscriptionStateChangedMessage(args.Port.Id, args.Device.Id, args.Subscription.Id, x.Old, x.New)));
 
-        // Êï∞ÊçÆÊõ¥Êñ∞
-        var readingSource = new ReadingSource<T>(context.Subscription.Tag, context.ProtocolAccessor, readingSourceLogger);
+        //  ˝æ›∏¸–¬
+        var readingSource = new ReadingSource<T>(args.Subscription.Tag, args.ProtocolAccessor);
         var readingObservable = new ReadingObservable<T>(readingObservableLogger);
 
-        // ÊûÑÈÄ†‰æùËµñ
-        var devicArgs = new SubscriptionArgs<T>()
+        // ππ‘Ï“¿¿µ
+        var subscriptionDependencies = new SubscriptionDependencies<T>()
         {
-            DeviceState = context.DeviceState,
-            Subscription = context.Subscription,
+            DeviceState = args.DeviceState,
+            Descriptor = args.Subscription,
             StateMachine = stateMachine,
             ReadingObservable = readingObservable,
             ReadingSource = readingSource,
             TriggerScheduler = triggerScheduler,
             Logger = subscriptionLogger,
-            DisposeCallback = async ()=>
+            OnDispose = async () =>
             {
-                await Safe.DisposeSafelyAsync(subscriptionStateEventDisposable, subscriptionLogger);
-                await Safe.DisposeSafelyAsync(readingObservable, readingObservableLogger);
-                await Safe.DisposeSafelyAsync(readingSource, readingSourceLogger);
-                await Safe.DisposeSafelyAsync(stateMachine, subscriptionLogger);
+                await Safe.DisposeAsync(subscriptionStateEventDisposable, subscriptionLogger);
+                await Safe.DisposeAsync(readingObservable, readingObservableLogger);
+                await Safe.DisposeAsync(stateMachine, subscriptionLogger);
             }
         };
 
-        // ÂàõÂª∫
-        return new(devicArgs);
+        // ¥¥Ω®
+        return new(subscriptionDependencies);
     }
 }
 
-internal readonly struct SubscriptionCreationArgs<T> where T : notnull
+internal sealed class SubscriptionCreationArgs<T> where T : notnull
 {
     // Port
     public required PortDescriptor Port { get; init => field = value.Required(); }
@@ -77,5 +70,4 @@ internal readonly struct SubscriptionCreationArgs<T> where T : notnull
 
     // Subscription
     public required SubscriptionDescriptor<T> Subscription { get; init => field = value.Required(); }
-    public required LifecycleStateMachineDescriptor SubscriptioStateMachineDescriptor { get; init => field = value.Required(); }
 }

@@ -1,7 +1,5 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
-using System.Diagnostics.CodeAnalysis;
-using ThabeSoft.Configuration;
 using ThabeSoft.Triggers.Interval;
 using ThabeSoft.Triggers.Signal;
 
@@ -12,30 +10,47 @@ public static class DependencyInjectionExtensions
 {
     extension(IServiceCollection descriptors)
     {
+        /// <summary>
+        /// 添加触发器模块
+        /// </summary>
         public IServiceCollection AddTriggers()
         {
-            descriptors.TryAddSingleton<ITriggerScheduler, TriggerScheduler>();
-            descriptors.TryAddSingleton<ITriggerFactory, TriggerFactory>();
-
-
-            descriptors.TryAddSingleton(TimeProvider.System);
-            descriptors.TryAddEnumerable(ServiceDescriptor.Singleton<ITriggerResolver, IntervalTriggerResolver>());
-            descriptors.TryAddEnumerable(ServiceDescriptor.Singleton<ITriggerResolver, SignalTriggerResolver>());
+            descriptors.AddTriggerScheduling();
+            descriptors.AddIntervalTrigger();
+            descriptors.AddSignalTrigger();
 
             return descriptors;
         }
 
-        public IServiceCollection AddTriggersConfig()
+        /// <summary>
+        /// 添加触发器调度能力
+        /// </summary>
+        public IServiceCollection AddTriggerScheduling()
         {
+            descriptors.TryAddSingleton<ITriggerScheduler, TriggerScheduler>();
+            descriptors.TryAddSingleton<ITriggerFactory, TriggerFactory>();
+            return descriptors;
+        }
+
+        /// <summary>
+        /// 添加间隔触发器能力
+        /// </summary>
+        public IServiceCollection AddIntervalTrigger()
+        {
+            descriptors.TryAddSingleton(TimeProvider.System);
+            descriptors.TryAddSingleton<ITriggerResolver, IntervalTriggerResolver>();
+
+            // Config
             descriptors.AddTriggerConfigMapper<IntervalTriggerDescriptorConfigMapper>();
             return descriptors;
         }
 
-
-        private IServiceCollection AddTriggerConfigMapper<[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicConstructors)] TMapper>()
-           where TMapper : class, IConfigMapper<TriggerDescriptor>
+        /// <summary>
+        /// 添加信号触发器能力
+        /// </summary>
+        public IServiceCollection AddSignalTrigger()
         {
-            descriptors.TryAddEnumerable(ServiceDescriptor.Singleton<IConfigMapper<TriggerDescriptor>, TMapper>());
+            descriptors.TryAddSingleton<ITriggerResolver, SignalTriggerResolver>();
             return descriptors;
         }
     }

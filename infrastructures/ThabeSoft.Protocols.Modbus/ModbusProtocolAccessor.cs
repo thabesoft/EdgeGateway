@@ -1,6 +1,7 @@
 ﻿using NModbus;
 using System.Buffers.Binary;
 using ThabeSoft.Codecs;
+using ThabeSoft.Protocols.Accessor;
 
 namespace ThabeSoft.Protocols.Modbus;
 
@@ -42,6 +43,10 @@ internal sealed class ModbusProtocolAccessor(IModbusMaster master, ICodecFactory
                 var words = await master.ReadInputRegistersAsync(mosbus.SlaveId, mosbus.StartAddress, mosbus.Quantity);
                 return codec.DecodeWords(words);
             }
+        }
+        catch(Exception ex)
+        {
+            throw;
         }
         finally
         {

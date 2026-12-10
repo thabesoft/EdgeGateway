@@ -1,5 +1,5 @@
 ﻿using ThabeSoft.Codecs.Extensions;
-using ThabeSoft.Primitives.Guard;
+using ThabeSoft.Guard;
 
 namespace ThabeSoft.Codecs.DWords;
 

@@ -5,11 +5,11 @@
 	</PropertyGroup>
 
 	<ItemGroup>
-		<PackageReference Include="System.Collections.Immutable"  />
+		<PackageReference Include="System.Collections.Immutable" />
 	</ItemGroup>
 
 	<ItemGroup>
-		<ProjectReference Include="..\ThabeSoft.Primitives\ThabeSoft.Primitives.csproj" />
+	  <ProjectReference Include="..\ThabeSoft.Abstractions\ThabeSoft.Abstractions.csproj" />
 	</ItemGroup>
 
 </Project>

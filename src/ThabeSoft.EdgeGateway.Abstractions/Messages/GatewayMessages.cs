@@ -1,6 +1,6 @@
-﻿using ThabeSoft.EdgeGateway.Ports;
+using ThabeSoft.EdgeGateway.Ports;
 using ThabeSoft.Lifecycles;
-using ThabeSoft.PubSub;
+using ThabeSoft.EdgeGateway.Events;
 
 namespace ThabeSoft.EdgeGateway.Messages;
 

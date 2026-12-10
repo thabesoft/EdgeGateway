@@ -10,20 +10,15 @@ public static class DependencyInjectionExtensions
     extension(IServiceCollection descriptors)
     {
         /// <summary>
-        /// 提供串行传输能力
+        /// 添加串行传输和配置解析能力
         /// </summary>
         public IServiceCollection AddSerialTransport()
         {
-            descriptors.TryAddEnumerable(ServiceDescriptor.Singleton<ITransportConnectionResolver, SerialTransportResolver>());
-            return descriptors;
-        }
+            // 传输连接解析器
+            descriptors.TryAddSingleton<ITransportConnectionResolver, SerialTransportResolver>();
+            // 传输配置映射器
+            descriptors.AddTransportConfigurationMapper<SerialTransportDescriptorConfigurationMapper>();
 
-        /// <summary>
-        /// 提供串行传输配置映射能力
-        /// </summary>
-        public IServiceCollection AddSerialTransportConfig()
-        {
-            descriptors.AddTransportConfigMapper<SerialTransportDescriptorConfigMapper>();
             return descriptors;
         }
     }

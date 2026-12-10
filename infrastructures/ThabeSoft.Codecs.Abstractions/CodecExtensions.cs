@@ -1,5 +1,6 @@
 ﻿using System.Buffers;
 using System.Buffers.Binary;
+using ThabeSoft.Sizing;
 
 namespace ThabeSoft.Codecs;
 
@@ -42,10 +43,10 @@ public static class CodecExtensions
         public int EncodeWords(T value, Span<ushort> words, bool bigEndian = true)
         {
             ArgumentNullException.ThrowIfNull(codec);
-            if (codec is not IRequiredBits requiredBits)
+            if (codec is not IBitSized requiredBits)
                 throw new InvalidOperationException("无法确认编码器所需数据长度");
 
-            var byteCount = requiredBits.RequiredBytes;
+            var byteCount = requiredBits.GetCeilingByteCount();
             if (byteCount % 2 != 0)
                 throw new InvalidOperationException("编码器字节数必须是偶数");
 
@@ -81,10 +82,10 @@ public static class CodecExtensions
 
         public ushort[] EncodeWords(T value, bool bigEndian = true)
         {
-            if (codec is not IRequiredBits requiredBits)
+            if (codec is not IBitSized requiredBits)
                 throw new InvalidOperationException("无法确认编码器所需数据长度");
 
-            var wordCount = requiredBits.RequiredWords;
+            var wordCount = requiredBits.GetCeilingWordCount();
             var words = new ushort[wordCount];
             codec.EncodeWords(value, words, bigEndian);
             return words;

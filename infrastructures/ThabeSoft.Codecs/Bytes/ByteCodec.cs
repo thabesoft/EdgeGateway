@@ -1,13 +1,16 @@
-﻿namespace ThabeSoft.Codecs.Bytes;
+﻿using ThabeSoft.Sizing;
+
+namespace ThabeSoft.Codecs.Bytes;
 
 
-public sealed class ByteCodec : ICodec<byte>
+public sealed class ByteCodec : ICodec<byte>, IBitSized
 {
     private ByteCodec() { }
     public static ByteCodec Instance { get; } = new ByteCodec();
 
 
     public const int RequiredBytes = 1;
+    public int RequiredBits { get; } = BinarySizes.ByteBitsLength;
 
 
     public int Encode(byte value, Span<byte> buffer)

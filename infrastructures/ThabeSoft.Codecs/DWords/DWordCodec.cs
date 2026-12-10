@@ -1,15 +1,17 @@
 ﻿using System.Buffers.Binary;
+using ThabeSoft.Sizing;
 
 namespace ThabeSoft.Codecs.DWords;
 
 
-internal sealed class DWordCodec : ICodec<uint>
+internal sealed class DWordCodec : ICodec<uint>, IBitSized
 {
     public static DWordCodec Abcd { get; } = new DWordCodec(DWordSwapper.Abcd);
     public static DWordCodec Badc { get; } = new DWordCodec(DWordSwapper.Badc);
     public static DWordCodec Dcba { get; } = new DWordCodec(DWordSwapper.Dcba);
     public static DWordCodec Cdab { get; } = new DWordCodec(DWordSwapper.Cdab);
 
+    
 
     public static DWordCodec Create(DWordLayout layout)
     {
@@ -29,7 +31,9 @@ internal sealed class DWordCodec : ICodec<uint>
     private DWordCodec(DWordSwapper swapper) => _swapper = swapper;
 
 
-    public const int ByteLength = 4;
+    public const int ByteLength = BinarySizes.DWordByteLength;
+    public int RequiredBits { get; } = BinarySizes.DWordBitsLength;
+
 
     public int Encode(uint value, Span<byte> buffer)
     {
@@ -55,14 +59,18 @@ internal sealed class DWordCodec : ICodec<uint>
     }
 }
 
-internal sealed class FloatCodec(ICodec<uint> Codec) : ICodec<float>
+internal sealed class FloatCodec(ICodec<uint> Codec) : ICodec<float>, IBitSized
 {
+    public int RequiredBits { get; } = BinarySizes.DWordBitsLength;
+
     public int Encode(float value, Span<byte> buffer) => Codec.Encode(BitConverter.SingleToUInt32Bits(value), buffer);
     public float Decode(ReadOnlySpan<byte> raw) => BitConverter.UInt32BitsToSingle(Codec.Decode(raw));
 }
 
-internal sealed class IntCodec(ICodec<uint> Codec) : ICodec<int>
+internal sealed class IntCodec(ICodec<uint> Codec) : ICodec<int>, IBitSized
 {
+    public int RequiredBits { get; } = BinarySizes.DWordBitsLength;
+
     public int Encode(int value, Span<byte> buffer) => Codec.Encode((uint)value, buffer);
     public int Decode(ReadOnlySpan<byte> raw) => (int)Codec.Decode(raw);
 }

@@ -1,4 +1,4 @@
-﻿namespace ThabeSoft.EdgeGateway.Protocols;
+﻿namespace ThabeSoft.Protocols;
 
 
 /// <summary>

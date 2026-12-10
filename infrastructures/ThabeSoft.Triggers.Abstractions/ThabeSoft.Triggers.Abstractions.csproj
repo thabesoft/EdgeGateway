@@ -9,7 +9,7 @@
 	</ItemGroup>
 
 	<ItemGroup>
-	  <ProjectReference Include="..\ThabeSoft.Primitives\ThabeSoft.Primitives.csproj" />
+	  <ProjectReference Include="..\ThabeSoft.Abstractions\ThabeSoft.Abstractions.csproj" />
 	</ItemGroup>
 
 </Project>

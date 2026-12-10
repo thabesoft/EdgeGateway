@@ -1,9 +1,10 @@
-﻿using ThabeSoft.Primitives.Guard;
+﻿using ThabeSoft.Guard;
+using ThabeSoft.Sizing;
 
 namespace ThabeSoft.Codecs.Words;
 
 
-public abstract record class WordCodecDescriptor<TWord> : CodecDescriptor<TWord>, IRequiredBits
+public abstract record class WordCodecDescriptor<TWord> : CodecDescriptor<TWord>, IBitSized
 {
     static WordCodecDescriptor()
     {
@@ -14,7 +15,7 @@ public abstract record class WordCodecDescriptor<TWord> : CodecDescriptor<TWord>
         }
     }
 
-    public int RequiredBits { get; } = 8 * 2;
+    public int RequiredBits { get; } = BinarySizes.WordBitsLength;
     public required WordEndianess Endianess { get; init => field.Defined(); }
 }
 

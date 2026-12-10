@@ -1,6 +1,5 @@
 ﻿using System.Runtime.CompilerServices;
-using ThabeSoft.EdgeGateway.Primitives;
-using ThabeSoft.Primitives.Guard;
+using ThabeSoft.Guard;
 
 namespace ThabeSoft.Transports.Serial;
 

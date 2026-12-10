@@ -32,7 +32,6 @@ public class App : Application, IAsyncDisposable
     {
         AvaloniaXamlLoader.Load(this);
     }
-
     public override void OnFrameworkInitializationCompleted()
     {
         Dispatcher.UIThread.UnhandledException += (s, e) =>
@@ -58,9 +57,21 @@ public class App : Application, IAsyncDisposable
         }
 
         // 启动 Host
-        _luanchHostTask = _host.StartAsync(_luanchHostTaskCts.Token);
-    }
+        _luanchHostTask = Task.Run(async () =>
+        {
+            if (Design.IsDesignMode) return;
 
+            try
+            {
+                await _host.StartAsync(_luanchHostTaskCts.Token);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Host启动失败");
+            }
+
+        }, _luanchHostTaskCts.Token);
+    }
 
     public async ValueTask DisposeAsync()
     {
@@ -76,5 +87,30 @@ public class App : Application, IAsyncDisposable
         }
 
         GC.SuppressFinalize(this);
+    }
+
+
+    internal static TService? GetServices<TService>() where TService : notnull
+    {
+        var provider = (Current as App)?.Services;
+        if (provider is null) return default;
+
+        return provider.GetService<TService>();
+    }
+    internal static async Task<bool> TryExecuteAsync<TService>(Func<TService, CancellationToken, ValueTask> action, CancellationToken cancellationToken = default)
+        where TService : notnull
+    {
+        var service = GetServices<TService>();
+        if (service is null) return false;
+
+        try
+        {
+            await action.Invoke(service, cancellationToken);
+            return true;
+        }
+        catch
+        {
+            return false;
+        }
     }
 }

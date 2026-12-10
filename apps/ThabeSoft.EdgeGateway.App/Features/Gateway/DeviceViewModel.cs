@@ -1,15 +1,14 @@
-ï»¿using Avalonia.Collections;
+using Avalonia.Collections;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using SukiUI.Toasts;
 using ThabeSoft.EdgeGateway.App.Services;
 using ThabeSoft.EdgeGateway.Devices;
-using ThabeSoft.PubSub;
+using ThabeSoft.EdgeGateway.Events;
 using ThabeSoft.Lifecycles;
-using ThabeSoft.EdgeGateway.Ports;
-using ThabeSoft.EdgeGateway.Protocols;
 using ThabeSoft.EdgeGateway.Subscription;
 using ThabeSoft.EdgeGateway.Messages;
+using ThabeSoft.Protocols;
 
 namespace ThabeSoft.EdgeGateway.App.Features.Gateway;
 
@@ -22,7 +21,11 @@ internal sealed partial class DeviceViewModel : ObservableObject, IDisposable
     private readonly IDisposable[] _eventDisposers;
 
 
-    public DeviceViewModel(IDevice device, IEventSubscriber eventSubscriber, ISukiToastManager sukiToastManager)
+    public DeviceViewModel(
+        IDevice device,
+        IServiceFactory serviceFactory,
+        IEventSubscriber eventSubscriber,
+        ISukiToastManager sukiToastManager)
     {
         _device = device;
         _sukiToastManager = sukiToastManager;
@@ -49,13 +52,14 @@ internal sealed partial class DeviceViewModel : ObservableObject, IDisposable
             eventSubscriber.Subscribe<DeviceStateChangedMessage>((e, _) =>
             {
                 if(e.DeviceId != device.Id) return ValueTask.CompletedTask;
-                
+
                 State = e.New;
                 return ValueTask.CompletedTask;
             })
         ];
 
-        SubscriptionViewModel CreateViewModel(ISubscription subscription) => new(subscription, _sukiToastManager);
+        SubscriptionViewModel CreateViewModel(ISubscription subscription) =>
+            serviceFactory.Create<SubscriptionViewModel>(subscription);
     }
 
     public DeviceId Id => _device.Id;
@@ -71,18 +75,18 @@ internal sealed partial class DeviceViewModel : ObservableObject, IDisposable
     [RelayCommand]
     private async Task StartAsync()
     {
-        await _sukiToastManager.ExecuteWithToastAsync(_device.StartAsync, "å¯åŠ¨è®¾å¤‡");
+        await _sukiToastManager.ExecuteWithToastAsync(_device.StartAsync, "Æô¶¯Éè±¸");
     }
     [RelayCommand]
     private async Task StopAsync()
     {
-        await _sukiToastManager.ExecuteWithToastAsync(_device.StopAsync, "åœæ­¢è®¾å¤‡");
+        await _sukiToastManager.ExecuteWithToastAsync(_device.StopAsync, "Í£Ö¹Éè±¸");
     }
     [RelayCommand]
     private async Task RemoveSubscriptionAsync(SubscriptionId id)
     {
         await _sukiToastManager.ExecuteWithToastAsync(async ct =>
-            await _device.RemoveSubscriptionAsync(id, ct), "åˆ é™¤è®¢é˜…");
+            await _device.RemoveSubscriptionAsync(id, ct), "É¾³ý¶©ÔÄ");
     }
 
 

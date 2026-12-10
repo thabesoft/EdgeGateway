@@ -1,14 +1,15 @@
-ï»¿using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Logging;
 using System.Collections.Concurrent;
 using ThabeSoft.EdgeGateway.Devices;
-using ThabeSoft.PubSub;
-using ThabeSoft.Lifecycles.StateMachines;
-using ThabeSoft.EdgeGateway.Protocols;
-using ThabeSoft.EdgeGateway.Subscription;
-using ThabeSoft.Transports;
-using ThabeSoft.Primitives;
-using ThabeSoft.Protocols;
 using ThabeSoft.EdgeGateway.Messages;
+using ThabeSoft.EdgeGateway.Subscription;
+using ThabeSoft.Lifecycles;
+using ThabeSoft.Lifecycles.StateMachines;
+using ThabeSoft.Guard;
+using ThabeSoft.Protocols;
+using ThabeSoft.Protocols.Accessor;
+using ThabeSoft.EdgeGateway.Events;
+using ThabeSoft.Transports;
 
 namespace ThabeSoft.EdgeGateway.Ports;
 
@@ -23,64 +24,68 @@ internal sealed class PortFactory(
         ILoggerFactory loggerFactory
     )
 {
-    public Port Create(in PortCreationArgs context)
+    public Port Create(PortCreationArgs args)
     {
         var logger = loggerFactory.CreateLogger<Port>();
 
-        var port = context.Port;
-        var deviceStateMachine = context.DeviceStateMachine;
-        var subscriptionBatchExecutor = context.SubscriptionBatchExecutor;
-        var subscriptionStateMachine = context.SubscriptionStateMachine;
-
-
-        // çŠ¶æ€æœº
-        var portStateMachine = lifecycleStateMachineFactory.Create(context.PortStateMachine);
+        // ×´Ì¬»ú
+        var portStateMachine = lifecycleStateMachineFactory.Create(args.Port.StateMachine);
+        // ×´Ì¬±ä¸üÊÂ¼ş
         var deviceStateEventDisposable = portStateMachine.StateChanged.Subscribe(x =>
-            _ = eventPublisher.PublishAsync(new PortStateChangedMessage(port.Id, x.Old, x.New)));
+            _ = eventPublisher.PublishAsync(new PortStateChangedMessage(args.Port.Id, x.Old, x.New)));
 
-        // ä¼ è¾“å™¨
-        var transport = transportConnectionFactory.Create(context.Port.Transport);
-        // åè®®è®¿é—®å™¨
+        // ´«ÊäÆ÷
+        var transport = transportConnectionFactory.Create(args.Port.Transport);
+        // Ğ­Òé·ÃÎÊÆ÷
         var protocolAccessors = new ConcurrentDictionary<ProtocolDescriptor, IProtocolAccessor>();
 
-        // è®¾å¤‡ç®¡ç†å™¨
+        // Éè±¸¹ÜÀíÆ÷
         var deviceManager = deviceManagerFactory.Create(new()
         {
-            Port = context.Port,
-            PortLifecycleState = portStateMachine,
-
-            DeviceBatchExecutorDescriptor = context.DeviceBatchExecutor,
+            Port = args.Port,
+            PortState = portStateMachine,
+            ProtocolAccessorProvider = protocol => protocolAccessors.GetOrAdd(protocol, x => protocolAccessorResolver.Create(x, transport)),
             DevicCreator = device => deviceFactory.Create(new()
             {
-                Port = port,
-                ProtocolAccessor = protocolAccessors.GetOrAdd(device.Protocol, protocol => protocolAccessorResolver.Create(protocol, transport)),
+                Port = args.Port,
                 PortState = portStateMachine,
+                ProtocolAccessor = protocolAccessors.GetOrAdd(device.Protocol, protocol => protocolAccessorResolver.Create(protocol, transport)),
 
                 Device = device,
-                DeviceStateMachineDescriptor = deviceStateMachine,
-
-                SubscriptionBatchExecutorDescriptor = subscriptionBatchExecutor,
-                SubscriptionStateMachineDescriptor = subscriptionStateMachine
             })
         });
 
-        return new Port
-        (
-            portId: port.Id,
-            connectionEndpoint: port.Transport.Endpoint,
-            gatewayLifecycleStateable: context.GatewayLifecycleState,
-            stateMachine: portStateMachine,
-            deviceManager: deviceManager,
-            transportConnectionLifeCycle: transport,
-            logger: logger,
-            onDispose: async () =>
+        // ¶Ë¿ÚÒÀÀµ
+        var portDependencies = new PortDependencies()
+        {
+            GatewayState = args.GatewayLifecycleState,
+
+            Descriptor = args.Port,
+            StateMachine = portStateMachine,
+            TransportConnectionLifecycle = transport,
+
+            DeviceManager = deviceManager,
+
+            Logger = logger,
+            OnDispose = async () =>
             {
-                await Safe.DisposeSafelyAsync(deviceManager, logger);
+                await Safe.DisposeAsync(deviceManager, logger);
                 protocolAccessors.Clear();
-                await Safe.DisposeSafelyAsync(transport, logger);
-                await Safe.DisposeSafelyAsync(deviceStateEventDisposable, logger);
-                await Safe.DisposeSafelyAsync(portStateMachine, logger);
+                await Safe.DisposeAsync(transport, logger);
+                await Safe.DisposeAsync(deviceStateEventDisposable, logger);
+                await Safe.DisposeAsync(portStateMachine, logger);
             }
-        );
+        };
+
+        return new Port(portDependencies);
     }
+}
+
+internal sealed class PortCreationArgs
+{
+    // Gateway
+    public required ILifecycleStateable GatewayLifecycleState { get; init => field = value.Required(); }
+
+    // Port
+    public required PortDescriptor Port { get; init => field = value.Required(); }
 }

@@ -1,14 +1,15 @@
-ï»¿using Avalonia.Collections;
+using Avalonia.Collections;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using SukiUI.Toasts;
 using ThabeSoft.EdgeGateway.App.Services;
 using ThabeSoft.EdgeGateway.Devices;
-using ThabeSoft.PubSub;
-using ThabeSoft.Lifecycles;
-using ThabeSoft.EdgeGateway.Ports;
-using ThabeSoft.Transports;
+using ThabeSoft.EdgeGateway.Events;
 using ThabeSoft.EdgeGateway.Messages;
+using ThabeSoft.EdgeGateway.Options;
+using ThabeSoft.EdgeGateway.Ports;
+using ThabeSoft.Lifecycles;
+using ThabeSoft.Transports;
 
 namespace ThabeSoft.EdgeGateway.App.Features.Gateway;
 
@@ -17,13 +18,20 @@ internal sealed partial class PortViewModel : ObservableObject, IDisposable
 {
     private readonly AvaloniaDictionary<DeviceId, DeviceViewModel> _viewModels;
     private readonly IPort _port;
+    private readonly IGatewayOptionsLookup _gatewayOptionsLookup;
     private readonly ISukiToastManager _sukiToastManager;
     private readonly IDisposable[] _eventDisposers;
 
 
-    public PortViewModel(IPort port, IEventSubscriber eventSubscriber, ISukiToastManager sukiToastManager)
+    public PortViewModel(
+        IPort port,
+        IServiceFactory serviceFactory,
+        IGatewayOptionsLookup gatewayOptionsLookup,
+        IEventSubscriber eventSubscriber,
+        ISukiToastManager sukiToastManager)
     {
         _port = port;
+        _gatewayOptionsLookup = gatewayOptionsLookup;
         _sukiToastManager = sukiToastManager;
         _viewModels = new(port.Devices.ToDictionary(k => k.Key, v => CreateViewModel(v.Value)));
 
@@ -55,13 +63,15 @@ internal sealed partial class PortViewModel : ObservableObject, IDisposable
             })
         ];
 
-        DeviceViewModel CreateViewModel(IDevice device) => new(device, eventSubscriber, _sukiToastManager);
+        DeviceViewModel CreateViewModel(IDevice device) => serviceFactory.Create<DeviceViewModel>(device);
     }
 
 
     public PortId Id => _port.Id;
     public ConnectionEndpoint Endpoint => _port.Endpoint;
+    public string Name => _gatewayOptionsLookup.FindPort(Id)?.Name ?? "Î´ÃüÃû¶Ë¿Ú";
     public IAvaloniaReadOnlyDictionary<DeviceId, DeviceViewModel> Devices => _viewModels;
+
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(IsRunning))]
@@ -73,18 +83,18 @@ internal sealed partial class PortViewModel : ObservableObject, IDisposable
     [RelayCommand]
     private async Task StartAsync()
     {
-        await _sukiToastManager.ExecuteWithToastAsync(_port.StartAsync, "å¯åŠ¨ç«¯å£");
+        await _sukiToastManager.ExecuteWithToastAsync(_port.StartAsync, "Æô¶¯¶Ë¿Ú");
     }
     [RelayCommand]
     private async Task StopAsync()
     {
-        await _sukiToastManager.ExecuteWithToastAsync(_port.StopAsync, "åœæ­¢ç«¯å£");
+        await _sukiToastManager.ExecuteWithToastAsync(_port.StopAsync, "Í£Ö¹¶Ë¿Ú");
     }
     [RelayCommand]
     private async Task RemoveDeviceAsync(DeviceId deviceId)
     {
         await _sukiToastManager.ExecuteWithToastAsync(async ct =>
-            await _port.RemoveDeviceAsync(deviceId, ct), "åˆ é™¤è®¾å¤‡");
+            await _port.RemoveDeviceAsync(deviceId, ct), "É¾³ýÉè±¸");
     }
 
 

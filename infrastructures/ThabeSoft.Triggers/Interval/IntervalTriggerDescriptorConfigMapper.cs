@@ -1,25 +1,26 @@
-﻿using ThabeSoft.Configuration;
-using ThabeSoft.Configuration.Nodes;
-using ThabeSoft.Primitives.Guard;
+﻿using Microsoft.Extensions.Configuration;
+using ThabeSoft.Configuration.Mapping;
+using ThabeSoft.Guard;
 
 namespace ThabeSoft.Triggers.Interval;
 
 
-internal sealed class IntervalTriggerDescriptorConfigMapper : IConfigMapper<TriggerDescriptor>
+internal sealed class IntervalTriggerDescriptorConfigMapper : IConfigurationMapper<TriggerDescriptor>
 {
-    public bool CanMap(IConfigNode root)
+    public bool CanMap(IConfiguration root)
     {
-        if (!Enum.TryParse<TriggerType>(root.GetStringByPath("Type"), true, out var enumValue))
+        if (!Enum.TryParse<TriggerType>(root.GetSection("Type").Value, true, out var enumValue))
             return false;
 
         return enumValue == TriggerType.Interval;
     }
 
-    public TriggerDescriptor Map(IConfigNode root)
+    public TriggerDescriptor Map(IConfiguration root)
     {
-        var timespan = root.GetStringByPath("Interval").Required("缺少间隔时间")
-                .ToTimeSpan();
+        var timespan = root.GetSection("Interval").Value
+            .Required("缺少间隔时间")
+            .ToTimeSpan();
 
-        return TriggerBuilder.Interval(timespan);
+        return Trigger.Interval(timespan);
     }
 }

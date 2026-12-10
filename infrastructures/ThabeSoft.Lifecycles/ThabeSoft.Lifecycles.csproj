@@ -1,6 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
 	<ItemGroup>
+		<ProjectReference Include="..\ThabeSoft.Abstractions\ThabeSoft.Abstractions.csproj" />
 		<ProjectReference Include="..\ThabeSoft.Lifecycles.Abstractions\ThabeSoft.Lifecycles.Abstractions.csproj" />
 	</ItemGroup>
 

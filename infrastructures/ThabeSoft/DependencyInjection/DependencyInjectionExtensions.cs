@@ -15,7 +15,7 @@ public static class DependencyInjectionExtensions
         /// </summary>
         public IServiceCollection AddServiceFactory()
         {
-            descriptors.AddSingleton<IServiceFactory, ServiceFactory>();
+            descriptors.TryAddSingleton<IServiceFactory, ServiceFactory>();
             return descriptors;
         }
 

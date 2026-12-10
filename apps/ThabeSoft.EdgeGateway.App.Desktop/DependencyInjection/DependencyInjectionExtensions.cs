@@ -14,7 +14,7 @@ public static class DependencyInjectionExtensions
     {
         public IServiceCollection AddEdgeGatewayAppDesktop()
         {
-            descriptors.TryAddEnumerable(ServiceDescriptor.Singleton<ISerialPortNamesProvider, SerialPortNamesProvider>());
+            descriptors.TryAddSingleton<ISerialPortNamesProvider, SerialPortNamesProvider>();
 
             if (Design.IsDesignMode)
             {

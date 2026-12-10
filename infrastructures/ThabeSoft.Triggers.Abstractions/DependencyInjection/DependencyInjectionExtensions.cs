@@ -15,7 +15,7 @@ public static class DependencyInjectionExtensions
         public IServiceCollection AddTriggerConfigMapper<[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicConstructors)] TMapper>()
            where TMapper : class, IConfigurationMapper<TriggerDescriptor>
         {
-            descriptors.AddSingleton<IConfigurationMapper<TriggerDescriptor>, TMapper>();
+            descriptors.AddTriggerConfigMapper<TMapper>();
             return descriptors;
         }
     }

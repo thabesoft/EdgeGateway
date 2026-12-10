@@ -17,8 +17,8 @@ public static class DependencyInjectionExtensions
         public IServiceCollection AddEthernetTransport()
         {
             // 传输连接解析器
-            descriptors.TryAddEnumerable(ServiceDescriptor.Singleton<ITransportConnectionResolver, TcpTransportConnectionResolver>());
-            descriptors.TryAddEnumerable(ServiceDescriptor.Singleton<ITransportConnectionResolver, UdpTransportConnectionResolver>());
+            descriptors.TryAddSingleton<ITransportConnectionResolver, TcpTransportConnectionResolver>();
+            descriptors.TryAddSingleton<ITransportConnectionResolver, UdpTransportConnectionResolver>();
 
             // 传输配置映射器
             descriptors.AddTransportConfigurationMapper<IpTransportDescriptorConfigurationMapper>();

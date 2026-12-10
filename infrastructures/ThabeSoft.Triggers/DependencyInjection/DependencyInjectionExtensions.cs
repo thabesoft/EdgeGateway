@@ -38,7 +38,7 @@ public static class DependencyInjectionExtensions
         public IServiceCollection AddIntervalTrigger()
         {
             descriptors.TryAddSingleton(TimeProvider.System);
-            descriptors.TryAddEnumerable(ServiceDescriptor.Singleton<ITriggerResolver, IntervalTriggerResolver>());
+            descriptors.TryAddSingleton<ITriggerResolver, IntervalTriggerResolver>();
 
             // Config
             descriptors.AddTriggerConfigMapper<IntervalTriggerDescriptorConfigMapper>();
@@ -50,7 +50,7 @@ public static class DependencyInjectionExtensions
         /// </summary>
         public IServiceCollection AddSignalTrigger()
         {
-            descriptors.TryAddEnumerable(ServiceDescriptor.Singleton<ITriggerResolver, SignalTriggerResolver>());
+            descriptors.TryAddSingleton<ITriggerResolver, SignalTriggerResolver>();
             return descriptors;
         }
     }

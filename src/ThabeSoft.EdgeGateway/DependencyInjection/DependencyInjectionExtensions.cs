@@ -21,7 +21,7 @@ public static class DependencyInjectionExtensions
         {
             // 网关配置
             descriptors.AddConfigurationMapper<GatewayOptions, GatewayOptionsMapper>();
-            descriptors.AddSingleton<IGatewayOptionsLookup, GatewayOptionsLookup>();
+            descriptors.TryAddSingleton<IGatewayOptionsLookup, GatewayOptionsLookup>();
 
             // 数据点读取
             descriptors.TryAddSingleton<ReadingSinkBus>();

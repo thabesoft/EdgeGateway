@@ -15,7 +15,7 @@ public static class DependencyInjectionExtensions
         public IServiceCollection AddSerialTransport()
         {
             // 传输连接解析器
-            descriptors.TryAddEnumerable(ServiceDescriptor.Singleton<ITransportConnectionResolver, SerialTransportResolver>());
+            descriptors.TryAddSingleton<ITransportConnectionResolver, SerialTransportResolver>();
             // 传输配置映射器
             descriptors.AddTransportConfigurationMapper<SerialTransportDescriptorConfigurationMapper>();
 

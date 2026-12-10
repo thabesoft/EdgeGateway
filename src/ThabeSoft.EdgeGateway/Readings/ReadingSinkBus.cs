@@ -17,7 +17,7 @@ internal sealed class ReadingSinkBus : IAsyncDisposable
 
     public ReadingSinkBus(IEnumerable<IReadingSink> readingSinks, ILogger<ReadingSinkBus> logger)
     {
-        _readingSinks = readingSinks.Where(x => x is not null).Distinct().ToArray();
+        _readingSinks = [.. readingSinks.Where(x => x is not null).Distinct()];
         _logger = logger;
 
         _consumeTaskCts = new CancellationTokenSource();

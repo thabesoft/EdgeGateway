@@ -1,16 +1,17 @@
 ﻿using System.Collections.Immutable;
 using ThabeSoft.Difference;
 using ThabeSoft.Difference.Entries;
-using ThabeSoft.EdgeGateway.Options;
 using ThabeSoft.Guard;
 
-namespace ThabeSoft.EdgeGateway.Configuration;
+namespace ThabeSoft.EdgeGateway.Options;
 
 
 public sealed record class GatewayOptions : IDifferenceable<GatewayOptions>
 {
     public const string SelectionPath = "Gateway";
 
+
+    public GatewayDescriptor Descriptor { get; set => field = value.Required(); } = GatewayDescriptor.Default;
     public ImmutableArray<PortOptions> Ports { get; set => field = [.. value.WhereNotNull()]; } = [];
 
 

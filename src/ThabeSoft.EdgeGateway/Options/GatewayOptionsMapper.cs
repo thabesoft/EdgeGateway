@@ -3,11 +3,12 @@ using Microsoft.Extensions.DependencyInjection;
 using System.Collections;
 using ThabeSoft.Codecs;
 using ThabeSoft.Configuration.Mapping;
-using ThabeSoft.EdgeGateway.Configuration;
 using ThabeSoft.EdgeGateway.Devices;
 using ThabeSoft.EdgeGateway.Ports;
 using ThabeSoft.EdgeGateway.Subscription;
 using ThabeSoft.Guard;
+using ThabeSoft.Lifecycles.Collections;
+using ThabeSoft.Lifecycles.StateMachines;
 using ThabeSoft.Protocols;
 using ThabeSoft.Transports;
 using ThabeSoft.Triggers;
@@ -17,6 +18,8 @@ namespace ThabeSoft.EdgeGateway.Options;
 
 internal sealed class GatewayOptionsMapper(
         IServiceProvider serviceProvider,
+        IConfigurationMapper<LifecycleStateMachineDescriptor> lifecycleStateMachineMapper,
+        IConfigurationMapper<LifecycleBatchExecutorDescriptor> lifecycleBatchExecutorMachineMapper,
         IEnumerable<IConfigurationMapper<TransportDescriptor>> transportMappers,
         IEnumerable<IConfigurationMapper<ProtocolDescriptor>> protocolMappers,
         IEnumerable<IConfigurationMapper<TriggerDescriptor>> triggerMappers,
@@ -31,6 +34,11 @@ internal sealed class GatewayOptionsMapper(
     {
         return new()
         {
+            Descriptor = new()
+            {
+                StateMachine = lifecycleStateMachineMapper.Map(configuration),
+                PortBatchExecutor = lifecycleBatchExecutorMachineMapper.Map(configuration),
+            },
             Ports = [.. configuration.GetSection("Ports").GetChildren().Select(GetPortConfig)]
         };
     }

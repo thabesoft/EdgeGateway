@@ -1,6 +1,5 @@
 using System.Net;
 using ThabeSoft.Difference.Entries;
-using ThabeSoft.EdgeGateway.Configuration;
 using ThabeSoft.EdgeGateway.Devices;
 using ThabeSoft.EdgeGateway.Options;
 using ThabeSoft.EdgeGateway.Ports;

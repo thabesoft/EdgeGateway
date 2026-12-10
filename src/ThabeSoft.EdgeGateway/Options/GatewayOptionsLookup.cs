@@ -1,6 +1,5 @@
 using Microsoft.Extensions.Options;
 using System.Collections.Frozen;
-using ThabeSoft.EdgeGateway.Configuration;
 using ThabeSoft.EdgeGateway.Devices;
 using ThabeSoft.EdgeGateway.Ports;
 using ThabeSoft.EdgeGateway.Subscription;

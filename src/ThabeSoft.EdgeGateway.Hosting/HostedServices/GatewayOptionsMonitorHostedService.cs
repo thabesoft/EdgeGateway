@@ -1,7 +1,7 @@
 ﻿using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Options;
-using ThabeSoft.EdgeGateway.Configuration;
 using ThabeSoft.EdgeGateway.Hosting.Utilities;
+using ThabeSoft.EdgeGateway.Options;
 
 namespace ThabeSoft.EdgeGateway.Hosting.HostedServices;
 

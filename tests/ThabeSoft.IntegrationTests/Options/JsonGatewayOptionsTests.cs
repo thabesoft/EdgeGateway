@@ -4,7 +4,7 @@ using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Options;
 using System.Text;
 using ThabeSoft.Codecs.DependencyInjection;
-using ThabeSoft.EdgeGateway.Configuration;
+using ThabeSoft.EdgeGateway.Options;
 using ThabeSoft.EdgeGateway.Subscription;
 using ThabeSoft.Protocols.Modbus;
 using ThabeSoft.Protocols.Modbus.DependencyInjection;

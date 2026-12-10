@@ -1,7 +1,6 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using ThabeSoft.DependencyInjection;
-using ThabeSoft.EdgeGateway.Configuration;
 using ThabeSoft.EdgeGateway.Devices;
 using ThabeSoft.EdgeGateway.Options;
 using ThabeSoft.EdgeGateway.Ports;
@@ -26,7 +25,7 @@ public static class DependencyInjectionExtensions
 
             // 数据点读取
             descriptors.TryAddSingleton<ReadingSinkBus>();
-            descriptors.TryAddSingleton<IReadingSink, TestReadingSink>();
+            descriptors.TryAddSingleton<IReadingSink, SqliteReadingSink>();
 
             // 订阅管理
             descriptors.TryAddSingleton<SubscriptionFactory>();
@@ -45,7 +44,7 @@ public static class DependencyInjectionExtensions
             descriptors.TryAddSingleton<IGateway>(sp =>
             {
                 var gatewayFactory = sp.GetRequiredService<GatewayFactory>();
-                return gatewayFactory.Create(gatewayDescriptor ?? new());
+                return gatewayFactory.Create(gatewayDescriptor ?? GatewayDescriptor.Default);
             });
 
             return descriptors;

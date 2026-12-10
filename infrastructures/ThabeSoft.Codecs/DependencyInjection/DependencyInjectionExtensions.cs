@@ -30,28 +30,27 @@ public static class DependencyInjectionExtensions
         /// </summary>
         internal void AddCodecResolver()
         {
-            descriptors.TryAddEnumerable(ServiceDescriptor.Singleton<ICodecFactory, CodecFactory>());
+            descriptors.TryAddSingleton<ICodecFactory, CodecFactory>();
 
             // Byte
-            descriptors.AddSingleton<ICodecResolver<bool>, BoolCodecResolver>();
-            descriptors.AddSingleton<ICodecResolver<byte>, ByteCodecResolver>();
+            descriptors.TryAddSingleton<ICodecResolver<bool>, BoolCodecResolver>();
+            descriptors.TryAddSingleton<ICodecResolver<byte>, ByteCodecResolver>();
 
-            // Word
-            descriptors.AddSingleton<ICodecResolver<ushort>, UInt16CodecResolver>();
-            descriptors.AddSingleton<ICodecResolver<short>, Int16CodecResolver>();
-            descriptors.AddSingleton<ICodecResolver<char>, CharCodecResolver>();
+            // Word 
+            descriptors.TryAddSingleton<ICodecResolver<ushort>, UInt16CodecResolver>();
+            descriptors.TryAddSingleton<ICodecResolver<short>, Int16CodecResolver>();
+            descriptors.TryAddSingleton<ICodecResolver<char>, CharCodecResolver>();
             // DWord
-            descriptors.AddSingleton<ICodecResolver<uint>, UInt32CodecResolver>();
-            descriptors.AddSingleton<ICodecResolver<int>, Int32CodecResolver>();
-            descriptors.AddSingleton<ICodecResolver<float>, FloatCodecResolver>();
-
+            descriptors.TryAddSingleton<ICodecResolver<uint>, UInt32CodecResolver>();
+            descriptors.TryAddSingleton<ICodecResolver<int>, Int32CodecResolver>();
+            descriptors.TryAddSingleton<ICodecResolver<float>, FloatCodecResolver>();
             // Qword
-            descriptors.AddSingleton<ICodecResolver<ulong>, UInt64CodecResolver>();
-            descriptors.AddSingleton<ICodecResolver<long>, Int64CodecResolver>();
-            descriptors.AddSingleton<ICodecResolver<double>, DoubleCodecResolver>();
+            descriptors.TryAddSingleton<ICodecResolver<ulong>, UInt64CodecResolver>();
+            descriptors.TryAddSingleton<ICodecResolver<long>, Int64CodecResolver>();
+            descriptors.TryAddSingleton<ICodecResolver<double>, DoubleCodecResolver>();
 
             // Bits
-            descriptors.AddSingleton<ICodecResolver<BitArray>, BitsCodecResolver>();
+            descriptors.TryAddSingleton<ICodecResolver<BitArray>, BitsCodecResolver>();
         }
 
         /// <summary>

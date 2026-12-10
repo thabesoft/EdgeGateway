@@ -14,7 +14,7 @@ public static class DependencyInjectionExtensions
             where TOptions : class
             where TMapper : class, IConfigurationMapper<TOptions>
         {
-            descriptors.TryAddEnumerable(ServiceDescriptor.Singleton<IConfigurationMapper<TOptions>, TMapper>());
+            descriptors.TryAddSingleton<IConfigurationMapper<TOptions>, TMapper>();
         }
     }
 }

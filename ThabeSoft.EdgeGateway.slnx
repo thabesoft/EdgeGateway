@@ -1,6 +1,5 @@
 <Solution>
   <Folder Name="/Apps/">
-    <Project Path="apps/ThabeSoft.EdgeGateway.App.Browser/ThabeSoft.EdgeGateway.App.Browser.csproj" />
     <Project Path="apps/ThabeSoft.EdgeGateway.App.Desktop/ThabeSoft.EdgeGateway.App.Desktop.csproj" />
     <Project Path="apps/ThabeSoft.EdgeGateway.App/ThabeSoft.EdgeGateway.App.csproj" />
     <Project Path="apps/ThabeSoft.Simulator.Console/ThabeSoft.Simulator.Console.csproj" />
